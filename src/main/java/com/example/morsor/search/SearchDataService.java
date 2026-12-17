@@ -171,7 +171,8 @@ public class SearchDataService {
     private final Object mergeLock = new Object();
     private Directory luceneDirectory;
     private IndexSearcher luceneSearcher;
-    private final AccentInsensitiveAnalyzer luceneAnalyzer = new AccentInsensitiveAnalyzer();
+    private final AccentInsensitiveAnalyzer luceneAnalyzer = AccentInsensitiveAnalyzer.forQuery();
+    private final AccentInsensitiveAnalyzer luceneIndexAnalyzer = AccentInsensitiveAnalyzer.forIndexing();
 
     public SearchDataService(ResourcePatternResolver resourceResolver, ObjectMapper objectMapper,
             Environment environment, LanguageCodeLookup languageCodeLookup) {
@@ -1252,7 +1253,7 @@ public class SearchDataService {
         }
         try {
             Directory dir = new ByteBuffersDirectory();
-            IndexWriterConfig config = new IndexWriterConfig(luceneAnalyzer);
+            IndexWriterConfig config = new IndexWriterConfig(luceneIndexAnalyzer);
             config.setOpenMode(IndexWriterConfig.OpenMode.CREATE);
             try (IndexWriter writer = new IndexWriter(dir, config)) {
                 final String contentField = "content";
