@@ -116,12 +116,12 @@ After you run the image, open [http://localhost:8080](http://localhost:8080).
 
 Script that does everything:
 ```
-./deploy-container-to-registry.sh
+./deploy/image.sh
 ```
 
 ## Deploying the Docker image to a container registry
 
-The script `deploy-container-to-registry.sh` builds the image and pushes it to a registry. You can configure it with these environment variables (all prefixed with `MOOCHO_`):
+The script `deploy/image.sh` builds the image, pushes it to a registry, tags the commit `release-v<version>` and pushes the tag, then pushes the branch. It refuses to run with uncommitted changes (unless `-f`) or when the upstream branch has commits not pulled here, and runs the backend and frontend tests first (unless `--skip-tests`), deploying nothing if one fails. You can configure it with these environment variables (all prefixed with `MOOCHO_`):
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -132,7 +132,7 @@ The script `deploy-container-to-registry.sh` builds the image and pushes it to a
 Example:
 
 ```bash
-MOOCHO_REGISTRY=myregistry.io/me/morsor MOOCHO_VERSION=1.2.3 MOOCHO_ARCHITECTURE=linux/amd64 ./deploy-container-to-registry.sh
+MOOCHO_REGISTRY=myregistry.io/me/morsor MOOCHO_VERSION=1.2.3 MOOCHO_ARCHITECTURE=linux/amd64 ./deploy/image.sh
 ```
 
 After that, you can deploy the image to a webhost which can host Docker images.

@@ -1,15 +1,21 @@
+#!/usr/bin/env bash
+# Build and push the image, tag the commit release-v<version>, then push the branch.
+# Needs Docker and a push login to the registry (docker login).
 set -e
+cd "$(dirname "$0")/.."  # the repo root: the Dockerfile and its build context
 
 usage() {
-  echo "Usage: $0 [-h|--help] [-f|--force]
-    --force allow uncommitted changes to be deployed" >&2
+  echo "Usage: $0 [-h|--help] [-f|--force] [--skip-tests]
+    --force       allow uncommitted changes to be deployed
+    --skip-tests  deploy without running the backend and frontend tests first" >&2
 }
 
-force=false
+force=false tests=true
 while [ $# -gt 0 ]; do
   case "$1" in
     -h|--help) usage; exit 0 ;;
     -f|--force) force=true ;;
+    --skip-tests) tests=false ;;
     *) usage; exit 1 ;;
   esac
   shift
@@ -18,6 +24,21 @@ done
 if [ "$force" != true ] && [ -n "$(git status --porcelain)" ]; then
   echo "Error: there are uncommitted changes. Commit or stash them before deploying, or use -f to force." >&2
   exit 1
+fi
+
+# Nothing on origin that isn't here: a deploy from behind it would undo what's there (and the push after would fail).
+git fetch --quiet origin || { echo "Error: couldn't fetch from origin to check for changes not pulled; not deploying." >&2; exit 1; }
+upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || echo origin/main)"
+behind="$(git rev-list --count "HEAD..$upstream")"
+if [ "$behind" -gt 0 ]; then
+  echo "Error: $upstream has $behind commit(s) not pulled here. Pull them before deploying." >&2
+  exit 1
+fi
+
+if [ "$tests" = true ]; then
+  # Backend and frontend tests; nothing is deployed if one fails.
+  ./gradlew test || { echo "Error: a backend test failed; not deploying." >&2; exit 1; }
+  (cd frontend && npm test) || { echo "Error: a frontend test failed; not deploying." >&2; exit 1; }
 fi
 
 moocho_registry_default="namespace/morsor"
@@ -173,3 +194,6 @@ tag="release-v${MOOCHO_VERSION}"
 set +x
 git tag -a "$tag" -m "Deploy moocho version ${MOOCHO_VERSION} to ${MOOCHO_REGISTRY}"
 git push origin "$tag"
+
+# Last, the branch: what's deployed is on origin (the check above made sure this only adds to it).
+git push
