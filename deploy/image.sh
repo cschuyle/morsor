@@ -44,7 +44,7 @@ fi
 moocho_registry_default="namespace/morsor"
 
 # Default image coordinates
-: "${MOOCHO_REGISTRY:=$moocho_registry_default }"
+: "${MOOCHO_REGISTRY:=$moocho_registry_default}"
 
 # Derive unified version string if not already provided
 if [ -z "${MOOCHO_VERSION:-}" ]; then
