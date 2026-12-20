@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# Run the app locally (./run-dev.sh) against the production Postgres database.
+# Run the app locally against the production Postgres database.
 #
-# Uses the same environment as run-dev.sh (e.g. from .envrc), with MORSOR_DATABASE_URL naming the
-# production database:
+# Uses the environment (e.g. from .envrc), with MORSOR_DATABASE_URL naming the production database:
 #   MORSOR_DATABASE_URL  required, postgresql://user:pass@host[:port]/db?sslmode=require
 #   MORSOR_TROVE_SOURCE    required, e.g. s3://<bucket>
 #
@@ -15,16 +14,27 @@
 set -euo pipefail
 
 usage() {
-  sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//' >&2
 }
 
 case "${1:-}" in
   -h|--help) usage; exit 0 ;;
 esac
 
+cd "$(dirname "$0")"
+missing=()
+for v in MORSOR_DATABASE_URL MORSOR_TROVE_SOURCE; do
+  if [ -z "${!v:-}" ]; then
+    missing+=("$v")
+  fi
+done
+if [ ${#missing[@]} -gt 0 ]; then
+  echo "bootrun-proddb.sh: not set: ${missing[*]} (see --help)" >&2
+  exit 1
+fi
+
 echo "Running against the PRODUCTION database (Flyway validate-only, polling off)" >&2
 
-cd "$(dirname "$0")"
 MORSOR_FLYWAY_VALIDATE_ONLY=true \
 MORSOR_POLL_ENABLED=false \
-  exec ./run-dev.sh "$@"
+  exec ./gradlew bootRun "$@"

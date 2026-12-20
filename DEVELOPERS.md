@@ -25,14 +25,14 @@ There are 4 pieces
 
 The app always needs two things from the environment (e.g. `.envrc`, see [envrc-template](./envrc-template)):
 
-- `MORSOR_DATABASE_URL`: the Postgres database (users, API tokens, dynamic troves, saved queries…), as a libpq URL: `postgresql://user:pass@host[:port]/db[?sslmode=require]`. For a local one, `docker compose up -d` and use `postgresql://morsor:morsor@localhost:5432/morsor`. Create a user to sign in with (see [Create a user](#create-a-user-once)).
+- `MORSOR_DATABASE_URL`: the Postgres database (users, API tokens, dynamic troves, saved queries…), as a libpq URL: `postgresql://user:pass@host[:port]/db[?sslmode=require]`.
 - `MORSOR_TROVE_SOURCE`: where troves come from: `s3://<bucket>` (see Option 2) or a file pattern such as `file:./fixtures/data/*.json` (the canned data).
 
 In a terminal:
 ```
 ./run-dev.sh
 ```
-It checks both are set, prints them (without the password), and runs `./gradlew bootRun`. Flyway migrates that database on startup, so point it at a development database, not production's.
+It needs Docker and `MORSOR_TROVE_SOURCE`. It starts a development Postgres in Docker (`./dev-postgres.sh`: container `morsor-dev-pg` on `127.0.0.1:5436`, data in the volume `morsor-dev-pg18`), uses it as the database (any `MORSOR_DATABASE_URL` you have set is ignored), and runs `./gradlew bootRun`. Flyway migrates it on startup and then seeds the user **dev / dev** (`dev/seed/`). To start over with an empty database: `docker rm -f morsor-dev-pg && docker volume rm morsor-dev-pg18`.
 
 ### Option 1. Using the canned data:
 
@@ -226,12 +226,6 @@ pip install bcrypt   # or pip3 install bcrypt
 ```
 
 
-### Start psql using the included docker-compose (when needed)
-
-```bash
-docker compose up -d
-```
-
 
 ### Database schema (Flyway)
 
@@ -243,7 +237,7 @@ Migrations live under `src/main/resources/db/migration/h2+postgres/` (one script
 
 ### Create a user (once)
 
-Every database needs at least one user to sign in with:
+Every database except `./run-dev.sh`'s (which has dev / dev) needs at least one user to sign in with:
 
 ```bash
 python3 scripts/create-user.py
@@ -263,7 +257,7 @@ INSERT 0 1
 ./bootrun-proddb.sh
 ```
 
-`MORSOR_DATABASE_URL` must name the production database (e.g. in `.envrc`). The script runs `./run-dev.sh` with Flyway validate-only (`MORSOR_FLYWAY_VALIDATE_ONLY=true`: startup fails if this build has migrations prod lacks; it never migrates prod) and trove polling off (`MORSOR_POLL_ENABLED=false`). Sign in with a prod user. Edits made in the local app (dynamic troves, saved queries, etc.) are real prod writes.
+`MORSOR_DATABASE_URL` must name the production database (e.g. in `.envrc`). The script runs `./gradlew bootRun` on it with Flyway validate-only (`MORSOR_FLYWAY_VALIDATE_ONLY=true`: startup fails if this build has migrations prod lacks; it never migrates prod) and trove polling off (`MORSOR_POLL_ENABLED=false`). Sign in with a prod user. Edits made in the local app (dynamic troves, saved queries, etc.) are real prod writes.
 
 `./pgsql-prod.sh` opens `psql` on `MORSOR_DATABASE_URL`; extra arguments go to `psql` (e.g. `./pgsql-prod.sh -c '\dt'`).
 

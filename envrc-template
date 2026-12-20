@@ -1,9 +1,8 @@
-# Required: the database and the trove source. ./run-dev.sh runs the app with them.
+# Required: the database and the trove source.
 
 # Postgres (users, API tokens, dynamic troves, saved queries...), as a libpq URL (the form psql and pg_dump take).
-# Local: docker compose up -d, then postgresql://morsor:morsor@localhost:5432/morsor
-# Pointed at production, run the app with ./bootrun-proddb.sh (Flyway validate-only), not ./run-dev.sh,
-# which would migrate it. Percent-encode any @ / : # ? % in the password.
+# Used by ./bootrun-proddb.sh (production's, Flyway validate-only) and ./pgsql-prod.sh. ./run-dev.sh ignores it:
+# it uses its own Postgres in Docker. Percent-encode any @ / : # ? % in the password.
 export MORSOR_DATABASE_URL='postgresql://user:password@host:5432/database?sslmode=require'
 
 # Where troves come from: s3://<bucket> (see DATA.md), or the canned data file:./fixtures/data/*.json
