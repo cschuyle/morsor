@@ -1,15 +1,18 @@
-import { StrictMode, useState, useEffect } from 'react'
+import { StrictMode, Suspense, lazy, useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import './index.css'
-import App from './App'
-import About from './About'
-import MobileApp from './MobileApp'
-import MobileAbout from './MobileAbout'
-import History from './History'
-import TroveGroups from './TroveGroups'
-import Login from './Login'
 import { RequireAuth } from './RequireAuth'
+
+// Each page is its own file, fetched when its route is first opened: a device downloads the
+// desktop or the mobile page, not both.
+const App = lazy(() => import('./App'))
+const About = lazy(() => import('./About'))
+const MobileApp = lazy(() => import('./MobileApp'))
+const MobileAbout = lazy(() => import('./MobileAbout'))
+const History = lazy(() => import('./History'))
+const TroveGroups = lazy(() => import('./TroveGroups'))
+const Login = lazy(() => import('./Login'))
 
 function isMobileDevice(): boolean {
   if (typeof navigator === 'undefined' || typeof window === 'undefined') return false
@@ -43,6 +46,7 @@ function RootOrRedirect() {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<RequireAuth><RootOrRedirect /></RequireAuth>} />
         <Route path="/about" element={<RequireAuth><About /></RequireAuth>} />
@@ -52,6 +56,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/mobile" element={<RequireAuth><MobileApp /></RequireAuth>} />
         <Route path="/mobile/about" element={<RequireAuth><MobileAbout /></RequireAuth>} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   </StrictMode>,
 )

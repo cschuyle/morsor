@@ -38,5 +38,14 @@ export default defineConfig({
   build: {
     outDir: '../src/main/resources/static',
     emptyOutDir: true,
+    rolldownOptions: {
+      output: {
+        // Libraries in a file of their own: it changes only when a dependency does, so browsers
+        // keep it cached across releases.
+        codeSplitting: {
+          groups: [{ name: 'vendor', test: /[\\/]node_modules[\\/]/ }],
+        },
+      },
+    },
   },
 })
