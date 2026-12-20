@@ -21,7 +21,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-if [ "$force" != true ] && [ -n "$(git status --porcelain)" ]; then
+if [ "$force" != true ] && [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   echo "Error: there are uncommitted changes. Commit or stash them before deploying, or use -f to force." >&2
   exit 1
 fi
@@ -41,29 +41,12 @@ if [ "$tests" = true ]; then
   (cd frontend && npm test) || { echo "Error: a frontend test failed; not deploying." >&2; exit 1; }
 fi
 
-morsor_registry_default="namespace/morsor"
-
-# Default image coordinates
-: "${MORSOR_REGISTRY:=$morsor_registry_default}"
-
-# Derive unified version string if not already provided
+: "${MORSOR_REGISTRY:=cschuyle/morsor}"
+: "${MORSOR_ARCHITECTURE:=linux/amd64}"
+# Version, as in pnit: the deploy time in UTC and the commit, YYYY-MM-DD_hh.mm.ss_<short sha>.
 if [ -z "${MORSOR_VERSION:-}" ]; then
-  GIT_SHA_SHORT="$(git rev-parse --short=7 HEAD)"
-  BUILD_DATE="$(date +%Y%m%d)"
-  # 24-hour HHMM timestamp, zero-padded to 4 digits (e.g. 0016, 1430)
-  BUILD_TIME_HHMM="$(date +%H%M)"
-  BUILD_TIME_HHMM="$(printf '%04d' $((10#${BUILD_TIME_HHMM})))"
-  MORSOR_VERSION="${BUILD_DATE}-${BUILD_TIME_HHMM}-${GIT_SHA_SHORT}"
+  MORSOR_VERSION="$(date -u +%Y-%m-%d_%H.%M.%S)_$(git rev-parse --short HEAD)"
 fi
-
-if [[ "$MORSOR_REGISTRY" == "$morsor_registry_default" ]]
-then
-  echo "
-*** WARNING *** Using the default Docker registy name '$MORSOR_REGISTRY'. 
-You should change it. See envrc=template for more information.
-"
-fi
-
 echo "Using Docker registry coordinates '$MORSOR_REGISTRY:$MORSOR_VERSION'"
 
 # Verify we can actually push to the target registry before doing the (slow) build.
@@ -168,31 +151,19 @@ check_docker_hub_push_access() {
 
 check_docker_hub_push_access "$MORSOR_REGISTRY" || exit 1
 
-# Note: MORSOR_ARCHITECTURE for cloud is probably linux/amd64
-if [ -n "${MORSOR_ARCHITECTURE}" ]; then
-  echo "Building for architecture: ${MORSOR_ARCHITECTURE}"
-  (set -x && docker build --platform "${MORSOR_ARCHITECTURE}" \
-    --build-arg MORSOR_VERSION="${MORSOR_VERSION}" \
-    -t morsor \
-    -t "${MORSOR_REGISTRY}:${MORSOR_VERSION}" \
-    -t "${MORSOR_REGISTRY}:latest" \
-    .)
-else
-  echo "Building for host architecture"
-  (set -x && docker build \
-    --build-arg MORSOR_VERSION="${MORSOR_VERSION}" \
-    -t morsor \
-    -t "${MORSOR_REGISTRY}:${MORSOR_VERSION}" \
-    -t "${MORSOR_REGISTRY}:latest" \
-    .)
-fi
+echo "Building for architecture: ${MORSOR_ARCHITECTURE}"
+(set -x && docker build --platform "${MORSOR_ARCHITECTURE}" \
+  --build-arg MORSOR_VERSION="${MORSOR_VERSION}" \
+  -t morsor \
+  -t "${MORSOR_REGISTRY}:${MORSOR_VERSION}" \
+  -t "${MORSOR_REGISTRY}:latest" \
+  .)
 docker push "${MORSOR_REGISTRY}:${MORSOR_VERSION}"
 docker push "${MORSOR_REGISTRY}:latest"
 
 # Tag this commit with the deployed version and push the tag
 tag="release-v${MORSOR_VERSION}"
-set +x
-git tag -a "$tag" -m "Deploy moocho version ${MORSOR_VERSION} to ${MORSOR_REGISTRY}"
+git tag -a "$tag" -m "Deploy morsor version ${MORSOR_VERSION} to ${MORSOR_REGISTRY}"
 git push origin "$tag"
 
 # Last, the branch: what's deployed is on origin (the check above made sure this only adds to it).

@@ -136,8 +136,8 @@ The script `deploy/image.sh` builds the image, pushes it to a registry, tags the
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `MORSOR_REGISTRY` | `cschuyle/morsor` | Image repository used for tagging and push (e.g. `myregistry.io/user/morsor`). |
-| `MORSOR_VERSION` | `latest` | Image tag (e.g. `1.0.0` or `latest`). |
-| `MORSOR_ARCHITECTURE` | *(unset)* | Docker build platform (e.g. `linux/amd64`, `linux/arm64`). If unset or empty, `docker build` is run without `--platform` (host default). |
+| `MORSOR_VERSION` | deploy time (UTC) and commit, e.g. `2026-12-20_19.10.00_abc1234` | Image tag; also pushed as `latest`. |
+| `MORSOR_ARCHITECTURE` | `linux/amd64` | Docker build platform (what Render runs). |
 
 Example:
 

@@ -30,9 +30,9 @@ export AWS_SECRET_ACCESS_KEY=...
 #export MORSOR_SESSION_TIMEOUT=12h
 
 # Docker image settings (deploy/image.sh)
-# Build platform. If unset, the build uses the local architecture; most hosts need linux/amd64.
-export MORSOR_ARCHITECTURE=linux/amd64
-# Image repository and name. If unset, the deploy script uses this placeholder (and warns): set your own.
-export MORSOR_REGISTRY=namespace/morsor
-# Image version. If unset, the deploy script uses a datetime and sha.
+# Build platform (default linux/amd64: what Render runs).
+#export MORSOR_ARCHITECTURE=linux/amd64
+# Image repository and name (default cschuyle/morsor).
+#export MORSOR_REGISTRY=cschuyle/morsor
+# Image version (default: the deploy time in UTC and the commit).
 #export MORSOR_VERSION=latest
