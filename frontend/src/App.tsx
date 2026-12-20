@@ -15,6 +15,7 @@ import {
   mergeGalleryExtraSortKeys,
   buildSortedGallerySortOptions,
 } from './SearchResultsGrid'
+import { nextSortChain, primarySortKey } from './sortChain'
 import { DuplicateResultsView } from './DuplicateResultsView'
 import { UniquesResultsView } from './UniquesResultsView'
 import { getApiAuthHeaders, readApiErrorMessage } from './apiAuth'
@@ -304,7 +305,9 @@ function App() {
   /** True once the user picked a sort for this kind of query; otherwise a trove-declared default sort may apply. */
   const searchSortPicked = isStarQuery ? starSortBy != null : otherSortBy != null
   /** Grid sort indicator: none while the server shows a trove's default order. */
-  const gridSortBy = searchResult?.defaultSortApplied && !searchSortPicked ? null : effectiveSortBy
+  // The grid sorts by a chain of columns (see sortChain.ts); its arrow shows the first.
+  const gridSortChain = searchResult?.defaultSortApplied && !searchSortPicked ? null : effectiveSortBy
+  const gridSortBy = primarySortKey(gridSortChain)
 
   const extraFieldKeysOnPage = useMemo(() => {
     if (searchMode !== 'search' || !Array.isArray(searchResult?.results)) {
@@ -320,7 +323,7 @@ function App() {
     return mergeGalleryExtraSortKeys(
       searchResult?.availableExtraFieldKeys,
       searchResult?.results,
-      effectiveSortBy
+      primarySortKey(effectiveSortBy)
     )
   }, [searchMode, searchResult?.availableExtraFieldKeys, searchResult?.results, effectiveSortBy])
 
@@ -2161,7 +2164,8 @@ function App() {
 
   function handleGridSortChange(newSortBy, newSortDir) {
     const pageNum = searchResult != null && typeof searchResult.page === 'number' ? searchResult.page : 0
-    fetchSearch(pageNum, null, null, newSortBy, newSortDir)
+    const sortBy = newSortBy ? nextSortChain(gridSortChain, effectiveSortDir, newSortBy, newSortDir) : newSortBy
+    fetchSearch(pageNum, null, null, sortBy, newSortDir)
   }
 
   function handleGallerySortChange(e) {
@@ -2193,7 +2197,7 @@ function App() {
     fetchSearch(pageNum, null, null, effectiveSortBy, nextDir)
   }
 
-  const gallerySortValue = gallerySortSelectValue(effectiveSortBy)
+  const gallerySortValue = gallerySortSelectValue(primarySortKey(effectiveSortBy))
   const gallerySortAfterFilterSlot = searchResultsViewMode === 'gallery'
     ? (
       <div className="gallery-sort-wrap">

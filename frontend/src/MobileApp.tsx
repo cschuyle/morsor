@@ -30,6 +30,7 @@ import {
   mergeGalleryExtraSortKeys,
   buildSortedGallerySortOptions,
 } from './SearchResultsGrid'
+import { nextSortChain, primarySortKey } from './sortChain'
 import { DuplicateResultsView } from './DuplicateResultsView'
 import { UniquesResultsView } from './UniquesResultsView'
 import { isCompareToSelfVisible } from './compareToSelfVisible'
@@ -285,7 +286,9 @@ function MobileApp() {
   /** True once the user picked a sort for this kind of query; otherwise a trove-declared default sort may apply. */
   const searchSortPicked = isStarQuery ? starSortBy != null : otherSortBy != null
   /** Grid sort indicator: none while the server shows a trove's default order. */
-  const gridSortBy = searchResult?.defaultSortApplied && !searchSortPicked ? null : effectiveSortBy
+  // The grid sorts by a chain of columns (see sortChain.ts); its arrow shows the first.
+  const gridSortChain = searchResult?.defaultSortApplied && !searchSortPicked ? null : effectiveSortBy
+  const gridSortBy = primarySortKey(gridSortChain)
 
   const isDupOrUniques = searchMode === 'duplicates' || searchMode === 'uniques'
 
@@ -2050,11 +2053,11 @@ function MobileApp() {
       mergeGalleryExtraSortKeys(
         searchResult?.availableExtraFieldKeys,
         searchResult?.results,
-        effectiveSortBy
+        primarySortKey(effectiveSortBy)
       )
     )
   }, [searchMode, searchResult?.availableExtraFieldKeys, searchResult?.results, effectiveSortBy])
-  const mobileGallerySortValue = gallerySortSelectValue(effectiveSortBy)
+  const mobileGallerySortValue = gallerySortSelectValue(primarySortKey(effectiveSortBy))
   const mobileGallerySortAfterFilterSlot = effectiveSearchResultsViewMode === 'gallery'
     ? (
       <div className="mobile-gallery-sort-dropdown-wrap" ref={gallerySortDropdownRef}>
@@ -3605,7 +3608,9 @@ onClick={() => {
                   sortBy={gridSortBy}
                   sortDir={effectiveSortDir}
                   titleFieldLabel={searchResult?.titleField ?? null}
-                  onSortChange={(col, dir) => fetchSearch(0, col, dir)}
+                  onSortChange={(col, dir) =>
+                    fetchSearch(0, col ? nextSortChain(gridSortChain, effectiveSortDir, col, dir) : col, dir)
+                  }
                   showScoreColumn={searchQuery.trim() !== '*'}
                   viewMode={effectiveSearchResultsViewMode}
                   afterFilterSlot={mobileGallerySortAfterFilterSlot}

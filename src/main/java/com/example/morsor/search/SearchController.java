@@ -275,16 +275,8 @@ public class SearchController {
                 all = all.stream().sorted(cmp).toList();
             }
         } else if (sortRequested) {
-            String effectiveSortBy = sortByVal != null ? sortByVal : "score";
-            Comparator<SearchResultWithScore> cmp;
-            if (effectiveSortBy.regionMatches(true, 0, EXTRA_SORT_PREFIX, 0, EXTRA_SORT_PREFIX.length())) {
-                cmp = comparatorForExtraFieldSort(effectiveSortBy, descending);
-            } else {
-                cmp = comparatorForWithScore(effectiveSortBy);
-                if (cmp != null && descending) {
-                    cmp = cmp.reversed();
-                }
-            }
+            Comparator<SearchResultWithScore> cmp =
+                    comparatorForSortChain(sortByVal != null ? sortByVal : "score", descending);
             if (cmp != null) {
                 all = all.stream().sorted(cmp).toList();
             }
@@ -740,6 +732,48 @@ public class SearchController {
             sharedTroveId = troveId;
         }
         return shared;
+    }
+
+    /**
+     * A sort over one or more keys, comma-separated, most significant first: the first in {@code sortDir}'s
+     * direction, each later one (a tie-breaker, e.g. the previously picked column) as {@code key:asc} or
+     * {@code key:desc}. Example: {@code extra:prescription,title:asc} with {@code sortDir=desc}.
+     */
+    static Comparator<SearchResultWithScore> comparatorForSortChain(String sortBy, boolean firstDescending) {
+        Comparator<SearchResultWithScore> chain = null;
+        String[] parts = sortBy.split(",");
+        for (int i = 0; i < parts.length; i++) {
+            String key = parts[i].trim();
+            boolean desc = firstDescending;
+            if (i > 0) {
+                int colon = key.lastIndexOf(':');
+                if (colon < 0) {
+                    continue;
+                }
+                String dir = key.substring(colon + 1);
+                if (!"asc".equalsIgnoreCase(dir) && !"desc".equalsIgnoreCase(dir)) {
+                    continue;
+                }
+                desc = "desc".equalsIgnoreCase(dir);
+                key = key.substring(0, colon).trim();
+            }
+            if (key.isEmpty()) {
+                continue;
+            }
+            Comparator<SearchResultWithScore> c = comparatorForSortKey(key, desc);
+            if (c != null) {
+                chain = chain == null ? c : chain.thenComparing(c);
+            }
+        }
+        return chain;
+    }
+
+    private static Comparator<SearchResultWithScore> comparatorForSortKey(String key, boolean descending) {
+        if (key.regionMatches(true, 0, EXTRA_SORT_PREFIX, 0, EXTRA_SORT_PREFIX.length())) {
+            return comparatorForExtraFieldSort(key, descending);
+        }
+        Comparator<SearchResultWithScore> c = comparatorForWithScore(key);
+        return c != null && descending ? c.reversed() : c;
     }
 
     /** Chains the schema's default sort keys; the title field sorts by title, other fields as extra fields. */

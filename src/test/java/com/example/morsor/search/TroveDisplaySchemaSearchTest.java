@@ -105,6 +105,25 @@ class TroveDisplaySchemaSearchTest {
     }
 
     @Test
+    void earlierPickedColumnBreaksTiesInTheNewSort() throws Exception {
+        load(MEDS);
+        // Sorted by medication, then by prescription: prescriptions first, each group still A→Z by medication.
+        SearchResponse r = search("extra:prescription,title:asc", "desc", false);
+        assertThat(titles(r)).containsExactly("escitalopram", "ezetimibe", "metformin", "ashwagandha", "magnesium");
+        SearchResponse byBrandThenMed = search("extra:brand-name,title:desc", "asc", true);
+        // Brand A→Z, missing brand last; ties (no brand) by medication Z→A.
+        assertThat(titles(byBrandThenMed))
+                .containsExactly("ashwagandha", "aspirin", "escitalopram", "ezetimibe", "metformin", "magnesium");
+    }
+
+    @Test
+    void sortChainIgnoresMalformedTieBreakers() throws Exception {
+        load(MEDS);
+        SearchResponse r = search("title,extra:prescription,bogus:sideways", "asc", false);
+        assertThat(titles(r)).containsExactly("ashwagandha", "escitalopram", "ezetimibe", "magnesium", "metformin");
+    }
+
+    @Test
     void mixedTrovesIgnoreDisplaySchema() throws Exception {
         load(MEDS, VINYL);
         SearchResponse r = search(null, null, false);
