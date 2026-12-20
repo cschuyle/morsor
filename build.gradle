@@ -40,6 +40,10 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    // Tests use their own H2 database and fixture troves (application-test.properties). Environment
+    // variables outrank that file, so a shell with MORSOR_DATABASE_URL or MORSOR_TROVE_SOURCE set
+    // (e.g. pointed at production) would otherwise run the tests against it. Don't pass any through.
+    environment = environment.findAll { k, v -> !k.startsWith('MORSOR_') }
 }
 
 // Locate the npm executable robustly. Gradle's Exec uses the (possibly stale) PATH the
