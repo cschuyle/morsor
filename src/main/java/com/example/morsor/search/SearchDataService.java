@@ -168,6 +168,8 @@ public class SearchDataService {
     private final Map<String, String> troveMetadata = new ConcurrentHashMap<>();
     /** Full trove JSON as loaded from file or S3 (before indexing flattening). */
     private final Map<String, String> troveSourceDocuments = new ConcurrentHashMap<>();
+    /** Collection-level display settings by troveId; only troves that declare any (see {@link TroveDisplaySchema}). */
+    private final Map<String, TroveDisplaySchema> troveDisplaySchemas = new ConcurrentHashMap<>();
     private final Object mergeLock = new Object();
     private Directory luceneDirectory;
     private IndexSearcher luceneSearcher;
@@ -232,6 +234,7 @@ public class SearchDataService {
         effectiveIds.forEach(id -> {
             troveMetadata.remove(id);
             troveSourceDocuments.remove(id);
+            troveDisplaySchemas.remove(id);
         });
 
         Set<String> loadedTroveIds = java.util.Collections.synchronizedSet(new TreeSet<>());
@@ -280,6 +283,7 @@ public class SearchDataService {
         log.info("SearchDataService.reloadData() started");
         troveMetadata.clear();
         troveSourceDocuments.clear();
+        troveDisplaySchemas.clear();
         Set<String> onlyIds = parseTroveIds(onlyTroveIds);
         Set<String> excludeIds = parseTroveIds(excludeTroveIds);
         Set<String> loadedTroveIds = java.util.Collections.synchronizedSet(new TreeSet<>());
@@ -2513,6 +2517,11 @@ public class SearchDataService {
         return textOrNull(collectionNode, "trove_id");
     }
 
+    /** Display settings the trove declared, or null. */
+    public TroveDisplaySchema getTroveDisplaySchema(String troveId) {
+        return troveId != null ? troveDisplaySchemas.get(troveId) : null;
+    }
+
     private void storeTroveSourceDocuments(JsonNode root, String fallbackTroveId) {
         if (root == null || root.isNull()) {
             return;
@@ -2533,6 +2542,12 @@ public class SearchDataService {
         }
         if (troveId == null || troveId.isEmpty()) {
             return;
+        }
+        TroveDisplaySchema schema = TroveDisplaySchema.fromCollectionNode(collectionNode);
+        if (schema != null) {
+            troveDisplaySchemas.put(troveId, schema);
+        } else {
+            troveDisplaySchemas.remove(troveId);
         }
         try {
             troveSourceDocuments.put(troveId, objectMapper.writerWithDefaultPrettyPrinter()

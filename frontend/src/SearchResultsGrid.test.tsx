@@ -97,10 +97,39 @@ describe('gridExtraFieldKeys', () => {
     const rows = [{ id: 'a', title: 'a', extraFields: { addedOn: '2026-11-03T12:00:00Z' } }]
     expect(gridExtraFieldKeys([], undefined, rows)).toEqual(['addedOn'])
   })
+
+  it('puts the troves\' default columns first, in declared order, then picks', () => {
+    expect(gridExtraFieldKeys(new Set(['isbn', 'dosage']), ['active', 'dosage', 'isbn'], [], ['dosage', 'active']))
+      .toEqual(['dosage', 'active', 'isbn'])
+  })
 })
 
 describe('pickableExtraFieldKeys', () => {
   it('keeps auto columns out of the picker', () => {
     expect(pickableExtraFieldKeys(['addedOn', 'isbn'])).toEqual(['isbn'])
+  })
+
+  it('keeps the troves\' default columns out of the picker', () => {
+    expect(pickableExtraFieldKeys(['active', 'dosage', 'isbn'], ['dosage', 'active'])).toEqual(['isbn'])
+  })
+})
+
+describe('SearchResultsGrid title column label', () => {
+  it('labels the title column with the troves\' title field', () => {
+    render(
+      <SearchResultsGrid
+        data={[{ id: '1', title: 'escitalopram', trove: 'meds', extraFields: { 'brand-name': 'Lexapro' } }]}
+        titleFieldLabel="medication"
+        visibleExtraFieldKeys={['brand-name']}
+      />,
+    )
+    expect(screen.getByRole('columnheader', { name: /Medication/ })).toBeTruthy()
+    expect(screen.queryByRole('columnheader', { name: /^Title/ })).toBeNull()
+    expect(screen.getByRole('columnheader', { name: /Brand Name/ })).toBeTruthy()
+  })
+
+  it('keeps "Title" without a title field', () => {
+    render(<SearchResultsGrid data={[{ id: '1', title: 'x', trove: 't' }]} />)
+    expect(screen.getByRole('columnheader', { name: /^Title/ })).toBeTruthy()
   })
 })

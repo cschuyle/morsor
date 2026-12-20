@@ -2989,3 +2989,8 @@
   bottom: 72px;
   font-size: 0.82rem;
 }
+
+.mobile-default-filter-note {
+  margin: 0.25rem 0.5rem;
+  font-size: 0.9em;
+}

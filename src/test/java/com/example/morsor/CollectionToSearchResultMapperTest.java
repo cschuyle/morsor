@@ -2,6 +2,7 @@ package com.example.morsor;
 
 import com.example.morsor.search.CollectionToSearchResultMapper;
 import com.example.morsor.search.SearchResult;
+import com.example.morsor.search.TroveDisplaySchema;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -480,5 +481,56 @@ class CollectionToSearchResultMapperTest {
         assertThat(files).hasSize(1);
         assertThat(files.get(0)).containsEntry("source", "Disc 1/movie.mkv");
         assertThat(files.get(0)).containsEntry("duration_seconds", 120);
+    }
+
+    @Test
+    void titleFieldSuppliesTitleAndIsNotDuplicatedInExtraFields() throws Exception {
+        String json = """
+            {
+              "id": "meds", "name": "Meds",
+              "titleField": "medication",
+              "items": [
+                { "med": { "medication": "escitalopram", "brand-name": "Lexapro", "active": true, "prescription": true, "notes": ["n1", "n2"] } },
+                { "med": { "dosage": "10mg", "active": true } }
+              ]
+            }
+            """;
+        List<SearchResult> results = CollectionToSearchResultMapper.mapRootToSearchResults(objectMapper.readTree(json));
+        assertThat(results).hasSize(1);
+        SearchResult r = results.get(0);
+        assertThat(r.title()).isEqualTo("escitalopram");
+        assertThat(r.snippet()).isEqualTo("escitalopram");
+        assertThat(r.itemType()).isEqualTo("med");
+        assertThat(r.extraFields()).doesNotContainKey("medication");
+        assertThat(r.extraFields()).containsEntry("brand-name", "Lexapro");
+        assertThat(r.extraFields()).containsEntry("active", true);
+        assertThat(r.extraFields()).containsEntry("prescription", true);
+        assertThat(r.extraFields()).containsEntry("notes", List.of("n1", "n2"));
+        assertThat(r.rawSourceItem()).contains("\"medication\" : \"escitalopram\"");
+    }
+
+    @Test
+    void readsDisplaySchemaFromCollection() throws Exception {
+        String json = """
+            {
+              "id": "meds",
+              "titleField": "medication",
+              "columns": ["dosage", "active"],
+              "defaultSort": [ { "field": "prescription", "dir": "desc" }, { "field": "brand-name" } ],
+              "defaultFilter": { "active": true },
+              "items": []
+            }
+            """;
+        TroveDisplaySchema schema = TroveDisplaySchema.fromCollectionNode(objectMapper.readTree(json));
+        assertThat(schema.titleField()).isEqualTo("medication");
+        assertThat(schema.columns()).containsExactly("dosage", "active");
+        assertThat(schema.defaultSort()).containsExactly(
+                new TroveDisplaySchema.SortKey("prescription", true),
+                new TroveDisplaySchema.SortKey("brand-name", false));
+        assertThat(schema.defaultFilter()).containsEntry("active", true);
+        assertThat(schema.passesDefaultFilter(Map.of("active", true))).isTrue();
+        assertThat(schema.passesDefaultFilter(Map.of("active", false))).isFalse();
+        assertThat(schema.passesDefaultFilter(Map.of())).isFalse();
+        assertThat(TroveDisplaySchema.fromCollectionNode(objectMapper.readTree("{\"id\": \"x\", \"titles\": []}"))).isNull();
     }
 }

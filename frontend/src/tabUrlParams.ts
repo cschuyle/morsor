@@ -21,6 +21,8 @@ export type DeserializeActiveUrlResult = {
   requireFileTypes: string[]
   fileTypeQuickMode: FileTypeQuickModeValue
   thumbnailOnly: boolean
+  /** Show rows a trove's default filter hides (`all=1`). */
+  showAllRows: boolean
   boostTroveId: string | null
   searchView: 'list' | 'gallery'
   extraGridFields: string[]
@@ -92,6 +94,7 @@ export function deserializeActiveTabFromUrl(
     requireFileTypes: [],
     fileTypeQuickMode: normalizeFileTypeQuickMode(params.get('ftq')),
     thumbnailOnly: params.get('thumbs') === '1',
+    showAllRows: params.get('all') === '1',
     boostTroveId: null,
     searchView: 'list',
     extraGridFields: [],
@@ -137,6 +140,7 @@ export function deserializeActiveTabFromUrl(
       requireFileTypes,
       fileTypeQuickMode: normalizeFileTypeQuickMode(params.get('ftq')),
       thumbnailOnly: params.get('thumbs') === '1',
+      showAllRows: params.get('all') === '1',
       boostTroveId,
       searchView,
       extraGridFields: params.getAll('extraFields').map((s) => s.trim()).filter(Boolean),
@@ -196,6 +200,7 @@ export type SerializeTabUrlInput = {
   requiredFileTypes?: Set<string>
   fileTypeQuickMode: FileTypeQuickModeValue
   thumbnailOnly: boolean
+  showAllRows?: boolean
   boostTroveId: string | null
   searchView: 'list' | 'gallery'
   extraGridFields: Set<string>
@@ -239,6 +244,7 @@ export function serializeActiveTabToUrl(input: SerializeTabUrlInput): URLSearchP
       .forEach((f) => next.append('requireFileTypes', f))
     next.set('ftq', input.fileTypeQuickMode)
     if (input.thumbnailOnly) next.set('thumbs', '1')
+    if (input.showAllRows) next.set('all', '1')
     next.set('view', input.searchView === 'gallery' ? 'gallery' : 'list')
     const sortedExtra = [...input.extraGridFields].sort((a, b) => a.localeCompare(b))
     sortedExtra.forEach((k) => next.append('extraFields', k))
@@ -356,7 +362,8 @@ export function serializeUrlFromTabSessions(
   if (mode === 'search') {
     const s = sessions.search ?? emptySearchSession()
     const isStar = s.searchQuery.trim() === '*'
-    const effBy = isStar ? (s.starSortBy ?? 'title') : (s.otherSortBy ?? 'score')
+    // Only a picked sort goes in the URL (see App buildAppUrlParams).
+    const effBy = isStar ? s.starSortBy : s.otherSortBy
     const effDir = isStar ? (s.starSortDir ?? 'asc') : (s.otherSortDir ?? 'desc')
     return serializeActiveTabToUrl({
       mode: 'search',

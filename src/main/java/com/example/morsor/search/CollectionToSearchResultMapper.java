@@ -32,6 +32,9 @@ import org.slf4j.LoggerFactory;
  * Titles format:
  * { "id", "name", "shortName", "titles": [ "Title 1", "Title 2", ... ] }
  *
+ * Items collections may declare {@code titleField} (and other display settings, see {@link TroveDisplaySchema}):
+ * the named item property then supplies the title when the item has no {@code title}.
+ *
  */
 public final class CollectionToSearchResultMapper {
     private static final Logger log = LoggerFactory.getLogger(CollectionToSearchResultMapper.class);
@@ -94,6 +97,7 @@ public final class CollectionToSearchResultMapper {
         if (items == null || !items.isArray()) {
             return;
         }
+        String titleField = TroveDisplaySchema.nonBlankText(collectionNode.get("titleField"));
         int index = 0;
         for (JsonNode itemWrapper : items) {
             if (!itemWrapper.isObject()) {
@@ -104,7 +108,7 @@ public final class CollectionToSearchResultMapper {
             if (item == null) {
                 continue;
             }
-            SearchResult r = mapItemToSearchResult(item, rawSourceItem, troveName, troveId, index);
+            SearchResult r = mapItemToSearchResult(item, rawSourceItem, troveName, troveId, index, titleField);
             if (r != null) {
                 out.add(r);
             }
@@ -178,7 +182,11 @@ public final class CollectionToSearchResultMapper {
         }
     }
 
-    private static SearchResult mapItemToSearchResult(JsonNode item, String rawSourceItem, String troveName, String troveId, int index) {
+    /**
+     * @param titleField collection-level {@code titleField}: item property used as the title when the item has no
+     *                   {@code title}; that property is then not copied into extraFields. Null when not declared.
+     */
+    private static SearchResult mapItemToSearchResult(JsonNode item, String rawSourceItem, String troveName, String troveId, int index, String titleField) {
         // SearchResult.id: ONLY the JSON property named exactly "id". Do not fall back to lpid, tintenfassId, or any
         // other *Id field—those stay in extraFields / raw JSON unless product owner approves otherwise.
         String id = text(item, "id");
@@ -187,9 +195,12 @@ public final class CollectionToSearchResultMapper {
         }
 
         String itemTypeRaw = text(item, "_itemType");
-        if (!hasNonEmptyTitleProperty(item)) {
+        String mappedTitleKey = titleField != null && !hasNonEmptyTitleProperty(item, "title") ? titleField : null;
+        String titleKey = mappedTitleKey != null ? mappedTitleKey : "title";
+        if (!hasNonEmptyTitleProperty(item, titleKey)) {
             log.error(
-                    "Skipping item during import: required non-empty JSON property \"title\" is missing (troveId={} index={} itemType={})",
+                    "Skipping item during import: required non-empty JSON property \"{}\" is missing (troveId={} index={} itemType={})",
+                    titleKey,
                     troveId,
                     index,
                     itemTypeRaw != null ? itemTypeRaw : "(unknown)");
@@ -198,13 +209,16 @@ public final class CollectionToSearchResultMapper {
 
         String title = text(item, "display-title");
         if (title == null || title.isEmpty()) {
-            title = text(item, "title");
+            title = text(item, titleKey);
         }
         if (title == null) {
             title = "";
         }
 
         String snippet = buildSnippet(item);
+        if (snippet == null) {
+            snippet = title;
+        }
         String thumbnailUrl = text(item, "smallImageUrl");
         boolean hasThumbnail = hasRealThumbnail(thumbnailUrl);
         String largeImageUrl = text(item, "largeImageUrl");
@@ -216,7 +230,7 @@ public final class CollectionToSearchResultMapper {
             itemUrl = text(item, "itemUrl");
         }
 
-        Map<String, Object> extraFields = buildExtraFields(item);
+        Map<String, Object> extraFields = buildExtraFields(item, mappedTitleKey);
         extraFields = mergeComputedExtraFields(item, extraFields);
         extraFields = mergeFileMetadataIntoExtraFields(item, extraFields);
         if ("littlePrinceItem".equals(itemTypeRaw)) {
@@ -232,12 +246,15 @@ public final class CollectionToSearchResultMapper {
         return new SearchResult(id, itemType, title, snippet, troveName, troveId, hasThumbnail, thumbnailUrl, largeImageUrl, rawSourceItem, files, itemUrl, extraFields);
     }
 
-    /** Import requires a JSON {@code title} string property (non-blank); {@code display-title} alone is not enough. */
-    private static boolean hasNonEmptyTitleProperty(JsonNode item) {
+    /**
+     * Import requires a JSON {@code title} string property (non-blank), or the collection's {@code titleField};
+     * {@code display-title} alone is not enough.
+     */
+    private static boolean hasNonEmptyTitleProperty(JsonNode item, String key) {
         if (item == null || !item.isObject()) {
             return false;
         }
-        JsonNode t = item.get("title");
+        JsonNode t = item.get(key);
         if (t == null || t.isNull()) {
             return false;
         }
@@ -287,7 +304,7 @@ public final class CollectionToSearchResultMapper {
     /**
      * JSON properties not mapped onto {@link SearchResult} top-level fields (any {@code itemType}).
      */
-    private static Map<String, Object> buildExtraFields(JsonNode item) {
+    private static Map<String, Object> buildExtraFields(JsonNode item, String mappedTitleKey) {
         if (item == null || !item.isObject()) {
             return null;
         }
@@ -295,7 +312,7 @@ public final class CollectionToSearchResultMapper {
         Iterator<Map.Entry<String, JsonNode>> it = item.fields();
         while (it.hasNext()) {
             Map.Entry<String, JsonNode> e = it.next();
-            if (MAPPED_ITEM_FIELD_KEYS.contains(e.getKey())) {
+            if (MAPPED_ITEM_FIELD_KEYS.contains(e.getKey()) || e.getKey().equals(mappedTitleKey)) {
                 continue;
             }
             Object javaVal = PRETTY_MAPPER.convertValue(e.getValue(), Object.class);

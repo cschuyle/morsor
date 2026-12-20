@@ -17,6 +17,34 @@ This is a specialized format that I use for my collection of translations of the
 
 _Fun Fact_: This is I use on my [Le Petit Prince International](https://lepetitprince.international) site to exhibit my Little Prince collection.
 
+## Trove display settings
+
+Any `items` trove may declare, at collection level, how its results are titled, shown and ordered:
+
+```json
+{
+  "id": "meds",
+  "name": "Meds",
+  "titleField": "medication",
+  "columns": ["dosage", "brand-name", "purpose", "active", "prescription", "notes"],
+  "defaultSort": [
+    { "field": "prescription", "dir": "desc" },
+    { "field": "brand-name", "dir": "asc" }
+  ],
+  "defaultFilter": { "active": true },
+  "items": [
+    { "med": { "medication": "escitalopram", "dosage": "10mg", "brand-name": "Lexapro", "purpose": "anxiety", "active": true, "prescription": true } }
+  ]
+}
+```
+
+- **`titleField`**: item property used as the title when an item has no `title`. It is not repeated as an extra field. When it applies (see below), the title column is labelled with it ("Medication").
+- **`columns`**: extra fields shown automatically as list columns, in this order. They sort like any extra field.
+- **`defaultSort`**: applied when the user hasn't picked a sort. `field` is an extra field (or the `titleField`); `dir` is `asc` (default) or `desc`. Booleans sort `false` < `true`. Rows missing a field sort last within their group. Clicking a column header overrides it.
+- **`defaultFilter`**: `{field: value}`; rows whose field doesn't equal the value (or lack it) are hidden. The results header shows how many are hidden, with a toggle to show them (`all=1` in the page URL, `showAll=true` on `/api/search`).
+
+`titleField` always maps titles. The other settings, and the title column label, apply only when every result comes from troves with the same declaration. Mixed results show everything with default ordering.
+
 ## Canned data
 
 See [fixtures/data](./fixtures/data) for examples.

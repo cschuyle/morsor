@@ -26,6 +26,7 @@ import { appendQueryHistoryEntry } from './queryHistory'
 import { searchHistoryLabels, duplicatesHistoryLabels, uniquesHistoryLabels } from './queryHistoryLabels'
 import type { QueryResultTiming } from './queryResultTiming'
 import { QueryTimingText } from './QueryTimingText'
+import { DefaultFilterToggle } from './DefaultFilterToggle'
 import { formatCount, formatCacheBytes } from './formatCount'
 import { stableSet } from './stableSet'
 import {
@@ -231,6 +232,10 @@ function App() {
   })
   const [fileTypeQuickMode, setFileTypeQuickMode] = useState<FileTypeQuickModeValue>(() => normalizeFileTypeQuickMode(new URLSearchParams(window.location.search).get('ftq')))
   const [thumbnailOnly, setThumbnailOnly] = useState(() => new URLSearchParams(window.location.search).get('thumbs') === '1')
+  /** Show rows a trove's default filter hides (e.g. inactive meds). Ref mirrors state so a toggle refetches with the new value. */
+  const [showAllRows, setShowAllRows] = useState(() => new URLSearchParams(window.location.search).get('all') === '1')
+  const showAllRowsRef = useRef(showAllRows)
+  showAllRowsRef.current = showAllRows
   const [allAvailableFileTypes, setAllAvailableFileTypes] = useState<string[]>([])
   const [fileTypeDropdownOpen, setFileTypeDropdownOpen] = useState(false)
   const [extraFieldDropdownOpen, setExtraFieldDropdownOpen] = useState(false)
@@ -296,13 +301,17 @@ function App() {
   const isStarQuery = (searchQuery ?? '').trim() === '*'
   const effectiveSortBy = isStarQuery ? (starSortBy ?? 'title') : (otherSortBy ?? 'score')
   const effectiveSortDir = isStarQuery ? (starSortDir ?? 'asc') : (otherSortDir ?? 'desc')
+  /** True once the user picked a sort for this kind of query; otherwise a trove-declared default sort may apply. */
+  const searchSortPicked = isStarQuery ? starSortBy != null : otherSortBy != null
+  /** Grid sort indicator: none while the server shows a trove's default order. */
+  const gridSortBy = searchResult?.defaultSortApplied && !searchSortPicked ? null : effectiveSortBy
 
   const extraFieldKeysOnPage = useMemo(() => {
     if (searchMode !== 'search' || !Array.isArray(searchResult?.results)) {
       return [] as string[]
     }
-    return pickableExtraFieldKeys(collectExtraFieldKeysFromRows(searchResult.results))
-  }, [searchMode, searchResult?.results])
+    return pickableExtraFieldKeys(collectExtraFieldKeysFromRows(searchResult.results), searchResult.defaultColumns)
+  }, [searchMode, searchResult?.results, searchResult?.defaultColumns])
 
   const galleryExtraSortKeys = useMemo(() => {
     if (searchMode !== 'search') {
@@ -322,9 +331,9 @@ function App() {
 
   const visibleExtraFieldKeysForGrid = useMemo(
     () => searchMode === 'search'
-      ? gridExtraFieldKeys(extraGridFieldsSelected, searchResult?.availableExtraFieldKeys, searchResult?.results)
+      ? gridExtraFieldKeys(extraGridFieldsSelected, searchResult?.availableExtraFieldKeys, searchResult?.results, searchResult?.defaultColumns)
       : [...extraGridFieldsSelected],
-    [searchMode, extraGridFieldsSelected, searchResult?.availableExtraFieldKeys, searchResult?.results]
+    [searchMode, extraGridFieldsSelected, searchResult?.availableExtraFieldKeys, searchResult?.results, searchResult?.defaultColumns]
   )
 
   useEffect(() => {
@@ -437,7 +446,11 @@ function App() {
     if (fileTypesToUse.size > 0) fullKeyParams.set('fileTypes', [...fileTypesToUse].sort().join(','))
     if (requiredEffective.size > 0) fullKeyParams.set('requireFileTypes', [...requiredEffective].sort().join(','))
     if (thumbnailOnly) fullKeyParams.set('thumbs', '1')
+    if (showAllRowsRef.current) fullKeyParams.set('showAll', 'true')
     if (nextSortBy) { fullKeyParams.set('sortBy', nextSortBy); fullKeyParams.set('sortDir', nextSortDir) }
+    // Our own default sort (user picked none) may give way to a trove-declared default sort on the server.
+    const storedSortBy = fetchIsStarQuery ? starSortBy : otherSortBy
+    if (sortByOverride == null && storedSortBy == null) fullKeyParams.set('sortIsDefault', 'true')
     const fullCacheKey = `full:/api/search?${fullKeyParams}`
 
     abortControllerRef.current?.abort()
@@ -1173,6 +1186,8 @@ function App() {
       setRequiredFileTypes((prev) => stableSet(prev, new Set(u.requireFileTypes.map(normalizeFileTypeToken))))
       setFileTypeQuickMode(u.fileTypeQuickMode)
       setThumbnailOnly(u.thumbnailOnly)
+      setShowAllRows(u.showAllRows)
+      showAllRowsRef.current = u.showAllRows
       setBoostTroveId(u.boostTroveId)
       setSearchResultsViewMode(u.searchView)
       setExtraGridFieldsSelected((prev) => stableSet(prev, new Set(u.extraGridFields)))
@@ -1232,6 +1247,7 @@ function App() {
       boostTroveId?: string | null
       searchView?: 'list' | 'gallery'
       thumbnailOnly?: boolean
+      showAllRows?: boolean
       fileTypeQuickMode?: FileTypeQuickModeValue
       dupQuery?: string
       dupPrimary?: string
@@ -1251,7 +1267,8 @@ function App() {
     const rft = overrides.requiredFileTypes !== undefined ? overrides.requiredFileTypes : requiredFileTypes
     const sq = (searchQuery ?? '').trim()
     const isStar = sq === '*'
-    const effBy = mode === 'search' ? (isStar ? (starSortBy ?? 'title') : (otherSortBy ?? 'score')) : effectiveSortBy
+    // Search: only a sort the user picked goes in the URL, so a trove-declared default sort survives a reload.
+    const effBy = mode === 'search' ? (isStar ? starSortBy : otherSortBy) : effectiveSortBy
     const effDir = mode === 'search' ? (isStar ? (starSortDir ?? 'asc') : (otherSortDir ?? 'desc')) : effectiveSortDir
     return serializeActiveTabToUrl({
       mode,
@@ -1264,6 +1281,7 @@ function App() {
       requiredFileTypes: rft,
       fileTypeQuickMode: overrides.fileTypeQuickMode ?? fileTypeQuickMode,
       thumbnailOnly: overrides.thumbnailOnly ?? thumbnailOnly,
+      showAllRows: overrides.showAllRows ?? showAllRowsRef.current,
       boostTroveId: overrides.boostTroveId !== undefined ? overrides.boostTroveId : boostTroveId,
       searchView: overrides.searchView ?? searchResultsViewMode,
       extraGridFields: extraGridFieldsSelected,
@@ -2131,6 +2149,14 @@ function App() {
     if (clamped - 1 !== currentPage) {
       goToPage(clamped - 1)
     }
+  }
+
+  function toggleShowAllRows() {
+    const next = !showAllRowsRef.current
+    showAllRowsRef.current = next
+    setShowAllRows(next)
+    setSearchParams(buildAppUrlParams({ showAllRows: next, searchPage0BasedOverride: 0 }), { replace: true })
+    if (queryRef.current.trim()) fetchSearch(0)
   }
 
   function handleGridSortChange(newSortBy, newSortDir) {
@@ -3838,7 +3864,7 @@ function App() {
                     </p>
                     <SearchResultsGrid
                       data={results}
-                      sortBy={effectiveSortBy}
+                      sortBy={gridSortBy}
                       sortDir={effectiveSortDir}
                       onSortChange={handleGridSortChange}
                       showScoreColumn={searchQuery.trim() !== '*'}
@@ -3882,6 +3908,11 @@ function App() {
                   <p className="search-count search-count-detail">
                     {formatCount(count)} item{count !== 1 ? 's' : ''} in {formatCount(trovesWithResults)} out of {formatCount(trovesInScope)} {scopeLabel}{hasSisterResults && <> <strong><em><span className="search-count-sister-note">{selectedTroveIds.size === 1 ? 'and its sisters' : 'and some sister trove(s)'}</span></em></strong></>}.
                     {totalPages > 1 && ` Showing ${formatCount(from)}–${formatCount(to)}.`}
+                    <DefaultFilterToggle
+                      hidden={searchResult.hiddenByDefaultFilter}
+                      showingAll={showAllRows}
+                      onToggle={toggleShowAllRows}
+                    />
                     <QueryTimingText timing={searchQueryTiming} />
                   </p>
                   <div className="search-results-options">
@@ -3911,7 +3942,7 @@ function App() {
                             const q = queryRef.current
                             if (q.trim()) {
                               const pageNum = searchResult != null && typeof searchResult.page === 'number' ? searchResult.page : 0
-                              fetchSearch(pageNum, null, null, effectiveSortBy, effectiveSortDir)
+                              fetchSearch(pageNum, null, null, searchSortPicked ? effectiveSortBy : null, searchSortPicked ? effectiveSortDir : null)
                             }
                           }}
                           aria-pressed={searchResultsViewMode === 'gallery'}
@@ -4049,12 +4080,13 @@ function App() {
                   </div>
                   <SearchResultsGrid
                     data={results}
-                    sortBy={effectiveSortBy}
+                    sortBy={gridSortBy}
                     sortDir={effectiveSortDir}
                     onSortChange={handleGridSortChange}
                     showScoreColumn={searchQuery.trim() !== '*'}
                     viewMode={searchResultsViewMode}
                     afterFilterSlot={gallerySortAfterFilterSlot}
+                    titleFieldLabel={searchResult.titleField ?? null}
                     hideTroveInGallery={selectedTroveIds.size === 1 && !hasSisterResults}
                     hideTroveInList={selectedTroveIds.size === 1 && !hasSisterResults}
                     showPdfSashInGallery

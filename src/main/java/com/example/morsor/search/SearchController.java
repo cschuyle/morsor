@@ -200,7 +200,9 @@ public class SearchController {
             @RequestParam(required = false, defaultValue = "0") int page,
             @RequestParam(required = false, defaultValue = "500") int size,
             @RequestParam(required = false) String sortBy,
-            @RequestParam(required = false) String sortDir) {
+            @RequestParam(required = false) String sortDir,
+            @RequestParam(required = false, defaultValue = "false") boolean showAll,
+            @RequestParam(required = false, defaultValue = "false") boolean sortIsDefault) {
         page = Math.max(0, page);
         size = Math.min(MAX_PAGE_SIZE, Math.max(1, size));
         validateTroveIds(trove);
@@ -244,11 +246,35 @@ public class SearchController {
         List<SearchResultWithScore> all = scored.stream()
                 .map(ss -> new SearchResultWithScore(ss.result(), isWildcard ? null : ss.score()))
                 .toList();
+        // Display settings declared by the troves (title field, columns, default filter/sort) apply only when every
+        // row comes from troves sharing the same declaration.
+        TroveDisplaySchema sharedSchema = sharedDisplaySchema(all);
+        Long hiddenByDefaultFilter = null;
+        if (sharedSchema != null && sharedSchema.defaultFilter() != null) {
+            if (showAll) {
+                hiddenByDefaultFilter = 0L;
+            } else {
+                List<SearchResultWithScore> kept = all.stream()
+                        .filter(r -> sharedSchema.passesDefaultFilter(r.result().extraFields()))
+                        .toList();
+                hiddenByDefaultFilter = (long) (all.size() - kept.size());
+                all = kept;
+            }
+        }
         String sortByVal = sortBy != null && !sortBy.isBlank() ? sortBy.trim() : null;
         String sortDirVal = sortDir != null && !sortDir.isBlank() ? sortDir.trim() : null;
         boolean sortRequested = sortByVal != null || sortDirVal != null;
         boolean descending = "desc".equalsIgnoreCase(sortDirVal != null ? sortDirVal : "asc");
-        if (sortRequested) {
+        // A trove-declared default sort replaces the client's own default (sortIsDefault) or a missing sort, never a
+        // sort the user picked.
+        boolean defaultSortApplied = sharedSchema != null && sharedSchema.defaultSort() != null
+                && (!sortRequested || sortIsDefault);
+        if (defaultSortApplied) {
+            Comparator<SearchResultWithScore> cmp = comparatorForDefaultSort(sharedSchema);
+            if (cmp != null) {
+                all = all.stream().sorted(cmp).toList();
+            }
+        } else if (sortRequested) {
             String effectiveSortBy = sortByVal != null ? sortByVal : "score";
             Comparator<SearchResultWithScore> cmp;
             if (effectiveSortBy.regionMatches(true, 0, EXTRA_SORT_PREFIX, 0, EXTRA_SORT_PREFIX.length())) {
@@ -302,7 +328,7 @@ public class SearchController {
         // Aggregates (trove/file-type counts, available filter options) don't depend on sort or
         // pagination, only on the filtered set, so cache them separately keyed on what shaped that set.
         String aggKey = "agg:" + cacheKey + ":ft:" + normalizedJoin(fileTypesFilter)
-                + ":rft:" + normalizedJoin(requireParsed) + ":thumbs:" + thumbs;
+                + ":rft:" + normalizedJoin(requireParsed) + ":thumbs:" + thumbs + ":all:" + showAll;
         List<SearchResultWithScore> aggInput = all;
         SearchCache.SingleCacheResult<SearchAggregates> aggResult = searchCache.getOrComputeSingle(
                 aggKey,
@@ -317,7 +343,11 @@ public class SearchController {
                 ? null : "Result not cached (cache memory limit reached). Pagination may be slower.";
         return new SearchResponse(total, pageResults, page, size, aggregates.troveCounts(),
                 aggregates.availableFileTypes(), aggregates.fileTypeCounts(), aggregates.availableExtraFieldKeys(),
-                warning, caveats);
+                warning, caveats,
+                sharedSchema != null ? sharedSchema.titleField() : null,
+                sharedSchema != null ? sharedSchema.columns() : null,
+                hiddenByDefaultFilter,
+                defaultSortApplied);
     }
 
     /** Aggregates over a filtered result set: trove/file-type hit counts and available filter options. */
@@ -692,6 +722,45 @@ public class SearchController {
     }
 
     private static final String EXTRA_SORT_PREFIX = "extra:";
+
+    /** The display schema shared by every row's trove, or null when any row's trove has none or they differ. */
+    private TroveDisplaySchema sharedDisplaySchema(List<SearchResultWithScore> rows) {
+        TroveDisplaySchema shared = null;
+        String sharedTroveId = null;
+        for (SearchResultWithScore rw : rows) {
+            String troveId = rw.result() != null ? rw.result().troveId() : null;
+            if (troveId != null && troveId.equals(sharedTroveId)) {
+                continue;
+            }
+            TroveDisplaySchema schema = searchDataService.getTroveDisplaySchema(troveId);
+            if (schema == null || (shared != null && !shared.equals(schema))) {
+                return null;
+            }
+            shared = schema;
+            sharedTroveId = troveId;
+        }
+        return shared;
+    }
+
+    /** Chains the schema's default sort keys; the title field sorts by title, other fields as extra fields. */
+    private static Comparator<SearchResultWithScore> comparatorForDefaultSort(TroveDisplaySchema schema) {
+        Comparator<SearchResultWithScore> chain = null;
+        for (TroveDisplaySchema.SortKey key : schema.defaultSort()) {
+            Comparator<SearchResultWithScore> c;
+            if (key.field().equals(schema.titleField()) || "title".equals(key.field())) {
+                c = comparatorForWithScore("title");
+                if (c != null && key.descending()) {
+                    c = c.reversed();
+                }
+            } else {
+                c = comparatorForExtraFieldSort(EXTRA_SORT_PREFIX + key.field(), key.descending());
+            }
+            if (c != null) {
+                chain = chain == null ? c : chain.thenComparing(c);
+            }
+        }
+        return chain;
+    }
 
     /**
      * Sort by an extra JSON key: rows with no value (missing / blank) always sort after rows with a value,

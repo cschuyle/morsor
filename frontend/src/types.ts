@@ -31,6 +31,14 @@ export interface SearchResultData {
   fileTypeCounts?: Record<string, number>
   /** Distinct {@link SearchResultRow.extraFields} keys across the full result set (before pagination); for gallery sort. */
   availableExtraFieldKeys?: string[]
+  /** Item property the troves use as the title, when every result's trove declares the same display settings. */
+  titleField?: string | null
+  /** Extra-field columns those troves declare, shown automatically in order. */
+  defaultColumns?: string[] | null
+  /** Rows hidden by those troves' default filter (0 while showing all); null when no default filter applies. */
+  hiddenByDefaultFilter?: number | null
+  /** True when rows are in the troves' default sort order rather than the requested one. */
+  defaultSortApplied?: boolean
 }
 
 /** Trove from /api/troves */

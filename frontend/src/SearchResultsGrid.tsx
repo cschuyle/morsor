@@ -30,6 +30,8 @@ export interface SearchResultsGridProps {
   isMobile?: boolean
   /** List view only: extra JSON keys (from {@link extraFields}) as columns; sorting uses API sortBy "extra:" + key. */
   visibleExtraFieldKeys?: string[] | null
+  /** Item property the troves use as the title (API {@code titleField}); labels the title column. */
+  titleFieldLabel?: string | null
   /**
    * Called by copy buttons to obtain the full result set (all pages) for copying.
    * When provided and resolves non-null, copy operates on all results rather than the current page.
@@ -661,23 +663,28 @@ export const DYNAMIC_ITEM_ADDED_ON_KEY = 'addedOn'
 /** Extra-field columns shown automatically whenever present, so they are not offered in the picker. */
 const AUTO_EXTRA_FIELD_KEYS: readonly string[] = [DYNAMIC_ITEM_ADDED_ON_KEY]
 
-/** Extra-field keys to offer in the column picker (auto columns removed). */
-export function pickableExtraFieldKeys(keys: string[]): string[] {
-  return keys.filter((k) => !AUTO_EXTRA_FIELD_KEYS.includes(k))
+/** Extra-field keys to offer in the column picker (auto columns and the troves' default columns removed). */
+export function pickableExtraFieldKeys(keys: string[], defaultColumns?: string[] | null): string[] {
+  const shown = defaultColumns ?? []
+  return keys.filter((k) => !AUTO_EXTRA_FIELD_KEYS.includes(k) && !shown.includes(k))
 }
 
 /**
- * List-view extra columns: auto columns present anywhere in the full result set (API
- * {@code availableExtraFieldKeys}, so they show on every page), then the user's picks.
+ * List-view extra columns: the troves' declared default columns (API {@code defaultColumns}, in order), then auto
+ * columns present anywhere in the full result set (API {@code availableExtraFieldKeys}, so they show on every page),
+ * then the user's picks.
  */
 export function gridExtraFieldKeys(
   selected: Iterable<string>,
   availableFromApi: string[] | null | undefined,
-  fallbackRows: SearchResultRow[] | null | undefined
+  fallbackRows: SearchResultRow[] | null | undefined,
+  defaultColumns?: string[] | null
 ): string[] {
   const available = Array.isArray(availableFromApi) ? availableFromApi : collectExtraFieldKeysFromRows(fallbackRows)
-  const auto = AUTO_EXTRA_FIELD_KEYS.filter((k) => available.includes(k))
-  return [...auto, ...[...selected].filter((k) => !auto.includes(k))]
+  const declared = defaultColumns ?? []
+  const auto = AUTO_EXTRA_FIELD_KEYS.filter((k) => available.includes(k) && !declared.includes(k))
+  const shown = [...declared, ...auto]
+  return [...shown, ...[...selected].filter((k) => !shown.includes(k))]
 }
 
 /** Built-in (title, score, trove) and extra-field sorts merged and ordered by display label. */
@@ -945,7 +952,7 @@ export function rawSourceDisplay(rawSourceItem: unknown): string {
   return (rawSourceItem != null && rawSourceItem !== '') ? String(rawSourceItem) : RAW_SOURCE_NOT_AVAILABLE
 }
 
-export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSortChange, showScoreColumn = false, afterFilterSlot = null, viewMode = 'list', hideTroveInGallery = false, hideTroveInList = false, showPdfSashInGallery = false, showGalleryDecorations = true, isMobile = false, visibleExtraFieldKeys = null, onFetchAllForCopy = null, currentPage, totalPages, onPrevPage = null, onNextPage = null, languageCodeMap = null, dirLinkedTroveIds = null, showDeleteItem = false, onDeleteItem = null }: SearchResultsGridProps) {
+export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSortChange, showScoreColumn = false, afterFilterSlot = null, viewMode = 'list', hideTroveInGallery = false, hideTroveInList = false, showPdfSashInGallery = false, showGalleryDecorations = true, isMobile = false, visibleExtraFieldKeys = null, titleFieldLabel = null, onFetchAllForCopy = null, currentPage, totalPages, onPrevPage = null, onNextPage = null, languageCodeMap = null, dirLinkedTroveIds = null, showDeleteItem = false, onDeleteItem = null }: SearchResultsGridProps) {
   const [globalFilter, setGlobalFilter] = useState('')
   const [expandedFileRowIds, setExpandedFileRowIds] = useState<Set<string>>(() => new Set())
   const toggleFileRowExpanded = useCallback((rowKey: string) => {
@@ -1080,8 +1087,10 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
     setExpandedFileRowIds(new Set())
   }, [data])
 
+  const titleHeader = titleFieldLabel ? formatLittlePrinceFieldLabel(titleFieldLabel) : 'Title'
   const listTextColumns = useMemo(() => {
-    const base = hideTroveInList ? textColumns.filter((c) => c.id !== 'trove') : textColumns
+    const withTroveCol = hideTroveInList ? textColumns.filter((c) => c.id !== 'trove') : textColumns
+    const base = withTroveCol.map((c) => (c.id === 'title' ? { ...c, header: titleHeader } : c))
     if (viewMode !== 'list') {
       return base
     }
@@ -1119,7 +1128,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
         },
       }
     })
-  }, [hideTroveInList, viewMode, expandedFileRowIds, toggleFileRowExpanded])
+  }, [hideTroveInList, viewMode, expandedFileRowIds, toggleFileRowExpanded, titleHeader])
   const extraFieldColumns = useMemo(() => {
     if (viewMode !== 'list' || !visibleExtraFieldKeys || visibleExtraFieldKeys.length === 0) {
       return []
@@ -1290,7 +1299,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
 
   const buildDelimitedTable = (rows: SearchResultRow[], delimiter: ',' | '\t'): string => {
     const extraKeys = viewMode === 'list' ? (visibleExtraFieldKeys ?? []) : []
-    const headers = ['Title', 'Trove', ...(showScoreColumn ? ['Score'] : []), ...extraKeys.map((k) => formatLittlePrinceFieldLabel(k))]
+    const headers = [titleHeader, 'Trove', ...(showScoreColumn ? ['Score'] : []), ...extraKeys.map((k) => formatLittlePrinceFieldLabel(k))]
     const encode = delimiter === ',' ? toCsvCell : toTsvCell
     const lines = [headers.map(encode).join(delimiter)]
     for (const row of rows) {
