@@ -21,7 +21,6 @@ from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 
-DEV_DEFAULT_TOKEN = "dev-token"
 MAX_LOCAL_TROVE_ITEMS = 50_000
 TOKEN_JSON = re.compile(r'"token"\s*:\s*"([^"]+)"')
 TROVE_ROW_JSON = re.compile(
@@ -120,15 +119,6 @@ _LOGIN_FLOW_HEADERS: dict[str, str] = {
 
 def strip_trailing_slash(s: str) -> str:
     return s[:-1] if s.endswith("/") and len(s) > 1 else s
-
-
-def is_likely_local_dev_base(base: str) -> bool:
-    try:
-        p = urllib.parse.urlparse(base)
-        h = (p.hostname or "").lower()
-        return h in ("localhost", "127.0.0.1")
-    except Exception:
-        return False
 
 
 def shell_single_quoted(s: str) -> str:
@@ -562,8 +552,6 @@ def run_local_trove(
         body_obj["sisterTroveId"] = sister_trove_id
     body_bytes = json.dumps(body_obj).encode("utf-8")
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     url = strip_trailing_slash(base) + "/api/ephemeral-troves"
     local_trove_err(f"input {input_label}")
     local_trove_err(f"items {len(titles)}, JSON payload {len(body_bytes)} bytes")
@@ -618,7 +606,7 @@ def run_local_trove(
                 )
         if code in (401, 403):
             local_trove_err(
-                "auth failed — use -t/--token (or run against localhost for default dev token)"
+                "auth failed — run `morsor-cli login` or use -t/--token"
             )
         if raw:
             local_trove_err("error response body:\n" + json_body_preview(raw, 4096))
@@ -641,7 +629,7 @@ def _finish_local_trove_response(
             )
     if code in (401, 403):
         local_trove_err(
-            "auth failed — use -t/--token (or run against localhost for default dev token)"
+            "auth failed — run `morsor-cli login` or use -t/--token"
         )
     if debug and raw.strip():
         local_trove_err(
@@ -724,8 +712,6 @@ def _register_inline_trove(
     body_obj = {"displayName": display_name, "items": items, "cliCreated": True}
     body_bytes = json.dumps(body_obj).encode("utf-8")
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     url = strip_trailing_slash(base) + "/api/ephemeral-troves"
     headers = {**_DEFAULT_HEADERS, "Content-Type": "application/json"}
     if token and token.strip():
@@ -972,8 +958,6 @@ def http_request(
     output_mode: str,
 ) -> None:
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     url = strip_trailing_slash(base) + path
     if query:
         url += "?" + query
@@ -1169,8 +1153,6 @@ def _get_server_trove_aliases(
     endpoint, bad response) so alias expansion still works from local config alone.
     """
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     url = strip_trailing_slash(base) + "/api/trove-groups"
     headers: dict[str, str] = dict(_DEFAULT_HEADERS)
     if token and token.strip():
@@ -1309,8 +1291,6 @@ def _get_server_sisters(
     Each companion trove may have multiple sisters (different paths/hosts).
     """
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     url = strip_trailing_slash(base) + "/api/ephemeral-troves/sisters"
     headers: dict[str, str] = dict(_DEFAULT_HEADERS)
     if token and token.strip():
@@ -1354,8 +1334,6 @@ def _delete_ephemeral_trove(
     ephemeral_id: str,
 ) -> None:
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     url = strip_trailing_slash(base) + "/api/ephemeral-troves/" + urllib.parse.quote(ephemeral_id, safe="")
     headers: dict[str, str] = dict(_DEFAULT_HEADERS)
     if token and token.strip():
@@ -1393,8 +1371,6 @@ def _post_sister_trove(
     explicit_trove_id: str | None = None,
 ) -> dict | None:
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     body_obj: dict = {
         "displayName": display_name,
         "items": items,
@@ -1467,8 +1443,6 @@ def _fetch_troves_list(
 ) -> list[dict]:
     """Return the raw list of trove objects from GET /api/troves."""
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     url = strip_trailing_slash(base) + "/api/troves"
     headers: dict[str, str] = dict(_DEFAULT_HEADERS)
     if token and token.strip():
@@ -1719,8 +1693,6 @@ def run_troves_reload(
 ) -> None:
     """POST /api/troves/reload — trigger a full trove data reload on the server."""
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     url = strip_trailing_slash(base) + "/api/troves/reload"
     headers: dict[str, str] = dict(_DEFAULT_HEADERS)
     if token and token.strip():
@@ -1752,8 +1724,6 @@ def run_local_trove_list(
 ) -> None:
     """List all CLI-created ephemeral troves from GET /api/troves."""
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     url = strip_trailing_slash(base) + "/api/troves"
     headers: dict[str, str] = dict(_DEFAULT_HEADERS)
     if token and token.strip():
@@ -1822,8 +1792,6 @@ def run_local_rename(
     if not new_name or not new_name.strip():
         die("local rename requires a new name")
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     url = strip_trailing_slash(base) + "/api/ephemeral-troves/" + urllib.parse.quote(trove_id.strip(), safe="")
     body = json.dumps({"displayName": new_name.strip()}).encode("utf-8")
     headers: dict[str, str] = {**_DEFAULT_HEADERS, "Content-Type": "application/json"}
@@ -1920,8 +1888,6 @@ def _cli_auth_headers(
     json_body: bool = False,
 ) -> tuple[str | None, dict[str, str]]:
     token = bearer
-    if (not token or not token.strip()) and is_likely_local_dev_base(base):
-        token = DEV_DEFAULT_TOKEN
     headers: dict[str, str] = dict(_DEFAULT_HEADERS)
     if json_body:
         headers["Content-Type"] = "application/json"
@@ -2981,13 +2947,8 @@ def main(argv: list[str]) -> None:
 
     file_token = _load_session_token(base)
     env_token = (os.environ.get("MORSOR_CLI_TOKEN") or "").strip()
-    # On localhost dev, match the Vite app: use the hardwired dev-token unless -T was passed.
-    # A stale ~/.morsor/session-token.json must not override that (common cause of 401 in dev).
     bearer_source: str | None = None
-    if is_likely_local_dev_base(base) and not bearer_from_arg:
-        bearer = DEV_DEFAULT_TOKEN
-        bearer_source = "dev default token (localhost)"
-    elif bearer:
+    if bearer:
         bearer_source = "flag (-T/--token)"
     elif file_token:
         bearer = file_token
@@ -2996,11 +2957,7 @@ def main(argv: list[str]) -> None:
         bearer = env_token
         bearer_source = "env (MORSOR_CLI_TOKEN)"
 
-    sources_available = sum([
-        bool(bearer_from_arg),
-        bool(file_token) and not (is_likely_local_dev_base(base) and not bearer_from_arg),
-        bool(env_token) and not (is_likely_local_dev_base(base) and not bearer_from_arg),
-    ])
+    sources_available = sum([bool(bearer_from_arg), bool(file_token), bool(env_token)])
     _first_cmd = positional[0].lower() if positional else ""
     if bearer and bearer_source and sources_available > 1 and _first_cmd not in ("login", "logout"):
         print(f"morsor-cli: using token from {bearer_source}", file=sys.stderr)

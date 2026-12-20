@@ -47,7 +47,7 @@ class SearchDataServiceTest {
                 new MockEnvironment(),
                 new LanguageCodeLookup()
         );
-        ReflectionTestUtils.setField(service, "dataLocation", "file:" + tempDir.toAbsolutePath() + "/*.json");
+        ReflectionTestUtils.setField(service, "troveSourceSpec", "file:" + tempDir.toAbsolutePath() + "/*.json");
         ReflectionTestUtils.setField(service, "onlyTroveIds", "");
         ReflectionTestUtils.setField(service, "excludeTroveIds", "");
 
@@ -91,7 +91,7 @@ class SearchDataServiceTest {
                 new MockEnvironment(),
                 new LanguageCodeLookup()
         );
-        ReflectionTestUtils.setField(service, "dataLocation", "file:" + tempDir.toAbsolutePath() + "/*.json");
+        ReflectionTestUtils.setField(service, "troveSourceSpec", "file:" + tempDir.toAbsolutePath() + "/*.json");
         ReflectionTestUtils.setField(service, "onlyTroveIds", "");
         ReflectionTestUtils.setField(service, "excludeTroveIds", "");
         service.reloadData();
@@ -142,7 +142,7 @@ class SearchDataServiceTest {
                 new MockEnvironment(),
                 new LanguageCodeLookup()
         );
-        ReflectionTestUtils.setField(service, "dataLocation", "file:" + tempDir.toAbsolutePath() + "/*.json");
+        ReflectionTestUtils.setField(service, "troveSourceSpec", "file:" + tempDir.toAbsolutePath() + "/*.json");
         ReflectionTestUtils.setField(service, "onlyTroveIds", "");
         ReflectionTestUtils.setField(service, "excludeTroveIds", "");
         service.reloadData();
@@ -190,7 +190,7 @@ class SearchDataServiceTest {
                 new MockEnvironment(),
                 new LanguageCodeLookup()
         );
-        ReflectionTestUtils.setField(service, "dataLocation", "file:" + tempDir.toAbsolutePath() + "/*.json");
+        ReflectionTestUtils.setField(service, "troveSourceSpec", "file:" + tempDir.toAbsolutePath() + "/*.json");
         ReflectionTestUtils.setField(service, "onlyTroveIds", "");
         ReflectionTestUtils.setField(service, "excludeTroveIds", "");
         service.reloadData();

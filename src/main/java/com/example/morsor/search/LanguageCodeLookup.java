@@ -29,7 +29,7 @@ public class LanguageCodeLookup {
     /** Substring matching for {@code subtitles:} requires at least this many characters in the filter term. */
     static final int MIN_LANGUAGE_FILTER_SUBSTRING_LENGTH = 3;
 
-    @Value("${moocho.language.trove.id:iso639-languages}")
+    @Value("${morsor.language.trove.id:iso639-languages}")
     private String languageTroveId;
 
     private volatile Map<String, String> codeToName = Map.of();

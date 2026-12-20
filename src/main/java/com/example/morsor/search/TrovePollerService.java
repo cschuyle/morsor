@@ -28,7 +28,7 @@ public class TrovePollerService {
     private final SearchDataService searchDataService;
     private final TroveStalenessRepository stalenessRepository;
 
-    @Value("${moocho.poll.enabled:true}")
+    @Value("${morsor.poll.enabled:true}")
     private boolean pollEnabled;
 
     /** True after first tick where baseline has been captured; avoids false-positives on startup. */
@@ -46,7 +46,7 @@ public class TrovePollerService {
         this.stalenessRepository = stalenessRepository;
     }
 
-    @Scheduled(fixedDelayString = "${moocho.poll.interval-ms:10000}")
+    @Scheduled(fixedDelayString = "${morsor.poll.interval-ms:10000}")
     public void poll() {
         if (!pollEnabled) {
             return;

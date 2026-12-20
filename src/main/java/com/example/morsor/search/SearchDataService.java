@@ -36,7 +36,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.core.env.Profiles;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.stereotype.Service;
@@ -80,9 +79,9 @@ import org.apache.lucene.util.BytesRef;
 @Service
 public class SearchDataService {
 
-    /** Trove JSON files (set in properties / MOOCHO_DATA_LOCATION). */
-    @Value("${moocho.data.location}")
-    private String dataLocation;
+    /** Where troves come from: {@code s3://<bucket>} or a resource pattern (MORSOR_TROVE_SOURCE); see {@link TroveSource}. */
+    @Value("${morsor.trove.source:}")
+    private String troveSourceSpec;
 
     private static final String TROVES_LIST_KEY = "troves.json";
 
@@ -91,17 +90,14 @@ public class SearchDataService {
     private final ResourcePatternResolver resourceResolver;
     private final ObjectMapper objectMapper;
 
-    @Value("${moocho.bucket.name:}")
-    private String bucketName;
-
-    @Value("${moocho.only.trove.ids:}")
+    @Value("${morsor.only.trove.ids:}")
     private String onlyTroveIds;
 
-    @Value("${moocho.exclude.trove.ids:}")
+    @Value("${morsor.exclude.trove.ids:}")
     private String excludeTroveIds;
 
     /** Reference troves (e.g. language code lookup) hidden from the trove picker but always loaded when configured. */
-    @Value("${moocho.reference.trove.ids:iso639-languages}")
+    @Value("${morsor.reference.trove.ids:iso639-languages}")
     private String referenceTroveIds;
 
     /**
@@ -112,10 +108,10 @@ public class SearchDataService {
      * (e.g. "007 James Bond 17 - Goldeneye" vs "James Bond 007 - GoldenEye"). Inline defaults so plain
      * unit-constructed instances behave; Spring overrides from properties.
      */
-    @Value("${moocho.dup.title-overlap-ratio:0.8}")
+    @Value("${morsor.dup.title-overlap-ratio:0.8}")
     private double titleOverlapRatio = 0.8;
 
-    @Value("${moocho.dup.title-overlap-min-tokens:2}")
+    @Value("${morsor.dup.title-overlap-min-tokens:2}")
     private int titleOverlapMinTokens = 2;
 
     private final Environment environment;
@@ -190,12 +186,16 @@ public class SearchDataService {
         this.environment = environment;
         this.languageCodeLookup = languageCodeLookup;
         this.dynamicTroveRepository = dynamicTroveRepository;
-        log.info("SearchDataService created; active profiles: {}", Arrays.toString(environment.getActiveProfiles()));
+        log.info("SearchDataService created");
     }
 
     @PostConstruct
     void loadData() {
         reloadData();
+    }
+
+    private TroveSource troveSource() {
+        return TroveSource.parse(troveSourceSpec);
     }
 
     /** Reload troves and search index from configured source (file or S3). Call after startup to refresh data. */
@@ -208,7 +208,7 @@ public class SearchDataService {
      * persisted data, leaving all other troves untouched. Useful after staleness detection so
      * only changed troves are re-downloaded.
      * <p>
-     * Config-level {@code moocho.only.trove.ids} / {@code moocho.exclude.trove.ids} still apply.
+     * Config-level {@code morsor.only.trove.ids} / {@code morsor.exclude.trove.ids} still apply.
      */
     public void reloadDataPartial(Set<String> partialIds, BiConsumer<Integer, Integer> progress, AtomicBoolean cancelled) {
         if (partialIds == null || partialIds.isEmpty()) {
@@ -241,7 +241,7 @@ public class SearchDataService {
         List<String> loadErrors = java.util.Collections.synchronizedList(new ArrayList<>());
         List<SearchResult> freshResults = new ArrayList<>();
         Set<String> dynamicTroveIds = currentDynamicTroveIdsFromDb();
-        boolean useS3 = environment.acceptsProfiles(Profiles.of("s3troves"));
+        boolean useS3 = troveSource().isS3();
         if (useS3) {
             requireS3EnvVars();
             loadFromS3(freshResults, effectiveIds, Set.of(), progress, loadedTroveIds, loadErrors, dynamicTroveIds);
@@ -296,8 +296,8 @@ public class SearchDataService {
         }
         List<SearchResult> combined = new ArrayList<>();
         Set<String> dynamicTroveIds = currentDynamicTroveIdsFromDb();
-        boolean useS3 = environment.acceptsProfiles(Profiles.of("s3troves"));
-        log.info("Trove load: useS3={}, bucketName={}", useS3, bucketName != null ? bucketName : "(null)");
+        boolean useS3 = troveSource().isS3();
+        log.info("Trove load: source={}", troveSource());
         if (useS3) {
             requireS3EnvVars();
             loadFromS3(combined, onlyIds, excludeIds, progress, loadedTroveIds, loadErrors, dynamicTroveIds);
@@ -1162,12 +1162,9 @@ public class SearchDataService {
         );
     }
 
-    /** When s3troves profile is active, fail fast if any required env var is missing. */
+    /** When troves come from S3, fail fast if any required AWS env var is missing. */
     private void requireS3EnvVars() {
         List<String> missing = new ArrayList<>();
-        if (bucketName == null || bucketName.isBlank()) {
-            missing.add("MOOCHO_BUCKET_NAME");
-        }
         if (blank(environment.getProperty("AWS_ACCESS_KEY_ID"))) {
             missing.add("AWS_ACCESS_KEY_ID");
         }
@@ -1179,7 +1176,7 @@ public class SearchDataService {
         }
         if (!missing.isEmpty()) {
             throw new IllegalStateException(
-                "s3troves profile is active but required environment variables are not set: " + missing
+                "Troves come from S3 (" + troveSource() + ") but required environment variables are not set: " + missing
                 + ". Set them before starting the application.");
         }
     }
@@ -1348,7 +1345,7 @@ public class SearchDataService {
 
     /**
      * Load configured reference troves (e.g. language codes) when absent from the main load set
-     * (S3 manifest omit, MOOCHO_INCLUDE_TROVE_IDS, etc.). Falls back to {@code classpath:reference/}.
+     * (S3 manifest omit, MORSOR_INCLUDE_TROVE_IDS, etc.). Falls back to {@code classpath:reference/}.
      */
     private void loadMissingReferenceTroves(
             List<SearchResult> combined,
@@ -1465,7 +1462,7 @@ public class SearchDataService {
                 .build()) {
             String trovesContent;
             try (ResponseInputStream<GetObjectResponse> stream = s3.getObject(
-                    GetObjectRequest.builder().bucket(bucketName).key(TROVES_LIST_KEY).build())) {
+                    GetObjectRequest.builder().bucket(troveSource().bucket()).key(TROVES_LIST_KEY).build())) {
                 trovesContent = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
             }
             JsonNode root = objectMapper.readTree(trovesContent);
@@ -1506,9 +1503,9 @@ public class SearchDataService {
                 }
                 if (shouldSkipTrove(troveId, onlyIds, excludeIds)) {
                     if (!onlyIds.isEmpty() && !onlyIds.contains(troveId)) {
-                        log.debug("Skipping trove \"{}\" (not in moocho.only.trove.ids)", troveId);
+                        log.debug("Skipping trove \"{}\" (not in morsor.only.trove.ids)", troveId);
                     } else {
-                        log.debug("Skipping trove \"{}\" (in moocho.exclude.trove.ids)", troveId);
+                        log.debug("Skipping trove \"{}\" (in morsor.exclude.trove.ids)", troveId);
                     }
                     continue;
                 }
@@ -1526,7 +1523,7 @@ public class SearchDataService {
                     .flatMap(tk -> {
                         log.info("Fetching trove from S3: key={}", tk.key);
                         try (InputStream in = s3.getObject(GetObjectRequest.builder()
-                                .bucket(bucketName)
+                                .bucket(troveSource().bucket())
                                 .key(tk.key)
                                 .build())) {
                             JsonNode root2 = objectMapper.readTree(in);
@@ -1555,8 +1552,8 @@ public class SearchDataService {
             combined.addAll(loaded);
             log.info("Trove load from S3 complete: {} total records", combined.size());
         } catch (Exception e) {
-            log.error("Failed to load troves list from S3 (bucket={}): {}", bucketName, e.getMessage(), e);
-            loadErrors.add("troves-manifest (bucket=" + bucketName + "): " + e.getMessage());
+            log.error("Failed to load troves list from S3 (bucket={}): {}", troveSource().bucket(), e.getMessage(), e);
+            loadErrors.add("troves-manifest (bucket=" + troveSource().bucket() + "): " + e.getMessage());
         }
     }
 
@@ -1568,9 +1565,9 @@ public class SearchDataService {
             Set<String> loadedTroveIds,
             List<String> loadErrors,
             Set<String> dynamicTroveIds) {
-        log.info("Loading trove data from: {}", dataLocation);
+        log.info("Loading trove data from: {}", troveSource().location());
         try {
-            Resource[] resources = resourceResolver.getResources(dataLocation);
+            Resource[] resources = resourceResolver.getResources(troveSource().location());
             log.info("Trove data resources found: {}", resources.length);
             Arrays.sort(resources, (a, b) -> String.CASE_INSENSITIVE_ORDER.compare(
                     a.getFilename() != null ? a.getFilename() : "",
@@ -1593,9 +1590,9 @@ public class SearchDataService {
                     }
                     if (shouldSkipTrove(troveId, onlyIds, excludeIds)) {
                         if (!onlyIds.isEmpty() && !onlyIds.contains(troveId)) {
-                            log.debug("Skipping trove \"{}\" (not in moocho.only.trove.ids)", troveId);
+                            log.debug("Skipping trove \"{}\" (not in morsor.only.trove.ids)", troveId);
                         } else {
-                            log.debug("Skipping trove \"{}\" (in moocho.exclude.trove.ids)", troveId);
+                            log.debug("Skipping trove \"{}\" (in morsor.exclude.trove.ids)", troveId);
                         }
                         if (progress != null) {
                             progress.accept(i + 1, total);
@@ -1617,8 +1614,8 @@ public class SearchDataService {
                 }
             }
         } catch (Exception e) {
-            log.error("Failed to resolve trove data from {}: {}", dataLocation, e.getMessage(), e);
-            loadErrors.add("resource-resolution (" + dataLocation + "): " + e.getMessage());
+            log.error("Failed to resolve trove data from {}: {}", troveSource().location(), e.getMessage(), e);
+            loadErrors.add("resource-resolution (" + troveSource().location() + "): " + e.getMessage());
         }
     }
 
@@ -2616,13 +2613,13 @@ public class SearchDataService {
      * Returns a snapshot of (troveId → change token) for change-detection polling.
      * <ul>
      *   <li>S3 mode: reads {@code troves.json} and extracts each entry's {@code updateTimestamp}.</li>
-     *   <li>Classpath mode: resolves {@code moocho.data.location} resources and uses each file's
+     *   <li>File mode: resolves {@code morsor.trove.source} resources and uses each file's
      *       last-modified timestamp (milliseconds as string) as the token.</li>
      * </ul>
      * Returns an empty map on any error (poller treats it as "no change").
      */
     public Map<String, String> readTroveManifestTimestamps() {
-        boolean useS3 = environment.acceptsProfiles(Profiles.of("s3troves"));
+        boolean useS3 = troveSource().isS3();
         if (useS3) {
             return readS3ManifestTimestamps();
         } else {
@@ -2635,7 +2632,7 @@ public class SearchDataService {
         try (S3Client s3 = S3Client.builder().region(Region.of(region)).build()) {
             String trovesContent;
             try (ResponseInputStream<GetObjectResponse> stream = s3.getObject(
-                    GetObjectRequest.builder().bucket(bucketName).key(TROVES_LIST_KEY).build())) {
+                    GetObjectRequest.builder().bucket(troveSource().bucket()).key(TROVES_LIST_KEY).build())) {
                 trovesContent = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
             }
             JsonNode root = objectMapper.readTree(trovesContent);
@@ -2665,7 +2662,7 @@ public class SearchDataService {
 
     private Map<String, String> readClasspathTimestamps() {
         try {
-            Resource[] resources = resourceResolver.getResources(dataLocation);
+            Resource[] resources = resourceResolver.getResources(troveSource().location());
             Map<String, String> result = new HashMap<>();
             for (Resource resource : resources) {
                 try (InputStream in = resource.getInputStream()) {

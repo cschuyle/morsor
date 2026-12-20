@@ -41,30 +41,30 @@ if [ "$tests" = true ]; then
   (cd frontend && npm test) || { echo "Error: a frontend test failed; not deploying." >&2; exit 1; }
 fi
 
-moocho_registry_default="namespace/morsor"
+morsor_registry_default="namespace/morsor"
 
 # Default image coordinates
-: "${MOOCHO_REGISTRY:=$moocho_registry_default}"
+: "${MORSOR_REGISTRY:=$morsor_registry_default}"
 
 # Derive unified version string if not already provided
-if [ -z "${MOOCHO_VERSION:-}" ]; then
+if [ -z "${MORSOR_VERSION:-}" ]; then
   GIT_SHA_SHORT="$(git rev-parse --short=7 HEAD)"
   BUILD_DATE="$(date +%Y%m%d)"
   # 24-hour HHMM timestamp, zero-padded to 4 digits (e.g. 0016, 1430)
   BUILD_TIME_HHMM="$(date +%H%M)"
   BUILD_TIME_HHMM="$(printf '%04d' $((10#${BUILD_TIME_HHMM})))"
-  MOOCHO_VERSION="${BUILD_DATE}-${BUILD_TIME_HHMM}-${GIT_SHA_SHORT}"
+  MORSOR_VERSION="${BUILD_DATE}-${BUILD_TIME_HHMM}-${GIT_SHA_SHORT}"
 fi
 
-if [[ "$MOOCHO_REGISTRY" == "$moocho_registry_default" ]]
+if [[ "$MORSOR_REGISTRY" == "$morsor_registry_default" ]]
 then
   echo "
-*** WARNING *** Using the default Docker registy name '$MOOCHO_REGISTRY'. 
+*** WARNING *** Using the default Docker registy name '$MORSOR_REGISTRY'. 
 You should change it. See envrc=template for more information.
 "
 fi
 
-echo "Using Docker registry coordinates '$MOOCHO_REGISTRY:$MOOCHO_VERSION'"
+echo "Using Docker registry coordinates '$MORSOR_REGISTRY:$MORSOR_VERSION'"
 
 # Verify we can actually push to the target registry before doing the (slow) build.
 # Only handles Docker Hub (docker.io); other registries get a best-effort reminder instead.
@@ -160,39 +160,39 @@ check_docker_hub_push_access() {
       echo "Error: logged in to Docker Hub as '${username}', but that account lacks push access to '${hub_repo}'." >&2
       echo "Recover by either:" >&2
       echo "  - running 'docker login' as an account with write access to ${hub_repo}, or" >&2
-      echo "  - setting MOOCHO_REGISTRY to a repo '${username}' can push to." >&2
+      echo "  - setting MORSOR_REGISTRY to a repo '${username}' can push to." >&2
       return 1
       ;;
   esac
 }
 
-check_docker_hub_push_access "$MOOCHO_REGISTRY" || exit 1
+check_docker_hub_push_access "$MORSOR_REGISTRY" || exit 1
 
-# Note: MOOCHO_ARCHITECTURE for cloud is probably linux/amd64
-if [ -n "${MOOCHO_ARCHITECTURE}" ]; then
-  echo "Building for architecture: ${MOOCHO_ARCHITECTURE}"
-  (set -x && docker build --platform "${MOOCHO_ARCHITECTURE}" \
-    --build-arg MOOCHO_VERSION="${MOOCHO_VERSION}" \
+# Note: MORSOR_ARCHITECTURE for cloud is probably linux/amd64
+if [ -n "${MORSOR_ARCHITECTURE}" ]; then
+  echo "Building for architecture: ${MORSOR_ARCHITECTURE}"
+  (set -x && docker build --platform "${MORSOR_ARCHITECTURE}" \
+    --build-arg MORSOR_VERSION="${MORSOR_VERSION}" \
     -t morsor \
-    -t "${MOOCHO_REGISTRY}:${MOOCHO_VERSION}" \
-    -t "${MOOCHO_REGISTRY}:latest" \
+    -t "${MORSOR_REGISTRY}:${MORSOR_VERSION}" \
+    -t "${MORSOR_REGISTRY}:latest" \
     .)
 else
   echo "Building for host architecture"
   (set -x && docker build \
-    --build-arg MOOCHO_VERSION="${MOOCHO_VERSION}" \
+    --build-arg MORSOR_VERSION="${MORSOR_VERSION}" \
     -t morsor \
-    -t "${MOOCHO_REGISTRY}:${MOOCHO_VERSION}" \
-    -t "${MOOCHO_REGISTRY}:latest" \
+    -t "${MORSOR_REGISTRY}:${MORSOR_VERSION}" \
+    -t "${MORSOR_REGISTRY}:latest" \
     .)
 fi
-docker push "${MOOCHO_REGISTRY}:${MOOCHO_VERSION}"
-docker push "${MOOCHO_REGISTRY}:latest"
+docker push "${MORSOR_REGISTRY}:${MORSOR_VERSION}"
+docker push "${MORSOR_REGISTRY}:latest"
 
 # Tag this commit with the deployed version and push the tag
-tag="release-v${MOOCHO_VERSION}"
+tag="release-v${MORSOR_VERSION}"
 set +x
-git tag -a "$tag" -m "Deploy moocho version ${MOOCHO_VERSION} to ${MOOCHO_REGISTRY}"
+git tag -a "$tag" -m "Deploy moocho version ${MORSOR_VERSION} to ${MORSOR_REGISTRY}"
 git push origin "$tag"
 
 # Last, the branch: what's deployed is on origin (the check above made sure this only adds to it).

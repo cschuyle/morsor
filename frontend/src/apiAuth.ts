@@ -1,6 +1,6 @@
 /**
- * In Vite dev, use the hardwired API token so you don't need to log in.
- * Set VITE_DEV_API_TOKEN in .env.local to override (default: dev-token).
+ * In Vite dev, an API token for a real user (VITE_DEV_API_TOKEN in .env.local) so you needn't sign in.
+ * Null when unset or outside Vite dev: sign in as usual.
  */
 export function getDevApiToken(env: ImportMetaEnv = import.meta.env): string | null {
   if (!env.DEV) {
@@ -9,11 +9,11 @@ export function getDevApiToken(env: ImportMetaEnv = import.meta.env): string | n
   if (env.VITE_DEV_API_TOKEN !== undefined && env.VITE_DEV_API_TOKEN !== '') {
     return env.VITE_DEV_API_TOKEN
   }
-  return 'dev-token'
+  return null
 }
 
 /**
- * Headers to add to API requests. In Vite dev, adds Authorization: Bearer <dev-token>.
+ * Headers to add to API requests. In Vite dev with VITE_DEV_API_TOKEN set, adds Authorization: Bearer <token>.
  */
 export function getApiAuthHeaders(env: ImportMetaEnv = import.meta.env): Record<string, string> {
   const token = getDevApiToken(env)

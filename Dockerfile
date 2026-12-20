@@ -3,8 +3,8 @@ FROM node:20-alpine AS frontend
 WORKDIR /app
 
 # Version string passed from deploy script
-ARG MOOCHO_VERSION=dev
-ENV VITE_APP_VERSION=${MOOCHO_VERSION}
+ARG MORSOR_VERSION=dev
+ENV VITE_APP_VERSION=${MORSOR_VERSION}
 
 COPY frontend/package.json frontend/package-lock.json frontend/
 RUN cd frontend && npm ci
@@ -29,7 +29,7 @@ WORKDIR /app
 RUN adduser -D -s /bin/sh appuser
 COPY --from=builder /app/build/libs/*.jar app.jar
 COPY fixtures fixtures
-ENV MOOCHO_DATA_LOCATION=file:./fixtures/data/*.json
+ENV MORSOR_TROVE_SOURCE=file:./fixtures/data/*.json
 USER appuser
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]

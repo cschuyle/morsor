@@ -23,11 +23,21 @@ There are 4 pieces
 
 ## Web app: How to run
 
-### Option 1. Using the canned data:
+The app always needs two things from the environment (e.g. `.envrc`, see [envrc-template](./envrc-template)):
+
+- `MORSOR_DATABASE_URL`: the Postgres database (users, API tokens, dynamic troves, saved queries…), as a libpq URL: `postgresql://user:pass@host[:port]/db[?sslmode=require]`. For a local one, `docker compose up -d` and use `postgresql://morsor:morsor@localhost:5432/morsor`. Create a user to sign in with (see [Create a user](#create-a-user-once)).
+- `MORSOR_TROVE_SOURCE`: where troves come from: `s3://<bucket>` (see Option 2) or a file pattern such as `file:./fixtures/data/*.json` (the canned data).
 
 In a terminal:
 ```
-./gradlew bootRun
+./run-dev.sh
+```
+It checks both are set, prints them (without the password), and runs `./gradlew bootRun`. Flyway migrates that database on startup, so point it at a development database, not production's.
+
+### Option 1. Using the canned data:
+
+```
+MORSOR_TROVE_SOURCE='file:./fixtures/data/*.json' ./run-dev.sh
 ```
 
 In another terminal:
@@ -46,16 +56,16 @@ npm run test
 ```
 Watch mode (re-run on file changes): `npm run test:watch`. Run a single test file: `npm run test -- src/RequireAuth.test.jsx`.
 
-**Tests with canned data:** To run frontend tests against the same data shape as the dev backend (e.g. Little Prince trove, "The Little Prince, in Ancient Greek"), use the fixture-based mocks. Fixtures live in `frontend/src/fixtures/` (troves, search response, health). In tests, call `mockFetchWithCannedData()` and stub `fetch` with it so requests return that data without starting the backend. See `App.cannedData.test.jsx` and `mockFetchWithCannedData.js`. Trove JSON for the backend lives in **`fixtures/data/`** at the repo root; run `./gradlew bootRun` from the project root so the app loads from `file:./fixtures/data/*.json`. Override with `moocho.data.location` if needed.
+**Tests with canned data:** To run frontend tests against the same data shape as the dev backend (e.g. Little Prince trove, "The Little Prince, in Ancient Greek"), use the fixture-based mocks. Fixtures live in `frontend/src/fixtures/` (troves, search response, health). In tests, call `mockFetchWithCannedData()` and stub `fetch` with it so requests return that data without starting the backend. See `App.cannedData.test.jsx` and `mockFetchWithCannedData.js`. Trove JSON for the backend lives in **`fixtures/data/`** at the repo root; run the app from the project root with `MORSOR_TROVE_SOURCE=file:./fixtures/data/*.json`.
 
 
 ## Option 2. You can use AWS S3 as a data store:
 
 You'll have to put your trove data in place. See [DATA.md](./DATA.md) for some info in this. If you need help go ahead and contact me!
 
-Once this is done, you'll need to set your AWS credentials, then do the same as a canned data run with two extra pieces of configuration. Use the **s3troves** profile so trove data is loaded from S3 (use **postgres,s3troves** for Postgres + S3):
+Once this is done, set your AWS credentials (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`) and point the trove source at the bucket:
 ```
-SPRING_PROFILES_ACTIVE=postgres,s3troves MOOCHO_BUCKET_NAME=your-bucket ./gradlew bootRun
+MORSOR_TROVE_SOURCE=s3://your-bucket ./run-dev.sh
 ```
 
 See [envrc-template](./envrc-template) for a description of the configuration environment variables.
@@ -87,21 +97,21 @@ _Note_: The image is a multi-stage build: Node builds the frontend, then Gradle 
 
 2. Test it
 
-To use the canned data:
+The image defaults `MORSOR_TROVE_SOURCE` to the canned data; it always needs a database:
 ```
-docker run -p 8080:8080 morsor
+docker run -p 8080:8080 -e MORSOR_DATABASE_URL='postgresql://user:pass@host:5432/db' morsor
 ```
 
-# Run in Non-Embedded-SQL mode, and/or Production Mode
+# Production Mode
 
 ## Production-like mode
 
-To use S3-backed troves with Postgres, use profiles **postgres,s3troves** and pass env vars:
+To use S3-backed troves, pass env vars:
 
 ```bash
 docker run -p 8080:8080 \
-  -e SPRING_PROFILES_ACTIVE=postgres,s3troves \
-  -e MOOCHO_BUCKET_NAME=your-bucket \
+  -e MORSOR_DATABASE_URL='postgresql://user:pass@host:5432/db?sslmode=require' \
+  -e MORSOR_TROVE_SOURCE=s3://your-bucket \
   -e AWS_ACCESS_KEY_ID=... \
   -e AWS_SECRET_ACCESS_KEY=... \
   -e AWS_REGION=... \
@@ -121,18 +131,18 @@ Script that does everything:
 
 ## Deploying the Docker image to a container registry
 
-The script `deploy/image.sh` builds the image, pushes it to a registry, tags the commit `release-v<version>` and pushes the tag, then pushes the branch. It refuses to run with uncommitted changes (unless `-f`) or when the upstream branch has commits not pulled here, and runs the backend and frontend tests first (unless `--skip-tests`), deploying nothing if one fails. You can configure it with these environment variables (all prefixed with `MOOCHO_`):
+The script `deploy/image.sh` builds the image, pushes it to a registry, tags the commit `release-v<version>` and pushes the tag, then pushes the branch. It refuses to run with uncommitted changes (unless `-f`) or when the upstream branch has commits not pulled here, and runs the backend and frontend tests first (unless `--skip-tests`), deploying nothing if one fails. You can configure it with these environment variables (all prefixed with `MORSOR_`):
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `MOOCHO_REGISTRY` | `cschuyle/morsor` | Image repository used for tagging and push (e.g. `myregistry.io/user/morsor`). |
-| `MOOCHO_VERSION` | `latest` | Image tag (e.g. `1.0.0` or `latest`). |
-| `MOOCHO_ARCHITECTURE` | *(unset)* | Docker build platform (e.g. `linux/amd64`, `linux/arm64`). If unset or empty, `docker build` is run without `--platform` (host default). |
+| `MORSOR_REGISTRY` | `cschuyle/morsor` | Image repository used for tagging and push (e.g. `myregistry.io/user/morsor`). |
+| `MORSOR_VERSION` | `latest` | Image tag (e.g. `1.0.0` or `latest`). |
+| `MORSOR_ARCHITECTURE` | *(unset)* | Docker build platform (e.g. `linux/amd64`, `linux/arm64`). If unset or empty, `docker build` is run without `--platform` (host default). |
 
 Example:
 
 ```bash
-MOOCHO_REGISTRY=myregistry.io/me/morsor MOOCHO_VERSION=1.2.3 MOOCHO_ARCHITECTURE=linux/amd64 ./deploy/image.sh
+MORSOR_REGISTRY=myregistry.io/me/morsor MORSOR_VERSION=1.2.3 MORSOR_ARCHITECTURE=linux/amd64 ./deploy/image.sh
 ```
 
 After that, you can deploy the image to a webhost which can host Docker images.
@@ -225,41 +235,26 @@ docker compose up -d
 
 ### Database schema (Flyway)
 
-Migrations live under `src/main/resources/db/migration/h2+postgres/` (one script set for H2 dev and PostgreSQL).
+Migrations live under `src/main/resources/db/migration/h2+postgres/` (one script set for PostgreSQL and the tests' H2).
 
-- **New empty Postgres:** start the app with the `postgres` profile; Flyway applies `db/migration/h2+postgres/V1__auth_baseline.sql` then `V2__saved_queries.sql` (and later versions) on startup—the same scripts as H2 dev.
-- **Existing Postgres** that already has auth tables but no `flyway_schema_history`: `application-postgres.properties` sets `spring.flyway.baseline-on-migrate=true` and `spring.flyway.baseline-version=1` so the first run baselines at V1 (skips re-creating users/tokens) and applies **V2** if `saved_queries` is still missing.
+- **New empty Postgres:** start the app on it; Flyway applies `db/migration/h2+postgres/V1__auth_baseline.sql` then `V2__saved_queries.sql` (and later versions) on startup.
+- **Existing Postgres** that already has auth tables but no `flyway_schema_history`: `application.properties` sets `spring.flyway.baseline-on-migrate=true` and `spring.flyway.baseline-version=1` so the first run baselines at V1 (skips re-creating users/tokens) and applies **V2** if `saved_queries` is still missing.
 - **Manual SQL** (without starting the app): run those two files in order in `psql` (see `src/main/resources/schema.sql`).
 
-### Create a user (Postgres, once)
+### Create a user (once)
 
-   ```bash
-   python3 scripts/create-user.py
-   # Paste the printed SQL into psql, or run: PGPASSWORD=morsor psql -h localhost -U morsor -d morsor and paste.
-   ```
+Every database needs at least one user to sign in with:
 
-
-### Create User (for production or local Postgres) (once)
-
-```
-python3 scripts/create_user.py
+```bash
+python3 scripts/create-user.py
 ```
 
-Paste the printed SQL into your database (e.g. via `psql`).
+Paste the printed SQL into the database, e.g. `psql "$MORSOR_DATABASE_URL"`:
 
 ```
-PGPASSWORD=morsor psql -h localhost -U morsor -d morsor
 morsor=# INSERT INTO users (username, password_hash, enabled)
 VALUES ('username', 'hashed-password', true);
 INSERT 0 1
-```
-
-
-###  Run the app against Postgres
-
-Use the `postgres` profile so the app uses Postgres instead of H2:
-```bash
-SPRING_PROFILES_ACTIVE=postgres SPRING_DATASOURCE_PASSWORD=morsor ./gradlew bootRun
 ```
 
 ###  Run the app locally against the production database
@@ -268,57 +263,30 @@ SPRING_PROFILES_ACTIVE=postgres SPRING_DATASOURCE_PASSWORD=morsor ./gradlew boot
 ./bootrun-proddb.sh
 ```
 
-Set `MORSOR_PROD_DB_HOST`, `MORSOR_PROD_DB_NAME`, `MORSOR_PROD_DB_USER` and `MORSOR_PROD_DB_PASSWORD` (e.g. in `.envrc`). The script adds the `postgres` and `proddb` profiles to `SPRING_PROFILES_ACTIVE` and drops `no-auth` (sign in with a prod user). Under `proddb`, Flyway only validates (startup fails if this build has migrations prod lacks; it never migrates prod) and trove polling is off. Edits made in the local app (dynamic troves, saved queries, etc.) are real prod writes.
+`MORSOR_DATABASE_URL` must name the production database (e.g. in `.envrc`). The script runs `./run-dev.sh` with Flyway validate-only (`MORSOR_FLYWAY_VALIDATE_ONLY=true`: startup fails if this build has migrations prod lacks; it never migrates prod) and trove polling off (`MORSOR_POLL_ENABLED=false`). Sign in with a prod user. Edits made in the local app (dynamic troves, saved queries, etc.) are real prod writes.
 
-`./pgsql-prod.sh` opens `psql` on the same database using the same variables; extra arguments go to `psql` (e.g. `./pgsql-prod.sh -c '\dt'`).
-
-Profile defaults for Postgres now live in `src/main/resources/application-postgres.properties`.
-You can override `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` as needed.
+`./pgsql-prod.sh` opens `psql` on `MORSOR_DATABASE_URL`; extra arguments go to `psql` (e.g. `./pgsql-prod.sh -c '\dt'`).
 
 
 ### Notes re: dev API token
 
-The app uses an API token (not a username/password) for authentication in dev mode (which is the default). The token is hardwired and cannot be used when the **postgres** profile is active.
-
-Vite dev server (npm run dev, e.g. http://localhost:5173): import.meta.env.DEV is true → token is sent → So no login screen is presented.
-
-Production build (e.g. served from Spring Boot at http://localhost:8080): import.meta.env.DEV is false → no token → login required.
-
-_Optional override_
-
-To use a different dev token, add to .env.local in the frontend:
-`VITE_DEV_API_TOKEN=your-dev-token`
+Vite dev server (npm run dev, e.g. http://localhost:5173): sign in as usual, or skip sign-in by putting a real user's API token in `frontend/.env.local`:
+`VITE_DEV_API_TOKEN=<token>` (e.g. from `morsor-cli login`, or the token `scripts/create-user.py` prints). It is sent only by the Vite dev server, never by a production build.
 
 
-### Summary of different "modes" and configurations
+### Configuration
 
-Env var `SPRING_PROFILES_ACTIVE` is a comma-delimited list of profiles to activate. Default is **dev**
+No Spring profiles are used at runtime (the tests use a `test` profile with an in-memory H2 database).
 
-- Spring profile **dev** (default): H2, classpath troves, Flyway applies `db/migration/h2+postgres`, DevDataSeeder inserts dev user + API token.
-  - No env vars required
-
-- Spring profile **postgres**: Postgres, same Flyway scripts (`h2+postgres`), no dev seeding (no seeded user/token).
-  - Env vars: `SPRING_DATASOURCE_PASSWORD` (required if you do not use the default)
-  - Optional overrides: `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_DRIVER_CLASS_NAME`
-
-- Spring profile **s3troves**: Trove data loaded from S3; set `MOOCHO_BUCKET_NAME`. Use with `dev` (H2) or `postgres` (Postgres), e.g. `postgres,s3troves`.
-  - Env vars: 
-    - `AWS_ACCESS_KEY_ID`
-    - `AWS_SECRET_ACCESS_KEY`
-    - `AWS_REGION`
-    - `MOOCHO_BUCKET_NAME`
-
-So-called "Production" mode: You would normally activate **postgres** and **s3troves** profiles, which forces you to provide your own trove data in S3, and create at least one user.
-
-**Other env vars:** 
-
-- `MOOCHO_INCLUDE_TROVE_IDS` limits which troves are loaded (all profiles). If not set, all troves are loaded except those listed in MOOCHO_EXCLUDE_TROVE_IDS.
-- `MOOCHO_EXCLUDE_TROVE_IDS` excludes troves from loading (all profiles), even if those troves are listed in `MOOCHO_INCLUDE_TROVE_IDS`.
-- `MOOCHO_DATA_LOCATION` overrides where trove JSON files are loaded from when not using S3 (default: `file:./fixtures/data/*.json`; run from project root). 
+- `MORSOR_DATABASE_URL` (required): the Postgres database, `postgresql://user:pass@host[:port]/db[?sslmode=require]`, the same form `psql` and `pg_dump` take.
+- `MORSOR_TROVE_SOURCE` (required): `s3://<bucket>` or a file pattern (`file:./fixtures/data/*.json`). S3 also needs `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`.
+- `MORSOR_FLYWAY_VALIDATE_ONLY` (default false): Flyway validates instead of migrating (set by `bootrun-proddb.sh`).
+- `MORSOR_INCLUDE_TROVE_IDS` limits which troves are loaded. If not set, all troves are loaded except those listed in MORSOR_EXCLUDE_TROVE_IDS.
+- `MORSOR_EXCLUDE_TROVE_IDS` excludes troves from loading, even if those troves are listed in `MORSOR_INCLUDE_TROVE_IDS`.
 
 Search result cache ( See [envrc-template](./envrc-template) )
-- `MOOCHO_CACHE_TTL_MINUTES` (default 720 = 12 hours) 
-- `MOOCHO_CACHE_MAX_BYTES` (default 1073741824 = 1GB); when the cache is full, results are still returned but not cached and the UI shows a warning. 
+- `MORSOR_CACHE_TTL_MINUTES` (default 720 = 12 hours) 
+- `MORSOR_CACHE_MAX_BYTES` (default 1073741824 = 1GB); when the cache is full, results are still returned but not cached and the UI shows a warning. 
 
 Login session (See [envrc-template](./envrc-template))
-- `MOOCHO_SESSION_TIMEOUT` (default `12h`; Spring Boot duration such as `30m`, `12h`, `1d`)
+- `MORSOR_SESSION_TIMEOUT` (default `12h`; Spring Boot duration such as `30m`, `12h`, `1d`)

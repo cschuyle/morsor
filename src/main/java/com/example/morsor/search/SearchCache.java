@@ -9,7 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Server-side cache for search/duplicates/uniques full result sets.
  * Key = query params (no page/size). Value = full list. Pagination = slice the cached list.
- * TTL and max memory are configurable via moocho.cache.ttl-minutes and moocho.cache.max-bytes.
+ * TTL and max memory are configurable via morsor.cache.ttl-minutes and morsor.cache.max-bytes.
  */
 @Component
 public class SearchCache {
@@ -23,8 +23,8 @@ public class SearchCache {
     private long totalBytes;
 
     public SearchCache(
-            @Value("${moocho.cache.ttl-minutes:720}") int ttlMinutes,
-            @Value("${moocho.cache.max-bytes:1073741824}") long maxBytes) {
+            @Value("${morsor.cache.ttl-minutes:720}") int ttlMinutes,
+            @Value("${morsor.cache.max-bytes:1073741824}") long maxBytes) {
         this.ttlMs = (long) ttlMinutes * 60 * 1000;
         this.maxBytes = maxBytes > 0 ? maxBytes : 1073741824L;
     }

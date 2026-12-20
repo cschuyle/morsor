@@ -7,14 +7,12 @@ describe('apiAuth', () => {
     expect(getApiAuthHeaders({ DEV: false })).toEqual({})
   })
 
-  it('uses the default dev token in Vite dev', () => {
-    expect(getDevApiToken({ DEV: true })).toBe('dev-token')
-    expect(getApiAuthHeaders({ DEV: true })).toEqual({
-      Authorization: 'Bearer dev-token',
-    })
+  it('sends no token in Vite dev unless one is configured', () => {
+    expect(getDevApiToken({ DEV: true })).toBeNull()
+    expect(getApiAuthHeaders({ DEV: true })).toEqual({})
   })
 
-  it('uses the overridden dev token in Vite dev', () => {
+  it('uses the configured token in Vite dev', () => {
     expect(getDevApiToken({ DEV: true, VITE_DEV_API_TOKEN: 'custom-token' })).toBe('custom-token')
     expect(getApiAuthHeaders({ DEV: true, VITE_DEV_API_TOKEN: 'custom-token' })).toEqual({
       Authorization: 'Bearer custom-token',

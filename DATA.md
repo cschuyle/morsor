@@ -86,8 +86,8 @@ python3 scripts/generate-language-trove.py
 
 | Property | Env var | Default |
 |----------|---------|---------|
-| `moocho.language.trove.id` | `MOOCHO_LANGUAGE_TROVE_ID` | `iso639-languages` |
-| `moocho.reference.trove.ids` | `MOOCHO_REFERENCE_TROVE_IDS` | `iso639-languages` |
+| `morsor.language.trove.id` | `MORSOR_LANGUAGE_TROVE_ID` | `iso639-languages` |
+| `morsor.reference.trove.ids` | `MORSOR_REFERENCE_TROVE_IDS` | `iso639-languages` |
 
 Reference troves are always loaded (even when excluded) and hidden from the trove picker. A bundled copy ships at `classpath:reference/iso639-languages.json` and is loaded automatically when the trove is missing from the main data source (e.g. S3 manifest). Video items gain a computed extra field **`subtitles(display)`** with resolved names; raw **`subtitles`** codes are unchanged for filtering (`COUNT(subtitles):3`). The **`subtitles:`** filter accepts a code or display name fragment when the term is at least three characters (e.g. `subtitles:russ` matches `Russian`, `subtitles:arab` matches `Arabic` and `Mozarabic`). Shorter terms use exact code/name matching only (e.g. `subtitles:ru` matches `rus` via the lookup table, not substring).
 
@@ -102,6 +102,8 @@ Video troves can include per-file metadata with a relative {@code source} path (
 Supported browsers include Chromium (Chrome, Edge, Opera) and recent Safari. You may need to re-approve folder access after a restart if the browser prompts again.
 
 ## AWS S3
+
+Set `MORSOR_TROVE_SOURCE=s3://BUCKET` (plus `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`). Otherwise troves load from the file pattern it names, such as `file:./fixtures/data/*.json`.
 
 `BUCKET/troves`
 
