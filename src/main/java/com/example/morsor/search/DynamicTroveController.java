@@ -38,7 +38,7 @@ public class DynamicTroveController {
         log.info("POST /api/dynamic-troves: name.preview={}", previewForLog(body.name()));
         try {
             DynamicTroveRegistration reg = searchDataService.createDynamicTrove(body.name());
-            searchCache.clear();
+            searchCache.invalidateTrove(reg.troveId());
             return ResponseEntity.status(HttpStatus.CREATED).body(reg);
         } catch (IllegalArgumentException e) {
             log.warn("POST /api/dynamic-troves: bad request: {}", e.getMessage());
@@ -90,7 +90,7 @@ public class DynamicTroveController {
             log.warn("PATCH /api/dynamic-troves/{}: bad request: {}", troveId, e.getMessage());
             return ResponseEntity.badRequest().build();
         }
-        searchCache.clear();
+        searchCache.invalidateTrove(troveId);
         return ResponseEntity.noContent().build();
     }
 
@@ -101,7 +101,7 @@ public class DynamicTroveController {
         if (!removed) {
             return ResponseEntity.notFound().build();
         }
-        searchCache.clear();
+        searchCache.invalidateTrove(troveId);
         return ResponseEntity.noContent().build();
     }
 
@@ -115,7 +115,7 @@ public class DynamicTroveController {
         log.info("POST /api/dynamic-troves/{}/items: title.preview={}", troveId, previewForLog(body.title()));
         try {
             DynamicTroveItemRegistration reg = searchDataService.addDynamicTroveItem(troveId, body.title());
-            searchCache.clear();
+            searchCache.invalidateTrove(troveId);
             return ResponseEntity.status(HttpStatus.CREATED).body(reg);
         } catch (IllegalArgumentException e) {
             log.warn("POST /api/dynamic-troves/{}/items: bad request: {}", troveId, e.getMessage());
@@ -148,7 +148,7 @@ public class DynamicTroveController {
             DynamicTroveItemBulkLoadResult result =
                     searchDataService.addDynamicTroveItemsBulk(troveId, body.titles());
             if (result.loaded() > 0) {
-                searchCache.clear();
+                searchCache.invalidateTrove(troveId);
             }
             return ResponseEntity.ok(result);
         } catch (IllegalArgumentException e) {
@@ -160,6 +160,41 @@ public class DynamicTroveController {
         } catch (IllegalStateException e) {
             log.warn("POST /api/dynamic-troves/{}/items/bulk: unavailable: {}", troveId, e.getMessage());
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).build();
+        }
+    }
+
+    /** Change one item's title. Body: {"title": current, "newTitle": replacement}. */
+    @PatchMapping("/{troveId}/items")
+    public ResponseEntity<DynamicTroveItemRegistration> editItem(
+            @PathVariable String troveId,
+            @RequestBody DynamicTroveItemEditRequest body,
+            java.security.Principal principal) {
+        if (body == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        log.info(
+                "PATCH /api/dynamic-troves/{}/items: title.preview={} newTitle.preview={}",
+                troveId,
+                previewForLog(body.title()),
+                previewForLog(body.newTitle()));
+        try {
+            DynamicTroveItemRegistration reg =
+                    searchDataService.editDynamicTroveItem(
+                            troveId, body.title(), body.newTitle(), principal == null ? null : principal.getName());
+            if (reg == null) {
+                return ResponseEntity.notFound().build();
+            }
+            searchCache.invalidateTrove(troveId);
+            return ResponseEntity.ok(reg);
+        } catch (IllegalArgumentException e) {
+            log.warn("PATCH /api/dynamic-troves/{}/items: bad request: {}", troveId, e.getMessage());
+            if (e.getMessage() != null && e.getMessage().startsWith("Unknown dynamic trove")) {
+                return ResponseEntity.notFound().build();
+            }
+            return ResponseEntity.badRequest().build();
+        } catch (IllegalStateException e) {
+            log.warn("PATCH /api/dynamic-troves/{}/items: conflict: {}", troveId, e.getMessage());
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
     }
 
@@ -175,7 +210,7 @@ public class DynamicTroveController {
         if (!removed) {
             return ResponseEntity.notFound().build();
         }
-        searchCache.clear();
+        searchCache.invalidateTrove(troveId);
         return ResponseEntity.noContent().build();
     }
 
@@ -198,7 +233,7 @@ public class DynamicTroveController {
             DynamicTroveItemBulkDeleteResult result =
                     searchDataService.removeDynamicTroveItemsBulk(troveId, body.titles());
             if (result.removed() > 0) {
-                searchCache.clear();
+                searchCache.invalidateTrove(troveId);
             }
             return ResponseEntity.ok(result);
         } catch (IllegalArgumentException e) {

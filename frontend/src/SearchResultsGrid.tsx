@@ -54,6 +54,10 @@ export interface SearchResultsGridProps {
   showDeleteItem?: boolean
   /** Called when the user clicks the delete-item control. */
   onDeleteItem?: ((row: SearchResultRow) => void) | null
+  /** Called when the user clicks the edit-item (pencil) control; shown alongside delete. */
+  onEditItem?: ((row: SearchResultRow) => void) | null
+  /** Which rows get the delete/edit controls (e.g. rows from dynamic troves in mixed results). Omitted: all rows. */
+  isItemEditable?: ((row: SearchResultRow) => boolean) | null
 }
 
 const AMAZON_PLACEHOLDER_THUMB = 'https://m.media-amazon.com/images/I/01RmK+J4pJL._SS135_.gif'
@@ -952,7 +956,22 @@ export function rawSourceDisplay(rawSourceItem: unknown): string {
   return (rawSourceItem != null && rawSourceItem !== '') ? String(rawSourceItem) : RAW_SOURCE_NOT_AVAILABLE
 }
 
-export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSortChange, showScoreColumn = false, afterFilterSlot = null, viewMode = 'list', hideTroveInGallery = false, hideTroveInList = false, showPdfSashInGallery = false, showGalleryDecorations = true, isMobile = false, visibleExtraFieldKeys = null, titleFieldLabel = null, onFetchAllForCopy = null, currentPage, totalPages, onPrevPage = null, onNextPage = null, languageCodeMap = null, dirLinkedTroveIds = null, showDeleteItem = false, onDeleteItem = null }: SearchResultsGridProps) {
+function PencilIcon() {
+  return (
+    <svg className="search-results-delete-item-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSortChange, showScoreColumn = false, afterFilterSlot = null, viewMode = 'list', hideTroveInGallery = false, hideTroveInList = false, showPdfSashInGallery = false, showGalleryDecorations = true, isMobile = false, visibleExtraFieldKeys = null, titleFieldLabel = null, onFetchAllForCopy = null, currentPage, totalPages, onPrevPage = null, onNextPage = null, languageCodeMap = null, dirLinkedTroveIds = null, showDeleteItem = false, onDeleteItem = null, onEditItem = null, isItemEditable = null }: SearchResultsGridProps) {
   const [globalFilter, setGlobalFilter] = useState('')
   const [expandedFileRowIds, setExpandedFileRowIds] = useState<Set<string>>(() => new Set())
   const toggleFileRowExpanded = useCallback((rowKey: string) => {
@@ -1155,34 +1174,59 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
       maxSize: 520,
     }))
   }, [viewMode, visibleExtraFieldKeys, onSortChange, languageCodeMap])
+  const rowHasItemActions = useCallback(
+    (row: SearchResultRow) => showDeleteItem && onDeleteItem != null && (!isItemEditable || isItemEditable(row)),
+    [showDeleteItem, onDeleteItem, isItemEditable],
+  )
+  const anyRowHasItemActions = useMemo(
+    () => Array.isArray(data) && data.some((row) => row && rowHasItemActions(row)),
+    [data, rowHasItemActions],
+  )
   const deleteItemColumn = useMemo(() => {
-    if (!showDeleteItem || !onDeleteItem) {
+    if (!anyRowHasItemActions || !onDeleteItem) {
       return null
     }
     return {
       id: 'deleteItem',
       header: '',
       enableSorting: false,
-      size: 36,
-      minSize: 32,
-      maxSize: 40,
-      cell: (info: { row: { original: SearchResultRow } }) => (
-        <button
-          type="button"
-          className="search-results-delete-item-btn"
-          title="Delete item"
-          aria-label="Delete item"
-          onClick={(e) => {
-            e.preventDefault()
-            e.stopPropagation()
-            onDeleteItem(info.row.original)
-          }}
-        >
-          <img src="/trashcan.png" alt="" className="search-results-delete-item-icon" />
-        </button>
+      size: onEditItem ? 64 : 36,
+      minSize: onEditItem ? 60 : 32,
+      maxSize: onEditItem ? 72 : 40,
+      cell: (info: { row: { original: SearchResultRow } }) => !rowHasItemActions(info.row.original) ? null : (
+        <span className="search-results-item-actions">
+          <button
+            type="button"
+            className="search-results-delete-item-btn"
+            title="Delete item"
+            aria-label="Delete item"
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              onDeleteItem(info.row.original)
+            }}
+          >
+            <img src="/trashcan.png" alt="" className="search-results-delete-item-icon" />
+          </button>
+          {onEditItem && (
+            <button
+              type="button"
+              className="search-results-delete-item-btn"
+              title="Edit item"
+              aria-label="Edit item"
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                onEditItem(info.row.original)
+              }}
+            >
+              <PencilIcon />
+            </button>
+          )}
+        </span>
       ),
     }
-  }, [showDeleteItem, onDeleteItem])
+  }, [anyRowHasItemActions, rowHasItemActions, onDeleteItem, onEditItem])
 
   const baseColumns = useMemo(
     () => [
@@ -1869,7 +1913,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
                   onMouseMove={showUrlTooltip ? undefined : lpLines.length > 0 ? handleLpExtraMouseMove : undefined}
                   onMouseLeave={showUrlTooltip ? handleUrlTooltipLeave : lpLines.length > 0 ? handleLpExtraMouseLeave : undefined}
                 >
-                  {showDeleteItem && onDeleteItem && (
+                  {rowHasItemActions(row) && onDeleteItem && (
                     <button
                       type="button"
                       className="search-results-delete-item-btn search-results-delete-item-btn--gallery"
@@ -1882,6 +1926,21 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
                       }}
                     >
                       <img src="/trashcan.png" alt="" className="search-results-delete-item-icon" />
+                    </button>
+                  )}
+                  {rowHasItemActions(row) && onEditItem && (
+                    <button
+                      type="button"
+                      className="search-results-delete-item-btn search-results-delete-item-btn--gallery search-results-edit-item-btn--gallery"
+                      title="Edit item"
+                      aria-label="Edit item"
+                      onClick={(e) => {
+                        e.preventDefault()
+                        e.stopPropagation()
+                        onEditItem(row)
+                      }}
+                    >
+                      <PencilIcon />
                     </button>
                   )}
                   <div

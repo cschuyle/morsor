@@ -241,7 +241,7 @@ public class SearchController {
                 + (effectiveTroves != null ? effectiveTroves.stream().filter(t -> t != null).sorted().collect(Collectors.joining(",")) : "") + ":b:" + boostVal;
         String queryVal = query != null ? query.trim() : "";
         boolean isWildcard = "*".equals(queryVal) || queryVal.isEmpty();
-        SearchCache.CacheResult<ScoredSearchResult> cacheResult = searchCache.getOrCompute(cacheKey, () -> searchDataService.search(effectiveTroves, query, boostVal.isEmpty() ? null : boostVal));
+        SearchCache.CacheResult<ScoredSearchResult> cacheResult = searchCache.getOrCompute(cacheKey, cacheTroveScope(effectiveTroves), () -> searchDataService.search(effectiveTroves, query, boostVal.isEmpty() ? null : boostVal));
         List<ScoredSearchResult> scored = cacheResult.data();
         List<SearchResultWithScore> all = scored.stream()
                 .map(ss -> new SearchResultWithScore(ss.result(), isWildcard ? null : ss.score()))
@@ -324,6 +324,7 @@ public class SearchController {
         List<SearchResultWithScore> aggInput = all;
         SearchCache.SingleCacheResult<SearchAggregates> aggResult = searchCache.getOrComputeSingle(
                 aggKey,
+                cacheTroveScope(effectiveTroves),
                 () -> computeAggregates(aggInput),
                 SearchAggregates::estimatedBytes);
         SearchAggregates aggregates = aggResult.data();
@@ -420,7 +421,7 @@ public class SearchController {
         validateTroveIds(allTroveIds);
         final String queryVal = query != null ? query : "*";
         String cacheKey = dupUniqCacheKey(primaryTrimmed, compareSet, queryVal);
-        SearchCache.DupUniqCacheResult cacheResult = searchCache.getOrComputeDupUniq(cacheKey,
+        SearchCache.DupUniqCacheResult cacheResult = searchCache.getOrComputeDupUniq(cacheKey, dupUniqTroveScope(primaryTrimmed, compareSet),
                 () -> searchDataService.searchDuplicatesAndUniques(primaryTrimmed, compareSet, queryVal, null));
         List<DuplicateMatchRow> all = trimDuplicateMatches(cacheResult.pair().duplicates(), maxMatchesVal);
         boolean descending = "desc".equalsIgnoreCase(sortDir != null ? sortDir : "asc");
@@ -470,7 +471,7 @@ public class SearchController {
         StreamingResponseBody stream = out -> {
             try {
                 SecurityContextHolder.setContext(securityContext);
-                SearchCache.DupUniqCacheResult cacheResult = searchCache.getOrComputeDupUniq(cacheKey, () ->
+                SearchCache.DupUniqCacheResult cacheResult = searchCache.getOrComputeDupUniq(cacheKey, dupUniqTroveScope(primaryTrimmed, compareSet), () ->
                         searchDataService.searchDuplicatesAndUniques(primaryTrimmed, compareSet, queryVal, (current, total) -> {
                             try {
                                 out.write(om.writeValueAsBytes(Map.of("type", "progress", "current", current, "total", total)));
@@ -533,7 +534,7 @@ public class SearchController {
         validateTroveIds(allTroveIdsU);
         final String queryVal = query != null ? query : "*";
         String cacheKey = dupUniqCacheKey(primaryTrimmed, compareSet, queryVal);
-        SearchCache.DupUniqCacheResult cacheResult = searchCache.getOrComputeDupUniq(cacheKey,
+        SearchCache.DupUniqCacheResult cacheResult = searchCache.getOrComputeDupUniq(cacheKey, dupUniqTroveScope(primaryTrimmed, compareSet),
                 () -> searchDataService.searchDuplicatesAndUniques(primaryTrimmed, compareSet, queryVal, null));
         List<UniqueResult> all = cacheResult.pair().uniques();
         boolean descending = "desc".equalsIgnoreCase(sortDir != null ? sortDir : "asc");
@@ -579,7 +580,7 @@ public class SearchController {
         StreamingResponseBody stream = out -> {
             try {
                 SecurityContextHolder.setContext(securityContext);
-                SearchCache.DupUniqCacheResult cacheResult = searchCache.getOrComputeDupUniq(cacheKey, () ->
+                SearchCache.DupUniqCacheResult cacheResult = searchCache.getOrComputeDupUniq(cacheKey, dupUniqTroveScope(primaryTrimmed, compareSet), () ->
                         searchDataService.searchDuplicatesAndUniques(primaryTrimmed, compareSet, queryVal, (current, total) -> {
                             try {
                                 out.write(om.writeValueAsBytes(Map.of("type", "progress", "current", current, "total", total)));
@@ -621,6 +622,21 @@ public class SearchController {
         return org.springframework.http.ResponseEntity.ok()
                 .header(org.springframework.http.HttpHeaders.CONTENT_TYPE, "application/x-ndjson; charset=utf-8")
                 .body(stream);
+    }
+
+    /** Troves a search's results come from, for cache invalidation; empty (all troves) when none are named. */
+    private static List<String> cacheTroveScope(List<String> troves) {
+        return troves == null ? List.of() : troves;
+    }
+
+    /** Troves a duplicates/uniques comparison reads; empty (all troves) when no compare troves are named. */
+    private static List<String> dupUniqTroveScope(String primaryTrimmed, Set<String> compareSet) {
+        if (compareSet.isEmpty()) {
+            return List.of();
+        }
+        List<String> ids = new ArrayList<>(compareSet);
+        ids.add(primaryTrimmed);
+        return ids;
     }
 
     private static String dupUniqCacheKey(String primaryTrimmed, Set<String> compareSet, String queryVal) {

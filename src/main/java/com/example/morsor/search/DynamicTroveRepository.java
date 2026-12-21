@@ -121,6 +121,18 @@ public class DynamicTroveRepository {
                 title);
     }
 
+    /** Change an item's title and record who edited it and when. @return rows updated (0 or 1) */
+    public int updateItemTitle(String troveId, String oldTitle, String newTitle, String editedUser) {
+        return jdbc.update(
+                "UPDATE dynamic_trove_items SET title = ?, edited_date = ?, edited_user = ?"
+                        + " WHERE trove_id = ? AND title = ?",
+                newTitle,
+                Timestamp.from(Instant.now()),
+                editedUser,
+                troveId,
+                oldTitle);
+    }
+
     public void deleteItems(String troveId, List<String> titles) {
         if (titles == null || titles.isEmpty()) {
             return;

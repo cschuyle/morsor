@@ -133,3 +133,41 @@ describe('SearchResultsGrid title column label', () => {
     expect(screen.getByRole('columnheader', { name: /^Title/ })).toBeTruthy()
   })
 })
+
+describe('SearchResultsGrid item actions', () => {
+  it('shows delete and edit only on rows the predicate allows, in mixed-trove results', () => {
+    const onDeleteItem = vi.fn()
+    const onEditItem = vi.fn()
+    render(
+      <SearchResultsGrid
+        data={[
+          { id: 'A', title: 'Dynamic one', trove: 'Dyn', troveId: 'dyn' },
+          { id: 'B', title: 'Static one', trove: 'Movies', troveId: 'movies' },
+        ]}
+        showDeleteItem
+        onDeleteItem={onDeleteItem}
+        onEditItem={onEditItem}
+        isItemEditable={(row) => row.troveId === 'dyn'}
+      />,
+    )
+    expect(screen.getAllByRole('button', { name: 'Delete item' })).toHaveLength(1)
+    const edit = screen.getAllByRole('button', { name: 'Edit item' })
+    expect(edit).toHaveLength(1)
+    fireEvent.click(edit[0])
+    expect(onEditItem).toHaveBeenCalledWith(expect.objectContaining({ troveId: 'dyn' }))
+  })
+
+  it('has no item-action column when no row is editable', () => {
+    render(
+      <SearchResultsGrid
+        data={[{ id: 'B', title: 'Static one', trove: 'Movies', troveId: 'movies' }]}
+        showDeleteItem
+        onDeleteItem={vi.fn()}
+        onEditItem={vi.fn()}
+        isItemEditable={() => false}
+      />,
+    )
+    expect(screen.queryByRole('button', { name: 'Delete item' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Edit item' })).toBeNull()
+  })
+})

@@ -1003,6 +1003,16 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
+.search-results-edit-item-btn--gallery {
+  left: 2.25rem;
+}
+
+.search-results-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
 .search-results-delete-item-btn--gallery:hover {
   background: #ede8ff;
 }

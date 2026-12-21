@@ -29,6 +29,12 @@ class DynamicTroveControllerTest {
     @LocalServerPort
     int port;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    SearchDataService searchDataService;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    org.springframework.jdbc.core.JdbcTemplate jdbc;
+
     // Default SimpleClientHttpRequestFactory (java.net.HttpURLConnection) rejects PATCH; the
     // JDK HttpClient-backed factory supports it natively.
     private final RestTemplate restTemplate =
@@ -403,6 +409,133 @@ class DynamicTroveControllerTest {
                 HttpMethod.DELETE,
                 null,
                 Void.class);
+    }
+
+    @Test
+    void editItemChangesTitleAndRejectsCollisions() {
+        String uniqueName = "EditItem-" + UUID.randomUUID();
+        ResponseEntity<DynamicTroveRegistration> created = restTemplate.exchange(
+                base() + "/api/dynamic-troves",
+                HttpMethod.POST,
+                new HttpEntity<>("{\"name\":\"" + uniqueName + "\"}", jsonHeaders()),
+                DynamicTroveRegistration.class);
+        assertThat(created.getBody()).isNotNull();
+        String troveId = created.getBody().troveId();
+        String itemsUrl = base() + "/api/dynamic-troves/" + troveId + "/items";
+        restTemplate.exchange(itemsUrl, HttpMethod.POST,
+                new HttpEntity<>("{\"title\":\"Alpha\"}", jsonHeaders()), DynamicTroveItemRegistration.class);
+        restTemplate.exchange(itemsUrl, HttpMethod.POST,
+                new HttpEntity<>("{\"title\":\"Beta\"}", jsonHeaders()), DynamicTroveItemRegistration.class);
+
+        ResponseEntity<DynamicTroveItemRegistration> edited = restTemplate.exchange(
+                itemsUrl,
+                HttpMethod.PATCH,
+                new HttpEntity<>("{\"title\":\"alpha\",\"newTitle\":\"  Gamma  \"}", jsonHeaders()),
+                DynamicTroveItemRegistration.class);
+        assertThat(edited.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(edited.getBody()).isNotNull();
+        assertThat(edited.getBody().title()).isEqualTo("Gamma");
+
+        // Case-only change of the same item is allowed.
+        ResponseEntity<DynamicTroveItemRegistration> recased = restTemplate.exchange(
+                itemsUrl,
+                HttpMethod.PATCH,
+                new HttpEntity<>("{\"title\":\"Gamma\",\"newTitle\":\"GAMMA\"}", jsonHeaders()),
+                DynamicTroveItemRegistration.class);
+        assertThat(recased.getStatusCode()).isEqualTo(HttpStatus.OK);
+
+        ResponseEntity<SearchResponse> search = restTemplate.exchange(
+                base() + "/api/search?query=*&trove=" + troveId,
+                HttpMethod.GET,
+                null,
+                SearchResponse.class);
+        assertThat(search.getBody()).isNotNull();
+        assertThat(search.getBody().results())
+                .extracting(r -> r.result().title())
+                .containsExactlyInAnyOrder("GAMMA", "Beta");
+
+        assertThatThrownBy(() -> restTemplate.exchange(
+                itemsUrl,
+                HttpMethod.PATCH,
+                new HttpEntity<>("{\"title\":\"GAMMA\",\"newTitle\":\"beta\"}", jsonHeaders()),
+                DynamicTroveItemRegistration.class))
+                .isInstanceOf(HttpClientErrorException.Conflict.class);
+        assertThatThrownBy(() -> restTemplate.exchange(
+                itemsUrl,
+                HttpMethod.PATCH,
+                new HttpEntity<>("{\"title\":\"No such\",\"newTitle\":\"Delta\"}", jsonHeaders()),
+                DynamicTroveItemRegistration.class))
+                .isInstanceOf(HttpClientErrorException.NotFound.class);
+        assertThatThrownBy(() -> restTemplate.exchange(
+                itemsUrl,
+                HttpMethod.PATCH,
+                new HttpEntity<>("{\"title\":\"Beta\",\"newTitle\":\"   \"}", jsonHeaders()),
+                DynamicTroveItemRegistration.class))
+                .isInstanceOf(HttpClientErrorException.BadRequest.class);
+
+        restTemplate.exchange(base() + "/api/dynamic-troves/" + troveId, HttpMethod.DELETE, null, Void.class);
+    }
+
+    @Test
+    void editItemRecordsEditedDateAndUser() {
+        String troveId = searchDataService.createDynamicTrove("EditAudit-" + UUID.randomUUID()).troveId();
+        searchDataService.addDynamicTroveItem(troveId, "Untouched");
+        searchDataService.addDynamicTroveItem(troveId, "Before");
+
+        java.time.Instant before = java.time.Instant.now().minusSeconds(1);
+        searchDataService.editDynamicTroveItem(troveId, "Before", "After", "alice");
+
+        java.util.Map<String, Object> edited = jdbc.queryForMap(
+                "SELECT edited_date, edited_user FROM dynamic_trove_items WHERE trove_id = ? AND title = ?",
+                troveId, "After");
+        assertThat(edited.get("EDITED_USER")).isEqualTo("alice");
+        assertThat(((java.sql.Timestamp) edited.get("EDITED_DATE")).toInstant()).isAfter(before);
+
+        java.util.Map<String, Object> untouched = jdbc.queryForMap(
+                "SELECT edited_date, edited_user FROM dynamic_trove_items WHERE trove_id = ? AND title = ?",
+                troveId, "Untouched");
+        assertThat(untouched.get("EDITED_USER")).isNull();
+        assertThat(untouched.get("EDITED_DATE")).isNull();
+
+        searchDataService.removeDynamicTrove(troveId);
+    }
+
+    private List<String> titlesFound(String query) {
+        return searchDataService.search(List.of(), query).stream()
+                .map(r -> r.result().troveId() + "/" + r.result().title())
+                .toList();
+    }
+
+    /**
+     * Text queries go through the index, which has one part per dynamic trove; hits in every part
+     * (fixture troves and several dynamic troves) must map back to the right items after a change
+     * to just one trove.
+     */
+    @Test
+    void textSearchFindsItemsAcrossIndexPartsAfterItemChanges() {
+        String tag = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+        String a = searchDataService.createDynamicTrove("PartsA-" + tag).troveId();
+        String b = searchDataService.createDynamicTrove("PartsB-" + tag).troveId();
+        searchDataService.addDynamicTroveItem(a, "Zyxwv alpha " + tag);
+        searchDataService.addDynamicTroveItem(a, "Zyxwv beta " + tag);
+        searchDataService.addDynamicTroveItem(b, "Zyxwv gamma " + tag);
+
+        assertThat(titlesFound("Zyxwv " + tag)).containsExactlyInAnyOrder(
+                a + "/Zyxwv alpha " + tag, a + "/Zyxwv beta " + tag, b + "/Zyxwv gamma " + tag);
+        // A fixture trove item is still found through the regular part of the index.
+        assertThat(titlesFound("Fight Club")).contains("dvds/Fight Club");
+
+        searchDataService.editDynamicTroveItem(a, "Zyxwv alpha " + tag, "Zyxwv delta " + tag, null);
+        searchDataService.removeDynamicTroveItem(a, "Zyxwv beta " + tag);
+
+        assertThat(titlesFound("Zyxwv " + tag)).containsExactlyInAnyOrder(
+                a + "/Zyxwv delta " + tag, b + "/Zyxwv gamma " + tag);
+        assertThat(titlesFound("gamma " + tag)).containsExactly(b + "/Zyxwv gamma " + tag);
+        assertThat(titlesFound("Fight Club")).contains("dvds/Fight Club");
+
+        searchDataService.removeDynamicTrove(a);
+        assertThat(titlesFound("Zyxwv " + tag)).containsExactly(b + "/Zyxwv gamma " + tag);
+        searchDataService.removeDynamicTrove(b);
     }
 
     @Test

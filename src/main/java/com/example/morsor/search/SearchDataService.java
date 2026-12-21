@@ -167,8 +167,19 @@ public class SearchDataService {
     /** Collection-level display settings by troveId; only troves that declare any (see {@link TroveDisplaySchema}). */
     private final Map<String, TroveDisplaySchema> troveDisplaySchemas = new ConcurrentHashMap<>();
     private final Object mergeLock = new Object();
-    private Directory luceneDirectory;
-    private IndexSearcher luceneSearcher;
+    /**
+     * Index over {@link #persistedResults} and the ephemeral troves; rebuilt only when those change.
+     * Guarded by {@code mergeLock}.
+     */
+    private IndexPart staticIndexPart = IndexPart.EMPTY;
+    /**
+     * One index per dynamic trove, so an item change rebuilds only that trove's index rather than
+     * every item of every trove. Sorted by trove id so the published order is stable. Guarded by
+     * {@code mergeLock}.
+     */
+    private final java.util.TreeMap<String, IndexPart> dynamicIndexParts = new java.util.TreeMap<>();
+    /** What searches read: swapped as a whole so results and index always match. Null when nothing is indexed. */
+    private volatile LuceneView luceneView;
     private final AccentInsensitiveAnalyzer luceneAnalyzer = AccentInsensitiveAnalyzer.forQuery();
     private final AccentInsensitiveAnalyzer luceneIndexAnalyzer = AccentInsensitiveAnalyzer.forIndexing();
 
@@ -527,24 +538,108 @@ public class SearchDataService {
         return true;
     }
 
+    /**
+     * Results indexed together: {@code items} in order, and a reader whose docs carry their position
+     * in {@code items} as stored field {@code idx}. {@code reader} is null when {@code items} is empty.
+     */
+    private record IndexPart(List<SearchResult> items, DirectoryReader reader) {
+        static final IndexPart EMPTY = new IndexPart(List.of(), null);
+    }
+
+    /**
+     * A searcher over several {@link IndexPart}s and the results they map to: a hit in sub-reader
+     * {@code i} with stored {@code idx} is {@code results.get(resultBases[i] + idx)}.
+     */
+    private record LuceneView(IndexSearcher searcher, List<SearchResult> results, int[] docStarts, int[] resultBases) {
+        /** The result a hit refers to, or null if it can't be mapped. */
+        SearchResult resultFor(StoredFields storedFields, int doc) throws IOException {
+            IndexableField idxField = storedFields.document(doc).getField("idx");
+            if (idxField == null || idxField.numericValue() == null) {
+                return null;
+            }
+            int sub = org.apache.lucene.index.ReaderUtil.subIndex(doc, docStarts);
+            int pos = resultBases[sub] + idxField.numericValue().intValue();
+            return pos >= 0 && pos < results.size() ? results.get(pos) : null;
+        }
+    }
+
+    /** Rebuild every index part (persisted, ephemeral and dynamic troves). */
     private void rebuildMergedIndexLocked() {
-        int extra = 0;
+        int ephemeralCount = 0;
         for (List<SearchResult> list : ephemeralTroves.values()) {
-            extra += list.size();
+            ephemeralCount += list.size();
         }
-        for (List<SearchResult> list : dynamicTroves.values()) {
-            extra += list.size();
-        }
-        List<SearchResult> merged = new ArrayList<>(persistedResults.size() + extra);
-        merged.addAll(persistedResults);
+        List<SearchResult> staticItems = new ArrayList<>(persistedResults.size() + ephemeralCount);
+        staticItems.addAll(persistedResults);
         for (List<SearchResult> list : ephemeralTroves.values()) {
-            merged.addAll(list);
+            staticItems.addAll(list);
         }
-        for (List<SearchResult> list : dynamicTroves.values()) {
-            merged.addAll(list);
+        staticIndexPart = buildIndexPart(staticItems);
+        dynamicIndexParts.clear();
+        for (Map.Entry<String, List<SearchResult>> e : dynamicTroves.entrySet()) {
+            dynamicIndexParts.put(e.getKey(), buildIndexPart(e.getValue()));
         }
-        allResults = List.copyOf(merged);
-        buildLuceneIndex(merged);
+        publishIndexLocked();
+    }
+
+    /**
+     * Rebuild only one dynamic trove's index part (after its items, name, creation or removal), from
+     * {@link #dynamicTroves}; the other parts are reused.
+     */
+    private void rebuildDynamicTroveIndexLocked(String troveId) {
+        List<SearchResult> items = dynamicTroves.get(troveId);
+        if (items == null) {
+            dynamicIndexParts.remove(troveId);
+        } else {
+            dynamicIndexParts.put(troveId, buildIndexPart(items));
+        }
+        publishIndexLocked();
+    }
+
+    /** Combine the current index parts into {@link #allResults} and {@link #luceneView}. */
+    private void publishIndexLocked() {
+        List<IndexPart> parts = new ArrayList<>(1 + dynamicIndexParts.size());
+        parts.add(staticIndexPart);
+        parts.addAll(dynamicIndexParts.values());
+        int total = 0;
+        for (IndexPart part : parts) {
+            total += part.items().size();
+        }
+        List<SearchResult> merged = new ArrayList<>(total);
+        List<org.apache.lucene.index.IndexReader> readers = new ArrayList<>(parts.size());
+        int[] docStarts = new int[parts.size() + 1];
+        int[] resultBases = new int[parts.size()];
+        int docs = 0;
+        for (IndexPart part : parts) {
+            if (part.reader() != null) {
+                int i = readers.size();
+                readers.add(part.reader());
+                docStarts[i] = docs;
+                resultBases[i] = merged.size();
+                docs += part.reader().maxDoc();
+            }
+            merged.addAll(part.items());
+        }
+        docStarts[readers.size()] = docs;
+        List<SearchResult> results = List.copyOf(merged);
+        allResults = results;
+        if (readers.isEmpty()) {
+            luceneView = null;
+            return;
+        }
+        try {
+            // Sub-readers are shared with later views, so this reader must not close them.
+            var multi = new org.apache.lucene.index.MultiReader(
+                    readers.toArray(new org.apache.lucene.index.IndexReader[0]), false);
+            luceneView = new LuceneView(
+                    new IndexSearcher(multi),
+                    results,
+                    java.util.Arrays.copyOf(docStarts, readers.size()),
+                    java.util.Arrays.copyOf(resultBases, readers.size()));
+        } catch (IOException e) {
+            log.error("Failed to combine Lucene indexes: {}", e.getMessage(), e);
+            luceneView = null;
+        }
     }
 
     /** Max length for a dynamic trove display name. */
@@ -728,7 +823,7 @@ public class SearchDataService {
             dynamicTroveNames.put(slug, raw);
             dynamicTroveUpdatedAt.put(slug, java.time.Instant.now().toString());
             dynamicTroves.put(slug, List.of());
-            rebuildMergedIndexLocked();
+            rebuildDynamicTroveIndexLocked(slug);
         }
         log.info("Created dynamic trove id=\"{}\" name=\"{}\"", slug, raw);
         return new DynamicTroveRegistration(slug, raw, 0);
@@ -763,7 +858,7 @@ public class SearchDataService {
             dynamicTroveNames.put(id, label);
             dynamicTroveUpdatedAt.put(id, java.time.Instant.now().toString());
             dynamicTroves.put(id, renamed);
-            rebuildMergedIndexLocked();
+            rebuildDynamicTroveIndexLocked(id);
         }
         log.info("Renamed dynamic trove \"{}\" → \"{}\"", troveId, label);
         return true;
@@ -880,7 +975,7 @@ public class SearchDataService {
             dynamicTroveNames.remove(id);
             dynamicTroveUpdatedAt.remove(id);
             dynamicTroves.remove(id);
-            rebuildMergedIndexLocked();
+            rebuildDynamicTroveIndexLocked(id);
         }
         log.info("Removed dynamic trove \"{}\"", id);
         return true;
@@ -937,7 +1032,7 @@ public class SearchDataService {
             updated.add(result);
             dynamicTroves.put(id, List.copyOf(updated));
             touchDynamicTroveLocked(id);
-            rebuildMergedIndexLocked();
+            rebuildDynamicTroveIndexLocked(id);
         }
         log.info("Added item title=\"{}\" to dynamic trove \"{}\"", titleTrimmed, id);
         // id mirrors title for API clients that still read a registration "id" field.
@@ -1005,7 +1100,7 @@ public class SearchDataService {
                 dynamicTroveRepository.insertItems(id, added, addedOn);
                 dynamicTroves.put(id, List.copyOf(updated));
                 touchDynamicTroveLocked(id);
-                rebuildMergedIndexLocked();
+                rebuildDynamicTroveIndexLocked(id);
             }
         }
         log.info(
@@ -1057,10 +1152,81 @@ public class SearchDataService {
                     .toList();
             dynamicTroves.put(tid, updated);
             touchDynamicTroveLocked(tid);
-            rebuildMergedIndexLocked();
+            rebuildDynamicTroveIndexLocked(tid);
         }
         log.info("Removed item title=\"{}\" from dynamic trove \"{}\"", title.trim(), tid);
         return true;
+    }
+
+    /**
+     * Change one dynamic-trove item's title, keeping its added-on time and position. The item is
+     * found by normalized match of {@code title}. The new title must not collide (normalized) with
+     * any other item in the trove; changing only case/whitespace of the same item is allowed.
+     * Records {@code editedUser} (may be null) and the time in the item's audit columns.
+     * Returns null if the item is unknown. Throws {@link IllegalArgumentException} for bad input or
+     * an unknown trove, {@link IllegalStateException} on a title collision.
+     */
+    public DynamicTroveItemRegistration editDynamicTroveItem(
+            String troveId, String title, String newTitle, String editedUser) {
+        if (dynamicTroveRepository == null) {
+            throw new IllegalStateException("Dynamic troves are not available (no repository)");
+        }
+        if (troveId == null || troveId.isBlank()) {
+            throw new IllegalArgumentException("troveId is required");
+        }
+        String normalizedOld = normalizeDynamicTroveItemTitle(title);
+        if (normalizedOld.isEmpty()) {
+            throw new IllegalArgumentException("title is required");
+        }
+        String newTrimmed = newTitle == null ? "" : newTitle.trim();
+        String normalizedNew = normalizeDynamicTroveItemTitle(newTrimmed);
+        if (normalizedNew.isEmpty()) {
+            throw new IllegalArgumentException("newTitle is required");
+        }
+        if (newTrimmed.length() > MAX_DYNAMIC_ITEM_TITLE_LEN) {
+            throw new IllegalArgumentException("newTitle exceeds max length " + MAX_DYNAMIC_ITEM_TITLE_LEN);
+        }
+        String id = troveId.trim();
+        String storedTitle = null;
+        synchronized (mergeLock) {
+            String troveName = dynamicTroveNames.get(id);
+            if (troveName == null) {
+                throw new IllegalArgumentException("Unknown dynamic trove: " + id);
+            }
+            List<SearchResult> existing = dynamicTroves.getOrDefault(id, List.of());
+            int index = -1;
+            for (int i = 0; i < existing.size(); i++) {
+                String n = normalizeDynamicTroveItemTitle(existing.get(i).title());
+                if (index < 0 && normalizedOld.equals(n)) {
+                    index = i;
+                } else if (normalizedNew.equals(n)) {
+                    throw new IllegalStateException(
+                            "An item with that title already exists in this trove (normalized form must be unique)");
+                }
+            }
+            if (index < 0) {
+                return null;
+            }
+            SearchResult old = existing.get(index);
+            storedTitle = old.title();
+            if (!storedTitle.equals(newTrimmed)) {
+                int updatedRows = dynamicTroveRepository.updateItemTitle(id, storedTitle, newTrimmed, editedUser);
+                if (updatedRows == 0) {
+                    return null;
+                }
+                java.time.Instant addedOn = null;
+                if (old.extraFields() != null && old.extraFields().get(DYNAMIC_ITEM_ADDED_ON_FIELD) != null) {
+                    addedOn = java.time.Instant.parse(old.extraFields().get(DYNAMIC_ITEM_ADDED_ON_FIELD).toString());
+                }
+                List<SearchResult> updated = new ArrayList<>(existing);
+                updated.set(index, dynamicItemToSearchResult(newTrimmed, id, troveName, addedOn));
+                dynamicTroves.put(id, List.copyOf(updated));
+                touchDynamicTroveLocked(id);
+                rebuildDynamicTroveIndexLocked(id);
+            }
+        }
+        log.info("Edited item title=\"{}\" -> \"{}\" in dynamic trove \"{}\"", storedTitle, newTrimmed, id);
+        return new DynamicTroveItemRegistration(newTrimmed, id, newTrimmed);
     }
 
     /**
@@ -1122,7 +1288,7 @@ public class SearchDataService {
                         .toList();
                 dynamicTroves.put(id, updated);
                 touchDynamicTroveLocked(id);
-                rebuildMergedIndexLocked();
+                rebuildDynamicTroveIndexLocked(id);
             }
         }
         log.info(
@@ -1244,14 +1410,12 @@ public class SearchDataService {
         sb.append(s);
     }
 
-    /** Build Lucene index from the given list and set luceneDirectory/luceneSearcher. Used so reload can build from new data before replacing allResults. */
-    private void buildLuceneIndex(List<SearchResult> from) {
+    /** Index the given results; each doc stores its position in {@code from} as {@code idx}. */
+    private IndexPart buildIndexPart(List<SearchResult> from) {
         if (from == null || from.isEmpty()) {
-            log.info("Lucene index skipped: no data");
-            luceneDirectory = null;
-            luceneSearcher = null;
-            return;
+            return IndexPart.EMPTY;
         }
+        List<SearchResult> items = List.copyOf(from);
         try {
             Directory dir = new ByteBuffersDirectory();
             IndexWriterConfig config = new IndexWriterConfig(luceneIndexAnalyzer);
@@ -1260,11 +1424,9 @@ public class SearchDataService {
                 final String contentField = "content";
                 final String troveIdField = "troveId";
                 final String idxField = "idx";
-                for (int i = 0; i < from.size(); i++) {
-                    SearchResult r = from.get(i);
+                for (int i = 0; i < items.size(); i++) {
+                    SearchResult r = items.get(i);
                     Document doc = new Document();
-                    String title = r.title() != null ? r.title() : "";
-                    String snippet = r.snippet() != null ? r.snippet() : "";
                     String indexedText = searchableBodyText(r);
                     doc.add(new TextField(contentField, indexedText, Field.Store.NO));
                     doc.add(new StringField(troveIdField, r.troveId() != null ? r.troveId() : "", Field.Store.NO));
@@ -1273,11 +1435,12 @@ public class SearchDataService {
                 }
                 writer.commit();
             }
-            luceneDirectory = dir;
-            luceneSearcher = new IndexSearcher(DirectoryReader.open(luceneDirectory));
-            log.info("Lucene index built: {} documents", from.size());
+            log.info("Lucene index built: {} documents", items.size());
+            return new IndexPart(items, DirectoryReader.open(dir));
         } catch (IOException e) {
             log.error("Failed to build Lucene index: {}", e.getMessage(), e);
+            // Keep the items searchable by the substring fallback's view of allResults; no index hits.
+            return new IndexPart(items, null);
         }
     }
 
@@ -1683,7 +1846,8 @@ public class SearchDataService {
             }
         }
 
-        if (luceneSearcher == null) {
+        LuceneView view = luceneView;
+        if (view == null) {
             List<ScoredSearchResult> fallback = filterByQueryYear(
                     searchFallbackScored(troveIdSet, searchTextQuery, fieldFilters), queryYear);
             return finalizeSearchResults(fallback, boostId);
@@ -1704,17 +1868,13 @@ public class SearchDataService {
             if (boostId != null) {
                 bq.add(new BoostQuery(new TermQuery(new Term("troveId", boostId)), TROVE_BOOST_FACTOR), BooleanClause.Occur.SHOULD);
             }
-            TopDocs topDocs = luceneSearcher.search(bq.build(), allResults.size());
+            TopDocs topDocs = view.searcher().search(bq.build(), Math.max(1, view.results().size()));
             List<ScoredSearchResult> out = new ArrayList<>(topDocs.scoreDocs.length);
-            StoredFields storedFields = luceneSearcher.storedFields();
+            StoredFields storedFields = view.searcher().storedFields();
             for (ScoreDoc sd : topDocs.scoreDocs) {
-                Document hitDoc = storedFields.document(sd.doc);
-                IndexableField idxField = hitDoc.getField("idx");
-                if (idxField != null && idxField.numericValue() != null) {
-                    int idx = idxField.numericValue().intValue();
-                    if (idx >= 0 && idx < allResults.size()) {
-                        out.add(new ScoredSearchResult(allResults.get(idx), sd.score));
-                    }
+                SearchResult hit = view.resultFor(storedFields, sd.doc);
+                if (hit != null) {
+                    out.add(new ScoredSearchResult(hit, sd.score));
                 }
             }
             return finalizeSearchResults(filterByQueryYear(out, queryYear), fieldFilters, boostId);
@@ -2277,11 +2437,11 @@ public class SearchDataService {
         if (queryStr.isEmpty()) {
             return List.of();
         }
-        IndexSearcher searcher = luceneSearcher;
-        List<SearchResult> resultsSnapshot = allResults;
-        if (searcher == null) {
+        LuceneView view = luceneView;
+        if (view == null) {
             return List.of();
         }
+        IndexSearcher searcher = view.searcher();
 
         try {
             BooleanQuery.Builder bq = new BooleanQuery.Builder();
@@ -2298,18 +2458,11 @@ public class SearchDataService {
             List<ScoredSearchResult> out = new ArrayList<>(topDocs.scoreDocs.length);
             StoredFields storedFields = searcher.storedFields();
             for (ScoreDoc sd : topDocs.scoreDocs) {
-                Document hitDoc = storedFields.document(sd.doc);
-                IndexableField idxField = hitDoc.getField("idx");
-                if (idxField != null && idxField.numericValue() != null) {
-                    int idx = idxField.numericValue().intValue();
-                    if (idx >= 0 && idx < resultsSnapshot.size()) {
-                        SearchResult r = resultsSnapshot.get(idx);
-                        if (Objects.equals(r.id(), similarTo.id())) {
-                            continue;
-                        }
-                        out.add(new ScoredSearchResult(r, sd.score));
-                    }
+                SearchResult r = view.resultFor(storedFields, sd.doc);
+                if (r == null || Objects.equals(r.id(), similarTo.id())) {
+                    continue;
                 }
+                out.add(new ScoredSearchResult(r, sd.score));
             }
             return out;
         } catch (ParseException | IOException e) {

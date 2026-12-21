@@ -22,6 +22,9 @@ public class SearchCache {
     private final ConcurrentHashMap<String, Entry> cache = new ConcurrentHashMap<>();
     private long totalBytes;
 
+    /** Trove scope meaning "drawn from every trove": invalidated by a change to any trove. */
+    private static final java.util.Set<String> ALL_TROVES = java.util.Set.of();
+
     public SearchCache(
             @Value("${morsor.cache.ttl-minutes:720}") int ttlMinutes,
             @Value("${morsor.cache.max-bytes:1073741824}") long maxBytes) {
@@ -33,6 +36,16 @@ public class SearchCache {
      * @return result with data and whether it was cached (false if cache memory limit would be exceeded)
      */
     public <T> CacheResult<T> getOrCompute(String key, java.util.function.Supplier<List<T>> supplier) {
+        return getOrCompute(key, ALL_TROVES, supplier);
+    }
+
+    /**
+     * As {@link #getOrCompute(String, java.util.function.Supplier)}, for a result drawn only from
+     * {@code troveIds} (empty: from every trove), so {@link #invalidateTrove} can keep it when
+     * another trove changes.
+     */
+    public <T> CacheResult<T> getOrCompute(
+            String key, java.util.Collection<String> troveIds, java.util.function.Supplier<List<T>> supplier) {
         long now = System.currentTimeMillis();
         Entry entry = cache.get(key);
         if (entry != null && now < entry.expiryAt) {
@@ -47,7 +60,7 @@ public class SearchCache {
             if (totalBytes + estimatedBytes > this.maxBytes) {
                 return new CacheResult<>(data, false);
             }
-            cache.put(key, new Entry(data, now + ttlMs, estimatedBytes));
+            cache.put(key, new Entry(data, now + ttlMs, estimatedBytes, troveScope(troveIds)));
             totalBytes += estimatedBytes;
         }
         return new CacheResult<>(data, true);
@@ -59,6 +72,12 @@ public class SearchCache {
      * @return result with the pair and whether it was cached
      */
     public DupUniqCacheResult getOrComputeDupUniq(String key, java.util.function.Supplier<DupUniqPair> supplier) {
+        return getOrComputeDupUniq(key, ALL_TROVES, supplier);
+    }
+
+    /** As {@link #getOrComputeDupUniq(String, java.util.function.Supplier)}, scoped to {@code troveIds} (empty: every trove). */
+    public DupUniqCacheResult getOrComputeDupUniq(
+            String key, java.util.Collection<String> troveIds, java.util.function.Supplier<DupUniqPair> supplier) {
         long now = System.currentTimeMillis();
         Entry entry = cache.get(key);
         if (entry != null && now < entry.expiryAt) {
@@ -72,7 +91,7 @@ public class SearchCache {
             if (totalBytes + estimatedBytes > this.maxBytes) {
                 return new DupUniqCacheResult(data, false);
             }
-            cache.put(key, new Entry(data, now + ttlMs, estimatedBytes));
+            cache.put(key, new Entry(data, now + ttlMs, estimatedBytes, troveScope(troveIds)));
             totalBytes += estimatedBytes;
         }
         return new DupUniqCacheResult(data, true);
@@ -86,6 +105,15 @@ public class SearchCache {
      */
     public <T> SingleCacheResult<T> getOrComputeSingle(
             String key, java.util.function.Supplier<T> supplier, java.util.function.ToLongFunction<T> sizeEstimator) {
+        return getOrComputeSingle(key, ALL_TROVES, supplier, sizeEstimator);
+    }
+
+    /** As {@link #getOrComputeSingle(String, java.util.function.Supplier, java.util.function.ToLongFunction)}, scoped to {@code troveIds} (empty: every trove). */
+    public <T> SingleCacheResult<T> getOrComputeSingle(
+            String key,
+            java.util.Collection<String> troveIds,
+            java.util.function.Supplier<T> supplier,
+            java.util.function.ToLongFunction<T> sizeEstimator) {
         long now = System.currentTimeMillis();
         Entry entry = cache.get(key);
         if (entry != null && now < entry.expiryAt) {
@@ -100,7 +128,7 @@ public class SearchCache {
             if (totalBytes + estimatedBytes > this.maxBytes) {
                 return new SingleCacheResult<>(data, false);
             }
-            cache.put(key, new Entry(data, now + ttlMs, estimatedBytes));
+            cache.put(key, new Entry(data, now + ttlMs, estimatedBytes, troveScope(troveIds)));
             totalBytes += estimatedBytes;
         }
         return new SingleCacheResult<>(data, true);
@@ -133,6 +161,38 @@ public class SearchCache {
         }
     }
 
+    private static java.util.Set<String> troveScope(java.util.Collection<String> troveIds) {
+        if (troveIds == null || troveIds.isEmpty()) {
+            return ALL_TROVES;
+        }
+        return troveIds.stream()
+                .filter(t -> t != null && !t.isBlank())
+                .map(String::trim)
+                .collect(java.util.stream.Collectors.toUnmodifiableSet());
+    }
+
+    /**
+     * Remove entries whose results may include {@code troveId}: those scoped to it, and those drawn
+     * from every trove. Entries scoped only to other troves are kept.
+     */
+    public void invalidateTrove(String troveId) {
+        if (troveId == null || troveId.isBlank()) {
+            clear();
+            return;
+        }
+        String id = troveId.trim();
+        synchronized (this) {
+            cache.entrySet().removeIf(e -> {
+                Entry ent = e.getValue();
+                if (ent.troveIds.isEmpty() || ent.troveIds.contains(id)) {
+                    totalBytes -= ent.estimatedBytes;
+                    return true;
+                }
+                return false;
+            });
+        }
+    }
+
     /** Remove all entries from the cache. */
     public void clear() {
         synchronized (this) {
@@ -153,11 +213,14 @@ public class SearchCache {
         final Object data;
         final long expiryAt;
         final long estimatedBytes;
+        /** Troves the data was drawn from; empty means every trove. */
+        final java.util.Set<String> troveIds;
 
-        Entry(Object data, long expiryAt, long estimatedBytes) {
+        Entry(Object data, long expiryAt, long estimatedBytes, java.util.Set<String> troveIds) {
             this.data = data;
             this.expiryAt = expiryAt;
             this.estimatedBytes = estimatedBytes;
+            this.troveIds = troveIds;
         }
     }
 }

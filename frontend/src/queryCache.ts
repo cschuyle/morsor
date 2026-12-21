@@ -49,7 +49,10 @@ function clear(): void {
   cache.clear()
 }
 
-/** Drop cache entries whose key mentions any of the given trove ids (as query params). */
+/**
+ * Drop cache entries whose key mentions any of the given trove ids (as query params), and entries
+ * that name no trove at all: those searched every trove, so they can include these.
+ */
 function clearForTroves(troveIds: string[]): void {
   const ids = troveIds.map((id) => id.trim()).filter(Boolean)
   if (ids.length === 0) {
@@ -57,7 +60,9 @@ function clearForTroves(troveIds: string[]): void {
   }
   for (const key of [...cache.keys()]) {
     // Keys look like: full:/api/search?query=...&trove=foo or ...&primaryTrove=foo&compareTrove=bar
-    const hit = ids.some(
+    const params = new URLSearchParams(key.slice(key.indexOf('?') + 1))
+    const allTroves = !params.has('trove') && !params.has('primaryTrove') && !params.has('compareTrove')
+    const hit = allTroves || ids.some(
       (id) =>
         key.includes(`trove=${encodeURIComponent(id)}`) ||
         key.includes(`trove=${id}`) ||

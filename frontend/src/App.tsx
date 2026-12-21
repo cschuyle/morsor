@@ -22,6 +22,13 @@ import { getApiAuthHeaders, readApiErrorMessage } from './apiAuth'
 import { fetchTroveGroups, type TroveGroup } from './troveGroupsApi'
 import { getCsrfToken } from './getCsrfToken'
 import { performLogout } from './performLogout'
+import {
+  dynamicItemRowTitle,
+  rowsWithDynamicItemRetitled,
+  rowsWithoutDynamicItem,
+  withDynamicItemRetitled,
+  withoutDynamicItem,
+} from './dynamicItemRows'
 import { queryCache } from './queryCache'
 import { appendQueryHistoryEntry } from './queryHistory'
 import { searchHistoryLabels, duplicatesHistoryLabels, uniquesHistoryLabels } from './queryHistoryLabels'
@@ -66,6 +73,7 @@ import {
   createDynamicTrove,
   deleteDynamicTrove,
   deleteDynamicTroveItem,
+  editDynamicTroveItem,
   convertTroveToDynamic,
   renameDynamicTrove,
   getTroveLoadErrors,
@@ -401,7 +409,9 @@ function App() {
     sortByOverride: string | null = null,
     sortDirOverride: 'asc' | 'desc' | null = null,
     fileTypesOverride?: Set<string>,
-    requiredFileTypesOverride?: Set<string>
+    requiredFileTypesOverride?: Set<string>,
+    /** quiet: refresh the shown results in the background, without the searching spinner. */
+    options: { quiet?: boolean } = {},
   ) {
     const size = sizeOverride ?? pageSize
     const q = queryRef.current
@@ -491,12 +501,16 @@ function App() {
     }
 
     // Cache miss: fetch the full result set in one request (page=0, large size).
-    setSearchQueryTiming(null)
+    if (!options.quiet) {
+      setSearchQueryTiming(null)
+    }
     const searchStartedAt = Date.now()
     const controller = new AbortController()
     abortControllerRef.current = controller
     const requestId = ++searchRequestIdRef.current
-    setSearching(true)
+    if (!options.quiet) {
+      setSearching(true)
+    }
     setSearchError(null)
     const fullFetchParams = new URLSearchParams(fullKeyParams)
     fullFetchParams.set('page', '0')
@@ -759,6 +773,23 @@ function App() {
     return t?.dynamic === true ? id : null
   }, [searchMode, searchSelectedTroveIds, troves])
 
+  const dynamicTroveIds = useMemo(
+    () => new Set(troves.filter((t) => t.dynamic === true).map((t) => t.id)),
+    [troves],
+  )
+
+  /** Dynamic trove a result row belongs to, or null when the row's trove is not dynamic. */
+  const dynamicItemTroveId = useCallback(
+    (row: { troveId?: string | null }) =>
+      row?.troveId != null && dynamicTroveIds.has(row.troveId) ? row.troveId : null,
+    [dynamicTroveIds],
+  )
+
+  const isDynamicItemRow = useCallback(
+    (row: { troveId?: string | null }) => dynamicItemTroveId(row) != null,
+    [dynamicItemTroveId],
+  )
+
   /** Dups/Uniques smart mode: primary trove is dynamic. */
   const primaryDynamicTroveId = useMemo(() => {
     if (
@@ -1008,44 +1039,67 @@ function App() {
     }
   }
 
-  async function handleDeleteDynamicItem(row: { id?: string; title?: string }) {
-    const title = (row?.title ?? row?.id ?? '').toString().trim()
-    if (!soleDynamicTroveId || !title) {
+  async function handleDeleteDynamicItem(row: { id?: string; title?: string; troveId?: string }) {
+    const title = dynamicItemRowTitle(row)
+    const troveId = dynamicItemTroveId(row)
+    if (!troveId || !title) {
       return
     }
-    try {
-      await deleteDynamicTroveItem(soleDynamicTroveId, title)
-      const rowTitle = (r: { id?: string; title?: string }) =>
-        (r?.title ?? r?.id ?? '').toString().trim()
-      // Drop the row immediately; also invalidate client search cache so refetch
-      // cannot restore the deleted item from a stale full-result hit.
-      setSearchResult((prev) => {
-        if (!prev) {
-          return prev
-        }
-        const nextResults = prev.results.filter((r) => rowTitle(r) !== title)
-        if (nextResults.length === prev.results.length) {
-          return prev
-        }
-        const removed = prev.results.length - nextResults.length
-        const prevCount = typeof prev.count === 'number' ? prev.count : prev.results.length
-        return {
-          ...prev,
-          results: nextResults,
-          count: Math.max(0, prevCount - removed),
-        }
-      })
-      if (fullSearchResultsRef.current) {
-        fullSearchResultsRef.current = fullSearchResultsRef.current.filter((r) => rowTitle(r) !== title)
-      }
-      queryCache.clear()
-      await refreshTroves()
-      fetchSearch(0)
-      showActionFlare(`Deleted item ${flareQuote(title)}`)
-    } catch (e) {
-      window.alert(e instanceof Error ? e.message : String(e))
+    const currentPage = typeof searchResult?.page === 'number' ? searchResult.page : 0
+    // Drop the row at once; the search re-run after the server confirms repaints the same rows.
+    setSearchResult((prev) => (prev ? withoutDynamicItem(prev, troveId, title) : prev))
+    if (fullSearchResultsRef.current) {
+      fullSearchResultsRef.current = rowsWithoutDynamicItem(fullSearchResultsRef.current, troveId, title)
     }
+    try {
+      await deleteDynamicTroveItem(troveId, title)
+    } catch (e) {
+      fetchSearch(currentPage)
+      window.alert(e instanceof Error ? e.message : String(e))
+      return
+    }
+    showActionFlare(`Deleted item ${flareQuote(title)}`)
+    // Only cached queries that can include this trove are stale.
+    queryCache.clearForTroves([troveId])
+    void refreshTroves()
+    fetchSearch(currentPage, null, null, null, null, undefined, undefined, { quiet: true })
   }
+
+
+  async function handleEditDynamicItem(row: { id?: string; title?: string; troveId?: string }) {
+    const title = dynamicItemRowTitle(row)
+    const troveId = dynamicItemTroveId(row)
+    if (!troveId || !title) {
+      return
+    }
+    const raw = window.prompt('Edit item', title)
+    if (raw == null) {
+      return
+    }
+    const newTitle = raw.trim()
+    if (!newTitle || newTitle === title) {
+      return
+    }
+    const currentPage = typeof searchResult?.page === 'number' ? searchResult.page : 0
+    // Show the new title at once; the search re-run after the server confirms repaints the same rows.
+    setSearchResult((prev) => (prev ? withDynamicItemRetitled(prev, troveId, title, newTitle) : prev))
+    if (fullSearchResultsRef.current) {
+      fullSearchResultsRef.current = rowsWithDynamicItemRetitled(fullSearchResultsRef.current, troveId, title, newTitle)
+    }
+    try {
+      await editDynamicTroveItem(troveId, title, newTitle)
+    } catch (e) {
+      fetchSearch(currentPage)
+      window.alert(e instanceof Error ? e.message : String(e))
+      return
+    }
+    showActionFlare(`Changed item to ${flareQuote(newTitle)}`)
+    // Only cached queries that can include this trove are stale.
+    queryCache.clearForTroves([troveId])
+    void refreshTroves()
+    fetchSearch(currentPage, null, null, null, null, undefined, undefined, { quiet: true })
+  }
+
 
   async function handleDeleteDupPrimary(primary: { id?: string; title?: string }) {
     const title = (primary?.title ?? primary?.id ?? '').toString().trim()
@@ -3880,8 +3934,10 @@ function App() {
                       onFetchAllForCopy={async () => fullSearchResultsRef.current}
                       languageCodeMap={languageCodeMap}
                       dirLinkedTroveIds={dirLinkedTroveIds}
-                      showDeleteItem={soleDynamicTroveId != null}
-                      onDeleteItem={soleDynamicTroveId != null ? handleDeleteDynamicItem : null}
+                      showDeleteItem={searchMode === 'search' && dynamicTroveIds.size > 0}
+                      onDeleteItem={handleDeleteDynamicItem}
+                      onEditItem={handleEditDynamicItem}
+                      isItemEditable={isDynamicItemRow}
                     />
                   </>
                 )
@@ -4103,8 +4159,10 @@ function App() {
                     totalPages={totalPages}
                     onPrevPage={() => goToPage(pageNum - 1)}
                     onNextPage={() => goToPage(pageNum + 1)}
-                    showDeleteItem={soleDynamicTroveId != null}
-                    onDeleteItem={soleDynamicTroveId != null ? handleDeleteDynamicItem : null}
+                    showDeleteItem={searchMode === 'search' && dynamicTroveIds.size > 0}
+                    onDeleteItem={handleDeleteDynamicItem}
+                    onEditItem={handleEditDynamicItem}
+                    isItemEditable={isDynamicItemRow}
                   />
                 </>
               )

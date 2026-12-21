@@ -122,6 +122,34 @@ export async function deleteDynamicTroveItem(troveId: string, title: string): Pr
   }
 }
 
+export async function editDynamicTroveItem(
+  troveId: string,
+  title: string,
+  newTitle: string,
+): Promise<DynamicTroveItemRegistration> {
+  await ensureCsrf()
+  const res = await fetch(`/api/dynamic-troves/${encodeURIComponent(troveId)}/items`, {
+    method: 'PATCH',
+    credentials: 'include',
+    headers: writeHeaders(),
+    body: JSON.stringify({ title, newTitle }),
+  })
+  if (res.status === 401) {
+    window.location.href = '/login'
+    throw new Error('Unauthorized')
+  }
+  if (res.status === 404) {
+    throw new Error('Item not found')
+  }
+  if (res.status === 409) {
+    throw new Error('That title already exists in this trove')
+  }
+  if (!res.ok) {
+    throw new Error(await readApiErrorMessage(res))
+  }
+  return res.json() as Promise<DynamicTroveItemRegistration>
+}
+
 export async function convertTroveToDynamic(sourceTroveId: string): Promise<DynamicTroveRegistration> {
   await ensureCsrf()
   const res = await fetch('/api/dynamic-troves/convert', {
