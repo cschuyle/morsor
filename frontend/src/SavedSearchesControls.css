@@ -1,0 +1,139 @@
+.saved-searches-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 2.25rem;
+  padding: 0 0.6rem;
+  font-size: 0.9rem;
+}
+
+.saved-searches-btn--mobile {
+  display: block;
+  margin: 0.4rem 0;
+  font-size: 0.85rem;
+  min-height: 2rem;
+}
+
+/* Same look as the duplicates/uniques results tables: white rows, light header. */
+.saved-searches-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: #fff;
+  color: #213547;
+}
+
+.saved-searches-table th,
+.saved-searches-table td {
+  padding: 0.4rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.saved-searches-table thead th {
+  font-weight: 600;
+  color: #333;
+  background: #f8f8f8;
+}
+
+.saved-searches-tab--mobile .saved-searches-table {
+  font-size: 0.85rem;
+}
+
+.saved-searches-tab--mobile .saved-searches-table th,
+.saved-searches-tab--mobile .saved-searches-table td {
+  padding: 0.4rem 0.5rem;
+}
+
+.saved-searches-cell-mode,
+.saved-searches-cell-time {
+  white-space: nowrap;
+}
+
+.saved-searches-cell-summary {
+  color: #666;
+}
+
+.saved-searches-item {
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: #4b3bbf;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.saved-searches-item:hover {
+  text-decoration: underline;
+}
+
+.saved-searches-delete {
+  background: none;
+  border: none;
+  padding: 0.2rem 0.4rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #888;
+  cursor: pointer;
+}
+
+.saved-searches-delete:hover {
+  color: #c00;
+}
+
+.saved-searches-status {
+  color: #666;
+  font-style: italic;
+}
+
+.saved-searches-error {
+  color: #c00;
+}
+
+.saved-searches-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.saved-searches-dialog {
+  background: #fff;
+  color: #222;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  max-width: 28rem;
+  width: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.saved-searches-dialog-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.saved-searches-dialog-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.saved-searches-dialog-label input {
+  font-size: 1rem;
+  padding: 0.4rem 0.5rem;
+}
+
+.saved-searches-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

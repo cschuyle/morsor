@@ -30,7 +30,7 @@ function newId(): string {
 }
 
 /** Remove page/size params from a console query string so history entries always start at page 1. */
-function stripPaginationParams(consoleQuery: string): string {
+export function stripPaginationParams(consoleQuery: string): string {
   const p = new URLSearchParams(consoleQuery)
   p.delete('page')
   p.delete('size')

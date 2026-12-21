@@ -30,8 +30,10 @@ import {
   withoutDynamicItem,
 } from './dynamicItemRows'
 import { queryCache } from './queryCache'
-import { appendQueryHistoryEntry } from './queryHistory'
-import { searchHistoryLabels, duplicatesHistoryLabels, uniquesHistoryLabels } from './queryHistoryLabels'
+import { appendQueryHistoryEntry, stripPaginationParams } from './queryHistory'
+import { SaveSearchButton, SavedSearchesTable } from './SavedSearchesControls'
+import type { SavedQueryDto } from './savedQueriesApi'
+import { searchHistoryLabels, duplicatesHistoryLabels, uniquesHistoryLabels, compareSavedSearchSummary } from './queryHistoryLabels'
 import type { QueryResultTiming } from './queryResultTiming'
 import { QueryTimingText } from './QueryTimingText'
 import { DefaultFilterToggle } from './DefaultFilterToggle'
@@ -270,6 +272,15 @@ function App() {
   const [loadErrorsPopupOpen, setLoadErrorsPopupOpen] = useState(false)
   const troveUpdateTimestampsRef = useRef<Map<string, string>>(new Map())
   const queryRef = useRef('')
+  /** Set when a saved search changes the URL: run it once the URL has been applied to state. */
+  const pendingSavedRunRef = useRef(false)
+  /** Skip the state→URL sync for the commit where a saved search's URL has not yet been applied to state. */
+  const skipUrlPersistOnceRef = useRef(false)
+  /** When a saved search last ran; the debounced auto-search defers to it. */
+  const savedSearchRunAtRef = useRef(0)
+  const [savedRunTick, setSavedRunTick] = useState(0)
+  /** The Saved searches tab is a view over the console, not a URL mode; it lasts only for the page. */
+  const [savedTabOpen, setSavedTabOpen] = useState(false)
   const skipCheckboxSearchRef = useRef(true)
   const skipFileTypeSearchRef = useRef(false)
   const skipViewModeSearchRef = useRef(false)
@@ -1288,6 +1299,10 @@ function App() {
       mergeSearchFromSession(sSearch)
       mergeDupFromSession(sDup)
     }
+    if (pendingSavedRunRef.current) {
+      pendingSavedRunRef.current = false
+      setSavedRunTick((n) => n + 1)
+    }
     // Deliberately keyed on troveIdentityKey, not troves: the background poll (see refreshTroves)
     // gives troves a new array reference every ~15s even when nothing relevant changed, which was
     // re-running this hydration effect and stomping in-flight local selection changes with a URL
@@ -1399,6 +1414,10 @@ function App() {
 
   // Persist **active tab only** to the URL. Other tabs live in session (save on tab switch).
   useEffect(() => {
+    if (skipUrlPersistOnceRef.current) {
+      skipUrlPersistOnceRef.current = false
+      return
+    }
     const mode = searchParams.get('mode')
     const urlMode: TabMode = mode === 'duplicates' || mode === 'uniques' ? mode : 'search'
     if (urlMode !== searchMode) return
@@ -1489,6 +1508,7 @@ function App() {
     }
     if (Date.now() - lastFileTypeOrViewSearchRef.current < 600) return
     const t = setTimeout(() => {
+      if (Date.now() - savedSearchRunAtRef.current < 1000) return
       const q = queryRef.current
       if (!q.trim()) {
         setSearchResult({ count: 0, results: [], page: 0, size: pageSize })
@@ -2114,6 +2134,43 @@ function App() {
     setDuplicatesResult(null)
     setFreezeTroveListOrder(false)
     fetchSearch(0)
+  }
+
+  // Run a saved search once its URL has been applied to state (this render has the fresh closures).
+  useEffect(() => {
+    if (savedRunTick === 0) return
+    savedSearchRunAtRef.current = Date.now()
+    handleSearch(undefined)
+  }, [savedRunTick])
+
+  function currentSavedSearch() {
+    const consoleQuery = stripPaginationParams(buildAppUrlParams().toString())
+    let summary: string
+    if (searchMode === 'duplicates') {
+      summary = compareSavedSearchSummary('Duplicates', troves, dupQuery, dupPrimaryTroveId, [...dupCompareTroveIds])
+    } else if (searchMode === 'uniques') {
+      summary = compareSavedSearchSummary('Uniques', troves, uniqQuery, uniqPrimaryTroveId, [...uniqCompareTroveIds])
+    } else {
+      summary = searchHistoryLabels(
+        troves, searchQuery, searchResultsViewMode, [...searchSelectedTroveIds], effectiveSortBy, effectiveSortDir,
+        fileTypeFilters, thumbnailOnly, boostTroveId
+      ).summary
+    }
+    return { consoleQuery, mode: searchMode, summary }
+  }
+
+  function applySavedSearch(saved: SavedQueryDto) {
+    setSavedTabOpen(false)
+    const next = new URLSearchParams(saved.consoleQuery)
+    if (next.toString() === searchParams.toString()) {
+      savedSearchRunAtRef.current = Date.now()
+      handleSearch(undefined)
+      return
+    }
+    saveActiveTabSnapshot()
+    pendingSavedRunRef.current = true
+    skipUrlPersistOnceRef.current = true
+    setSearchParams(next)
   }
 
   function applyQueryExample(q: string) {
@@ -2869,9 +2926,10 @@ function App() {
               <button
                 type="button"
                 role="tab"
-                aria-selected={searchMode === 'search'}
-                className={searchMode === 'search' ? 'active' : ''}
+                aria-selected={!savedTabOpen && searchMode === 'search'}
+                className={!savedTabOpen && searchMode === 'search' ? 'active' : ''}
                 onClick={() => {
+                  setSavedTabOpen(false)
                   saveActiveTabSnapshot()
                   setSearchParams(
                     serializeUrlFromTabSessions(
@@ -2893,9 +2951,10 @@ function App() {
               <button
                 type="button"
                 role="tab"
-                aria-selected={searchMode === 'duplicates'}
-                className={searchMode === 'duplicates' ? 'active' : ''}
+                aria-selected={!savedTabOpen && searchMode === 'duplicates'}
+                className={!savedTabOpen && searchMode === 'duplicates' ? 'active' : ''}
                 onClick={() => {
+                  setSavedTabOpen(false)
                   saveActiveTabSnapshot()
                   let dup = loadDuplicatesTabSession() ?? DEFAULT_DUP_SESSION
                   const uniq = loadUniquesTabSession()
@@ -2927,9 +2986,10 @@ function App() {
               <button
                 type="button"
                 role="tab"
-                aria-selected={searchMode === 'uniques'}
-                className={searchMode === 'uniques' ? 'active' : ''}
+                aria-selected={!savedTabOpen && searchMode === 'uniques'}
+                className={!savedTabOpen && searchMode === 'uniques' ? 'active' : ''}
                 onClick={() => {
+                  setSavedTabOpen(false)
                   saveActiveTabSnapshot()
                   let uniq = loadUniquesTabSession() ?? DEFAULT_UNIQ_SESSION
                   const dup = loadDuplicatesTabSession()
@@ -2962,7 +3022,18 @@ function App() {
               >
                 Find uniques
               </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={savedTabOpen}
+                className={savedTabOpen ? 'active' : ''}
+                onClick={() => setSavedTabOpen(true)}
+              >
+                Saved searches
+              </button>
             </div>
+            {savedTabOpen && <SavedSearchesTable onApply={applySavedSearch} />}
+            <div hidden={savedTabOpen}>
             <form onSubmit={handleSearch} className="search-form">
               <div className="search-form-row">
                 <div className="search-query-wrap" ref={searchQueryWrapRef}>
@@ -3118,6 +3189,7 @@ function App() {
                 <button type="submit" disabled={searching} className="search-submit-btn" aria-label="Search" title="Search">
                   {searching ? 'Searching\u2026' : 'Go!'}
                 </button>
+                <SaveSearchButton getCurrent={currentSavedSearch} />
                 {searchMode === 'search' && (() => {
                   const upper = (s) => (s || '').toUpperCase()
                   const seenDisplay = new Set(ALL_KNOWN_FILE_TYPES.map(upper))
@@ -4167,6 +4239,7 @@ function App() {
                 </>
               )
             })()}
+            </div>
           </section>
         </main>
       </div>

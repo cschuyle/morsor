@@ -88,3 +88,18 @@ export function uniquesHistoryLabels(
   }
   return { summary, detail: parts.join(' · ') }
 }
+
+/** Saved-search description for the compare tabs, e.g. "Duplicates · Primary: Watch List · Compare: Kai Movies · all". */
+export function compareSavedSearchSummary(
+  kind: 'Duplicates' | 'Uniques',
+  troves: Trove[],
+  q: string,
+  primaryId: string,
+  compareIds: string[]
+): string {
+  const qt = (q ?? '').trim()
+  const query = qt === '' || qt === '*' ? 'all' : qt
+  const primary = primaryId ? troveLabel(troves, primaryId) : '(none)'
+  const compare = compareIds.length ? joinTroveLabels(troves, compareIds) : '(none)'
+  return `${kind} · Primary: ${primary} · Compare: ${compare} · ${query}`
+}
