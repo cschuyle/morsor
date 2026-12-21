@@ -40,6 +40,33 @@ body {
   min-height: 100vh;
 }
 
+/* The page container, for every page (login included, whose bundle has no other stylesheet). */
+#root {
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1920px) {
+  #root {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 1400px) {
+  #root {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #root {
+    padding: 0.75rem;
+  }
+}
+
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
