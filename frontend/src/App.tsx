@@ -2732,7 +2732,8 @@ function App() {
                       {renderTroveGroupsSection(troveFilter)}
                       <ul className="trove-list">
                         {selectedTroves.map((t) => {
-                          const isPrimaryDisabled = t.id === primaryTroveId
+                          // The primary can't be checked as a compare target here, but can always be unchecked.
+                          const isPrimaryDisabled = t.id === primaryTroveId && !selectedTroveIds.has(t.id)
                           return (
                           <li
                             key={t.id}
@@ -2771,7 +2772,8 @@ function App() {
                           </li>
                         )}
                         {notSelectedTroves.map((t) => {
-                          const isPrimaryDisabled = t.id === primaryTroveId
+                          // The primary can't be checked as a compare target here, but can always be unchecked.
+                          const isPrimaryDisabled = t.id === primaryTroveId && !selectedTroveIds.has(t.id)
                           return (
                           <li
                             key={t.id}

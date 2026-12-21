@@ -1786,7 +1786,7 @@ function MobileApp() {
   }
 
   function toggleCompare(id) {
-    if (searchMode === 'uniques' && id === primaryTroveId) return
+    if (searchMode === 'uniques' && id === primaryTroveId && !compareTroveIds.has(id)) return
     setCompareTroveIds((prev) => {
       const next = new Set(prev)
       if (next.has(id)) next.delete(id)
@@ -3529,7 +3529,8 @@ onClick={() => {
                         .filter((tr): tr is NonNullable<typeof tr> => tr != null)
                       const compareRest = filteredTroves.filter((t) => !compareTroveIds.has(t.id))
                       const compareLi = (t: (typeof troves)[number]) => {
-                        const isPrimaryDisabled = t.id === primaryTroveId
+                        // The primary can't be checked as a compare target here, but can always be unchecked.
+                        const isPrimaryDisabled = t.id === primaryTroveId && !compareTroveIds.has(t.id)
                         return (
                           <li key={t.id} className={`mobile-trove-item ${compareTroveIds.has(t.id) ? ' mobile-trove-item--selected' : ''}${isPrimaryDisabled ? ' mobile-trove-item--disabled' : ''}`}>
                             <label className="mobile-trove-label">
