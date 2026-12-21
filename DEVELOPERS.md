@@ -32,20 +32,16 @@ In a terminal:
 ```
 ./run-dev.sh
 ```
-It needs Docker and `MORSOR_TROVE_SOURCE`. It starts a development Postgres in Docker (`./dev-postgres.sh`: container `morsor-dev-pg` on `127.0.0.1:5436`, data in the volume `morsor-dev-pg18`), uses it as the database (any `MORSOR_DATABASE_URL` you have set is ignored), and runs `./gradlew bootRun`. Flyway migrates it on startup and then seeds the user **dev / dev** (`dev/seed/`). To start over with an empty database: `docker rm -f morsor-dev-pg && docker volume rm morsor-dev-pg18`.
+It needs Docker and `MORSOR_TROVE_SOURCE`. It starts a development Postgres in Docker (`./dev-postgres.sh`: container `morsor-dev-pg` on `127.0.0.1:5436`, data in the volume `morsor-dev-pg18`), uses it as the database (any `MORSOR_DATABASE_URL` you have set is ignored), and runs `./gradlew bootRun`. It also starts the Vite dev server (`npm run dev` in `frontend/`): browse http://localhost:5173/ and frontend changes reload as you save them; the backend at :8080 serves the last `npm run build`. Flyway migrates it on startup and then seeds the user **dev / dev** (`dev/seed/`). To start over with an empty database: `docker rm -f morsor-dev-pg && docker volume rm morsor-dev-pg18`.
 
 ### Option 1. Using the canned data:
 
 ```
+cd frontend && npm install && cd .. # Needed on the first run, or if dependencies change
 MORSOR_TROVE_SOURCE='file:./fixtures/data/*.json' ./run-dev.sh
 ```
 
-In another terminal:
-```
-cd frontend
-npm install # Needed on the first run, or if dependencies change
-npm run dev
-```
+Then open http://localhost:5173/.
 
 ### Frontend tests
 

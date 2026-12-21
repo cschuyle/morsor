@@ -6,10 +6,13 @@
 #                        AWS_REGION) or a file pattern such as file:./fixtures/data/*.json
 # Any MORSOR_DATABASE_URL in the environment is ignored; for production's database use
 # ./bootrun-proddb.sh.
+# It also starts the Vite dev server: open http://localhost:5173/ to have frontend changes
+# reload in the browser as you save them (it proxies the API to :8080). Needs `npm install`
+# in frontend/ first.
 set -euo pipefail
 
 usage() {
-  sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' >&2
 }
 
 case "${1:-}" in
@@ -22,6 +25,10 @@ if [ -z "${MORSOR_TROVE_SOURCE:-}" ]; then
 fi
 
 cd "$(dirname "$0")"
+if [ ! -d frontend/node_modules ]; then
+  echo "run-dev.sh: frontend dependencies missing: run (cd frontend && npm install)" >&2
+  exit 1
+fi
 ./dev-postgres.sh
 
 export MORSOR_DATABASE_URL='postgresql://morsor:morsor@127.0.0.1:5436/morsor'
@@ -29,4 +36,18 @@ export MORSOR_DATABASE_URL='postgresql://morsor:morsor@127.0.0.1:5436/morsor'
 export SPRING_FLYWAY_LOCATIONS='classpath:db/migration/h2+postgres,filesystem:dev/seed'
 echo "run-dev.sh: database morsor@127.0.0.1:5436/morsor (sign in as dev / dev), troves $MORSOR_TROVE_SOURCE" >&2
 
-exec ./gradlew bootRun "$@"
+# Frontend with hot reload; stopped when this script exits.
+(cd frontend && exec npm run dev -- --clearScreen false) &
+vite_pid=$!
+# Once the backend and Vite both answer, say where to browse: the last line of startup.
+# Poll each directly: polling through Vite's proxy makes Vite log every refused connection.
+(
+  until curl -fs -o /dev/null http://localhost:8080/api/auth/session; do sleep 2; done
+  until curl -fs -o /dev/null http://localhost:5173/; do sleep 1; done
+  echo "run-dev.sh: **** READY, WITH AUTO-RELOAD. URL: http://localhost:5173/ ****" >&2
+) &
+ready_pid=$!
+trap 'kill "$vite_pid" "$ready_pid" 2>/dev/null || true' EXIT
+
+# Plain console: Gradle's redrawing progress bar overwrites what Vite and the ready line print.
+./gradlew --console=plain bootRun "$@"
