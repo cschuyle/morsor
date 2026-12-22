@@ -2,11 +2,11 @@
 -- deleting items with. Some titles also appear in the DVDs fixture, so a search across both troves
 -- gives mixed results. Only missing rows are inserted: edits made in the app are kept, unless this
 -- file changes and Flyway runs it again.
-INSERT INTO dynamic_troves (id, name)
+INSERT INTO morsor_dynamic_troves (id, name)
 SELECT 'watch-list', 'Watch List'
-WHERE NOT EXISTS (SELECT 1 FROM dynamic_troves WHERE id = 'watch-list');
+WHERE NOT EXISTS (SELECT 1 FROM morsor_dynamic_troves WHERE id = 'watch-list');
 
-INSERT INTO dynamic_trove_items (trove_id, title)
+INSERT INTO morsor_dynamic_trove_items (trove_id, title)
 SELECT 'watch-list', v.title
 FROM (VALUES
     ('Fight Club'),
@@ -17,5 +17,5 @@ FROM (VALUES
     ('Paris, Texas')
 ) AS v (title)
 WHERE NOT EXISTS (
-    SELECT 1 FROM dynamic_trove_items i WHERE i.trove_id = 'watch-list' AND i.title = v.title
+    SELECT 1 FROM morsor_dynamic_trove_items i WHERE i.trove_id = 'watch-list' AND i.title = v.title
 );

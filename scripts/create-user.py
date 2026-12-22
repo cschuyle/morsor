@@ -34,7 +34,7 @@ def main() -> None:
 
     print("\n-- Run this SQL against your PostgreSQL database (e.g. psql -f -)\n")
     print(
-        f"INSERT INTO users (username, password_hash, enabled)\n"
+        f"INSERT INTO morsor_users (username, password_hash, enabled)\n"
         f"VALUES ('{username_escaped}', '{password_hash}', true);\n"
     )
 
@@ -45,8 +45,8 @@ def main() -> None:
         print("\n-- API token (store the plain token securely; it is shown only once):")
         print(f"-- Plain token: {plain_token}\n")
         print(
-            "INSERT INTO api_tokens (user_id, token_hash, name)\n"
-            f"VALUES ((SELECT id FROM users WHERE username = '{username_escaped}'), '{token_hash}', 'initial');\n"
+            "INSERT INTO morsor_api_tokens (user_id, token_hash, name)\n"
+            f"VALUES ((SELECT id FROM morsor_users WHERE username = '{username_escaped}'), '{token_hash}', 'initial');\n"
         )
 
 

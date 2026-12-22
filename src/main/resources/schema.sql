@@ -4,11 +4,12 @@
 --   src/main/resources/db/migration/h2+postgres/V1__auth_baseline.sql
 --   src/main/resources/db/migration/h2+postgres/V2__saved_queries.sql
 --
--- V1 = users + api_tokens. V2 = saved_queries (references users).
+-- V1 = users + api_tokens. V2 = saved_queries (references users). V13 prefixes every table with morsor_
+-- (and V14, per engine under db/migration/{vendor}, their constraints, indexes and sequences).
 --
 -- New databases: start the app; Flyway applies migrations in order.
 --
--- Existing PostgreSQL that already has auth tables but no flyway_schema_history:
+-- Existing PostgreSQL that already has auth tables but no Flyway history table (morsor_flyway_schema_history):
 --   application-postgres.properties sets baseline-on-migrate and baseline-version=1 so the first run
 --   records baseline at V1 (auth assumed present) and then applies V2 if saved_queries is missing.
 --

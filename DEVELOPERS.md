@@ -225,10 +225,10 @@ pip install bcrypt   # or pip3 install bcrypt
 
 ### Database schema (Flyway)
 
-Migrations live under `src/main/resources/db/migration/h2+postgres/` (one script set for PostgreSQL and the tests' H2).
+Migrations live under `src/main/resources/db/migration/h2+postgres/` (one script set for PostgreSQL and the tests' H2), plus `db/migration/postgresql/` and `db/migration/h2/` for the few that differ by engine. Every table, constraint, index and sequence is prefixed `morsor_`, so the database can be shared with other apps; Flyway's history table is `morsor_flyway_schema_history` (on startup, a database still holding `flyway_schema_history` has it renamed before migrating).
 
 - **New empty Postgres:** start the app on it; Flyway applies `db/migration/h2+postgres/V1__auth_baseline.sql` then `V2__saved_queries.sql` (and later versions) on startup.
-- **Existing Postgres** that already has auth tables but no `flyway_schema_history`: `application.properties` sets `spring.flyway.baseline-on-migrate=true` and `spring.flyway.baseline-version=1` so the first run baselines at V1 (skips re-creating users/tokens) and applies **V2** if `saved_queries` is still missing.
+- **Existing Postgres** that already has auth tables but no Flyway history table: `application.properties` sets `spring.flyway.baseline-on-migrate=true` and `spring.flyway.baseline-version=1` so the first run baselines at V1 (skips re-creating users/tokens) and applies **V2** if `saved_queries` is still missing.
 - **Manual SQL** (without starting the app): run those two files in order in `psql` (see `src/main/resources/schema.sql`).
 
 ### Create a user (once)
@@ -242,7 +242,7 @@ python3 scripts/create-user.py
 Paste the printed SQL into the database, e.g. `psql "$MORSOR_DATABASE_URL"`:
 
 ```
-morsor=# INSERT INTO users (username, password_hash, enabled)
+morsor=# INSERT INTO morsor_users (username, password_hash, enabled)
 VALUES ('username', 'hashed-password', true);
 INSERT 0 1
 ```

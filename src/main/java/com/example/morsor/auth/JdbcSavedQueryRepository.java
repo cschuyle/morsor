@@ -39,7 +39,7 @@ public class JdbcSavedQueryRepository implements SavedQueryRepository {
 
     @Override
     public List<SavedQuery> findByUserIdOrderByCreatedAtDesc(long userId) {
-        String sql = "SELECT id, user_id, label, console_query, mode, summary, created_at FROM saved_queries "
+        String sql = "SELECT id, user_id, label, console_query, mode, summary, created_at FROM morsor_saved_queries "
                 + "WHERE user_id = ? ORDER BY created_at DESC";
         return jdbc.query(sql, ROW_MAPPER, userId);
     }
@@ -50,7 +50,7 @@ public class JdbcSavedQueryRepository implements SavedQueryRepository {
         String cq = truncate(consoleQuery, MAX_CONSOLE_QUERY_CHARS);
         String m = mode != null && !mode.isBlank() ? truncate(mode, 32) : "search";
         String s = summary != null ? truncate(summary, MAX_SUMMARY_CHARS) : null;
-        String sql = "INSERT INTO saved_queries (user_id, label, console_query, mode, summary, created_at) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO morsor_saved_queries (user_id, label, console_query, mode, summary, created_at) VALUES (?, ?, ?, ?, ?, ?)";
         var keyHolder = new GeneratedKeyHolder();
         Instant now = Instant.now();
         jdbc.update(con -> {
@@ -73,12 +73,12 @@ public class JdbcSavedQueryRepository implements SavedQueryRepository {
                 return num.longValue();
             }
         }
-        throw new IllegalStateException("saved_queries insert did not return generated key");
+        throw new IllegalStateException("morsor_saved_queries insert did not return generated key");
     }
 
     @Override
     public int deleteByIdAndUserId(long id, long userId) {
-        return jdbc.update("DELETE FROM saved_queries WHERE id = ? AND user_id = ?", id, userId);
+        return jdbc.update("DELETE FROM morsor_saved_queries WHERE id = ? AND user_id = ?", id, userId);
     }
 
     private static String truncate(String value, int max) {

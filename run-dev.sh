@@ -33,7 +33,7 @@ fi
 
 export MORSOR_DATABASE_URL='postgresql://morsor:morsor@127.0.0.1:5436/morsor'
 # The app's migrations (as in application.properties), then the development seed.
-export SPRING_FLYWAY_LOCATIONS='classpath:db/migration/h2+postgres,filesystem:dev/seed'
+export SPRING_FLYWAY_LOCATIONS='classpath:db/migration/h2+postgres,classpath:db/migration/{vendor},filesystem:dev/seed'
 echo "run-dev.sh: database morsor@127.0.0.1:5436/morsor (sign in as dev / dev), troves $MORSOR_TROVE_SOURCE" >&2
 
 # Frontend with hot reload; stopped when this script exits.

@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Background poller that compares trove manifest timestamps to a baseline and marks the
- * {@code trove_staleness} DB row with the cumulative set of troves that have changed since
+ * {@code morsor_trove_staleness} DB row with the cumulative set of troves that have changed since
  * the baseline was last captured. The baseline (and the cumulative set) only resets when
  * {@link #resume()} is called (i.e. after a successful manual reload), so changes that occur
  * after the first one is detected keep getting folded into the same stale record.

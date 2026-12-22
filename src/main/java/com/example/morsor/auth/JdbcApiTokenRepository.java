@@ -31,23 +31,23 @@ public class JdbcApiTokenRepository implements ApiTokenRepository {
     @Override
     public Optional<User> findUserByTokenHash(String tokenHash) {
         String sql = "SELECT u.id AS u_id, u.username AS u_username, u.password_hash AS u_password_hash, u.enabled AS u_enabled, u.created_at AS u_created_at "
-                + "FROM users u JOIN api_tokens t ON t.user_id = u.id WHERE t.token_hash = ?";
+                + "FROM morsor_users u JOIN morsor_api_tokens t ON t.user_id = u.id WHERE t.token_hash = ?";
         return jdbc.query(sql, USER_ROW_MAPPER, tokenHash).stream().findFirst();
     }
 
     @Override
     public void save(long userId, String tokenHash, String name) {
-        String sql = "INSERT INTO api_tokens (user_id, token_hash, name, created_at) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO morsor_api_tokens (user_id, token_hash, name, created_at) VALUES (?, ?, ?, ?)";
         jdbc.update(sql, userId, tokenHash, name != null ? name : "", Timestamp.from(Instant.now()));
     }
 
     @Override
     public int deleteAllForUser(long userId) {
-        return jdbc.update("DELETE FROM api_tokens WHERE user_id = ?", userId);
+        return jdbc.update("DELETE FROM morsor_api_tokens WHERE user_id = ?", userId);
     }
 
     @Override
     public void deleteByTokenHash(String tokenHash) {
-        jdbc.update("DELETE FROM api_tokens WHERE token_hash = ?", tokenHash);
+        jdbc.update("DELETE FROM morsor_api_tokens WHERE token_hash = ?", tokenHash);
     }
 }

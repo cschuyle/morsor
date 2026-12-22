@@ -39,13 +39,13 @@ public class JdbcUserRepository implements UserRepository {
 
     @Override
     public Optional<User> findByUsername(String username) {
-        String sql = "SELECT id, username, password_hash, enabled, created_at FROM users WHERE username = ?";
+        String sql = "SELECT id, username, password_hash, enabled, created_at FROM morsor_users WHERE username = ?";
         return jdbc.query(sql, ROW_MAPPER, username).stream().findFirst();
     }
 
     @Override
     public User save(User user) {
-        String sql = "INSERT INTO users (username, password_hash, enabled, created_at) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO morsor_users (username, password_hash, enabled, created_at) VALUES (?, ?, ?, ?)";
         var keyHolder = new GeneratedKeyHolder();
         Instant created = user.getCreatedAt() != null ? user.getCreatedAt() : Instant.now();
         jdbc.update(con -> {

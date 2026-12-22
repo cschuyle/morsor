@@ -486,13 +486,13 @@ class DynamicTroveControllerTest {
         searchDataService.editDynamicTroveItem(troveId, "Before", "After", "alice");
 
         java.util.Map<String, Object> edited = jdbc.queryForMap(
-                "SELECT edited_date, edited_user FROM dynamic_trove_items WHERE trove_id = ? AND title = ?",
+                "SELECT edited_date, edited_user FROM morsor_dynamic_trove_items WHERE trove_id = ? AND title = ?",
                 troveId, "After");
         assertThat(edited.get("EDITED_USER")).isEqualTo("alice");
         assertThat(((java.sql.Timestamp) edited.get("EDITED_DATE")).toInstant()).isAfter(before);
 
         java.util.Map<String, Object> untouched = jdbc.queryForMap(
-                "SELECT edited_date, edited_user FROM dynamic_trove_items WHERE trove_id = ? AND title = ?",
+                "SELECT edited_date, edited_user FROM morsor_dynamic_trove_items WHERE trove_id = ? AND title = ?",
                 troveId, "Untouched");
         assertThat(untouched.get("EDITED_USER")).isNull();
         assertThat(untouched.get("EDITED_DATE")).isNull();

@@ -25,7 +25,7 @@ public class TroveDirLinkRepository {
 
     public List<TroveDirLinkRow> findAll() {
         return jdbc.query(
-                "SELECT trove_id, folder_label, connected_at FROM trove_dir_links ORDER BY trove_id",
+                "SELECT trove_id, folder_label, connected_at FROM morsor_trove_dir_links ORDER BY trove_id",
                 ROOT_MAPPER);
     }
 
@@ -33,13 +33,13 @@ public class TroveDirLinkRepository {
     public TroveDirLinkRow upsert(String troveId, String folderLabel) {
         Timestamp now = Timestamp.from(Instant.now());
         int updated = jdbc.update(
-                "UPDATE trove_dir_links SET folder_label = ?, connected_at = ? WHERE trove_id = ?",
+                "UPDATE morsor_trove_dir_links SET folder_label = ?, connected_at = ? WHERE trove_id = ?",
                 folderLabel,
                 now,
                 troveId);
         if (updated == 0) {
             jdbc.update(
-                    "INSERT INTO trove_dir_links (trove_id, folder_label, connected_at) VALUES (?, ?, ?)",
+                    "INSERT INTO morsor_trove_dir_links (trove_id, folder_label, connected_at) VALUES (?, ?, ?)",
                     troveId,
                     folderLabel,
                     now);
@@ -49,6 +49,6 @@ public class TroveDirLinkRepository {
 
     /** @return rows deleted (0 or 1) */
     public int delete(String troveId) {
-        return jdbc.update("DELETE FROM trove_dir_links WHERE trove_id = ?", troveId);
+        return jdbc.update("DELETE FROM morsor_trove_dir_links WHERE trove_id = ?", troveId);
     }
 }

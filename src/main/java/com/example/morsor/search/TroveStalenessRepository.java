@@ -18,10 +18,10 @@ public class TroveStalenessRepository {
 
     /** Replace any existing stale flag with a new one listing the changed trove ids (comma-delimited). */
     public void markStale(List<String> troveIds) {
-        jdbc.update("DELETE FROM trove_staleness");
+        jdbc.update("DELETE FROM morsor_trove_staleness");
         String ids = String.join(",", troveIds);
         jdbc.update(
-                "INSERT INTO trove_staleness (detected_at, stale_trove_ids) VALUES (?, ?)",
+                "INSERT INTO morsor_trove_staleness (detected_at, stale_trove_ids) VALUES (?, ?)",
                 Timestamp.from(java.time.Instant.now()),
                 ids
         );
@@ -30,7 +30,7 @@ public class TroveStalenessRepository {
     /** Returns the current stale record if one exists. */
     public Optional<TroveStaleness> findCurrent() {
         List<TroveStaleness> rows = jdbc.query(
-                "SELECT id, detected_at, stale_trove_ids FROM trove_staleness ORDER BY id DESC LIMIT 1",
+                "SELECT id, detected_at, stale_trove_ids FROM morsor_trove_staleness ORDER BY id DESC LIMIT 1",
                 (rs, rowNum) -> new TroveStaleness(
                         rs.getLong("id"),
                         rs.getTimestamp("detected_at").toInstant(),
@@ -42,6 +42,6 @@ public class TroveStalenessRepository {
 
     /** Remove the stale flag (called after a successful reload). */
     public void clear() {
-        jdbc.update("DELETE FROM trove_staleness");
+        jdbc.update("DELETE FROM morsor_trove_staleness");
     }
 }
