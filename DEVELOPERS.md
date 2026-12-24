@@ -18,7 +18,7 @@ There are 4 pieces
 ## Requirements for local development or running
 
 - Java 21
-- Node (npm)
+- Node 22.22.2+ or 24.15+ (npm)
 - Python 3 (for `morsor-cli` only; stdlib only)
 
 ## Web app: How to run

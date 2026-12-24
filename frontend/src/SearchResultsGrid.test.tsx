@@ -170,4 +170,34 @@ describe('SearchResultsGrid item actions', () => {
     expect(screen.queryByRole('button', { name: 'Delete item' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Edit item' })).toBeNull()
   })
+
+  it('asks for a sort when a header is clicked, and reverses it when clicked again', () => {
+    const onSortChange = vi.fn()
+    const rows = [{ id: '1', title: 'Alpha', trove: 'T' }, { id: '2', title: 'Beta', trove: 'T' }]
+    const { rerender } = render(<SearchResultsGrid data={rows} sortBy={null} onSortChange={onSortChange} />)
+    fireEvent.click(screen.getByRole('columnheader', { name: /Title/ }))
+    expect(onSortChange).toHaveBeenLastCalledWith('title', 'asc')
+
+    rerender(<SearchResultsGrid data={rows} sortBy="title" sortDir="asc" onSortChange={onSortChange} />)
+    expect(screen.getByRole('columnheader', { name: /Title/ })).toHaveTextContent('↑')
+    fireEvent.click(screen.getByRole('columnheader', { name: /Title/ }))
+    expect(onSortChange).toHaveBeenLastCalledWith('title', 'desc')
+  })
+
+  it('resizes a column by dragging its handle, and resets it on double-click', () => {
+    const rows = [{ id: '1', title: 'Alpha', trove: 'T' }]
+    const { container } = render(<SearchResultsGrid data={rows} />)
+    const table = container.querySelector('table')!
+    const width = () => parseFloat(table.style.getPropertyValue('--col-title-size'))
+    const handle = container.querySelector('th.col-title .grid-col-resizer')!
+    const initial = width()
+    expect(initial).toBeGreaterThan(0)
+    fireEvent.mouseDown(handle, { clientX: 100 })
+    fireEvent.mouseMove(document, { clientX: 150 })
+    expect(width()).toBe(initial + 50)
+    fireEvent.mouseUp(document, { clientX: 150 })
+    expect(width()).toBe(initial + 50)
+    fireEvent.doubleClick(handle)
+    expect(width()).toBe(initial)
+  })
 })

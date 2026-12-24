@@ -1,9 +1,14 @@
 import { useState, useMemo, useEffect, useCallback, useRef, Fragment, type ReactNode, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import {
-  useReactTable,
-  getCoreRowModel,
-  getFilteredRowModel,
+  useTable,
+  tableFeatures,
+  columnFilteringFeature,
+  columnResizingFeature,
+  columnSizingFeature,
+  createFilteredRowModel,
+  globalFilteringFeature,
+  rowSortingFeature,
   flexRender,
 } from '@tanstack/react-table'
 import type { SearchResultRow, LightboxPayload } from './types'
@@ -14,6 +19,16 @@ import { looksLikeStandaloneHttpUrl, normalizeUrlForHref, trimUrlTrailingPunctua
 import { CopyFeedbackFlare, useCopyFeedback } from './CopyFeedback'
 import { TROVE_DEFAULT_THUMBNAIL } from './troveDefaultThumbnails'
 import './SearchResultsGrid.css'
+
+/** The react-table features the grid uses. Sorting is manual (server-side), so there is no sorted row model. */
+const gridTableFeatures = tableFeatures({
+  columnFilteringFeature,
+  globalFilteringFeature,
+  columnSizingFeature,
+  columnResizingFeature,
+  rowSortingFeature,
+  filteredRowModel: createFilteredRowModel(),
+})
 
 export interface SearchResultsGridProps {
   data?: SearchResultRow[] | null
@@ -1248,7 +1263,8 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
     [sortBy, sortDir]
   )
 
-  const table = useReactTable({
+  const table = useTable({
+    features: gridTableFeatures,
     data: data ?? [],
     columns,
     state: {
@@ -1270,8 +1286,6 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
     enableColumnResizing: true,
     columnResizeMode: 'onChange',
     defaultColumn: { minSize: 40, maxSize: 1200 },
-    getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
   })
 
   const columnSizeVars = useMemo(() => {
@@ -1286,7 +1300,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
     // `columns` must stay a dependency: its defs (e.g. the thumb column's size/maxSize,
     // which change with `hasThumbnails`) can change between searches without touching
     // columnSizing state, and these vars are what actually size the rendered <col>/<th>.
-  }, [table.getState().columnSizingInfo, table.getState().columnSizing, columns])
+  }, [table.state.columnResizing, table.state.columnSizing, columns])
 
   const filteredRowsForGallery = useMemo(() => {
     const rows = data ?? []
@@ -2223,7 +2237,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
                           : undefined
                     }
                   >
-                    {row.getVisibleCells().map((cell) => (
+                    {row.getAllCells().map((cell) => (
                       <td key={cell.id} className={`col-${cell.column.id}`}>
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>

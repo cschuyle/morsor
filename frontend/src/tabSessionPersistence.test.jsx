@@ -3,7 +3,7 @@
  * in sessionStorage while the URL only reflects the active tab.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, waitFor, fireEvent } from '@testing-library/react'
+import { act, render, screen, waitFor, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
 import MobileApp from './MobileApp'
@@ -31,16 +31,26 @@ function mockFetch() {
   })
 }
 
+/**
+ * The apps re-apply the URL state in an effect that runs shortly after troves load or the tab
+ * changes, so a change event fired in between is overwritten. Let pending effects finish first.
+ */
+async function settle() {
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)) })
+}
+
 async function waitForDesktopReady() {
   await waitFor(() => {
     expect(screen.getByText(/Status: Backend is up/)).toBeInTheDocument()
   })
+  await settle()
 }
 
 async function waitForMobileReady() {
   await waitFor(() => {
     expect(screen.getByRole('img', { name: 'Server OK' })).toBeInTheDocument()
   })
+  await settle()
 }
 
 describe('Desktop App: tab session persistence', () => {
@@ -72,12 +82,14 @@ describe('Desktop App: tab session persistence', () => {
     await waitFor(() => {
       expect(tabDup).toHaveAttribute('aria-selected', 'true')
     })
+    await settle()
 
     fireEvent.change(queryInput, { target: { value: 'dup-sess-beta' } })
     fireEvent.click(tabUniq)
     await waitFor(() => {
       expect(tabUniq).toHaveAttribute('aria-selected', 'true')
     })
+    await settle()
 
     fireEvent.change(queryInput, { target: { value: 'uniq-sess-gamma' } })
 
@@ -114,9 +126,11 @@ describe('Desktop App: tab session persistence', () => {
     fireEvent.change(queryInput, { target: { value: 'q-search' } })
     fireEvent.click(tabDup)
     await waitFor(() => expect(tabDup).toHaveAttribute('aria-selected', 'true'))
+    await settle()
     fireEvent.change(queryInput, { target: { value: 'q-dup' } })
     fireEvent.click(tabUniq)
     await waitFor(() => expect(tabUniq).toHaveAttribute('aria-selected', 'true'))
+    await settle()
     fireEvent.change(queryInput, { target: { value: 'q-uniq' } })
 
     fireEvent.click(tabSearch)
@@ -160,12 +174,14 @@ describe('Mobile App: tab session persistence', () => {
     await waitFor(() => {
       expect(tabDup).toHaveAttribute('aria-selected', 'true')
     })
+    await settle()
 
     fireEvent.change(queryInput, { target: { value: 'mobile-dup-2' } })
     fireEvent.click(tabUniq)
     await waitFor(() => {
       expect(tabUniq).toHaveAttribute('aria-selected', 'true')
     })
+    await settle()
 
     fireEvent.change(queryInput, { target: { value: 'mobile-uniq-3' } })
 
