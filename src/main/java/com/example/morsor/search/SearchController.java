@@ -241,6 +241,7 @@ public class SearchController {
                 + (effectiveTroves != null ? effectiveTroves.stream().filter(t -> t != null).sorted().collect(Collectors.joining(",")) : "") + ":b:" + boostVal;
         String queryVal = query != null ? query.trim() : "";
         boolean isWildcard = "*".equals(queryVal) || queryVal.isEmpty();
+        long cacheVersion = searchCache.version();
         SearchCache.CacheResult<ScoredSearchResult> cacheResult = searchCache.getOrCompute(cacheKey, cacheTroveScope(effectiveTroves), () -> searchDataService.search(effectiveTroves, query, boostVal.isEmpty() ? null : boostVal));
         List<ScoredSearchResult> scored = cacheResult.data();
         List<SearchResultWithScore> all = scored.stream()
@@ -325,6 +326,7 @@ public class SearchController {
         SearchCache.SingleCacheResult<SearchAggregates> aggResult = searchCache.getOrComputeSingle(
                 aggKey,
                 cacheTroveScope(effectiveTroves),
+                cacheVersion,
                 () -> computeAggregates(aggInput),
                 SearchAggregates::estimatedBytes);
         SearchAggregates aggregates = aggResult.data();

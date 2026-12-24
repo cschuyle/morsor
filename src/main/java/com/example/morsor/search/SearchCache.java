@@ -21,6 +21,8 @@ public class SearchCache {
     private final long maxBytes;
     private final ConcurrentHashMap<String, Entry> cache = new ConcurrentHashMap<>();
     private long totalBytes;
+    /** Goes up at each invalidation: see {@link #version()}. */
+    private long version;
 
     /** Trove scope meaning "drawn from every trove": invalidated by a change to any trove. */
     private static final java.util.Set<String> ALL_TROVES = java.util.Set.of();
@@ -53,17 +55,11 @@ public class SearchCache {
             List<T> data = (List<T>) entry.data;
             return new CacheResult<>(data, true);
         }
+        long computedFrom = version();
         List<T> data = supplier.get();
         long estimatedBytes = estimateSize(data);
-        synchronized (this) {
-            evictExpired(now);
-            if (totalBytes + estimatedBytes > this.maxBytes) {
-                return new CacheResult<>(data, false);
-            }
-            cache.put(key, new Entry(data, now + ttlMs, estimatedBytes, troveScope(troveIds)));
-            totalBytes += estimatedBytes;
-        }
-        return new CacheResult<>(data, true);
+        boolean fits = store(key, new Entry(data, now + ttlMs, estimatedBytes, troveScope(troveIds)), now, computedFrom);
+        return new CacheResult<>(data, fits);
     }
 
     /**
@@ -84,17 +80,11 @@ public class SearchCache {
             DupUniqPair data = (DupUniqPair) entry.data;
             return new DupUniqCacheResult(data, true);
         }
+        long computedFrom = version();
         DupUniqPair data = supplier.get();
         long estimatedBytes = estimateSize(data.duplicates()) + estimateSize(data.uniques());
-        synchronized (this) {
-            evictExpired(now);
-            if (totalBytes + estimatedBytes > this.maxBytes) {
-                return new DupUniqCacheResult(data, false);
-            }
-            cache.put(key, new Entry(data, now + ttlMs, estimatedBytes, troveScope(troveIds)));
-            totalBytes += estimatedBytes;
-        }
-        return new DupUniqCacheResult(data, true);
+        boolean fits = store(key, new Entry(data, now + ttlMs, estimatedBytes, troveScope(troveIds)), now, computedFrom);
+        return new DupUniqCacheResult(data, fits);
     }
 
     /**
@@ -105,13 +95,17 @@ public class SearchCache {
      */
     public <T> SingleCacheResult<T> getOrComputeSingle(
             String key, java.util.function.Supplier<T> supplier, java.util.function.ToLongFunction<T> sizeEstimator) {
-        return getOrComputeSingle(key, ALL_TROVES, supplier, sizeEstimator);
+        return getOrComputeSingle(key, ALL_TROVES, version(), supplier, sizeEstimator);
     }
 
-    /** As {@link #getOrComputeSingle(String, java.util.function.Supplier, java.util.function.ToLongFunction)}, scoped to {@code troveIds} (empty: every trove). */
+    /**
+     * As {@link #getOrComputeSingle(String, java.util.function.Supplier, java.util.function.ToLongFunction)}, scoped to {@code troveIds} (empty: every trove).
+     * {@code computedFrom}: the {@link #version()} from before the data the supplier uses was read.
+     */
     public <T> SingleCacheResult<T> getOrComputeSingle(
             String key,
             java.util.Collection<String> troveIds,
+            long computedFrom,
             java.util.function.Supplier<T> supplier,
             java.util.function.ToLongFunction<T> sizeEstimator) {
         long now = System.currentTimeMillis();
@@ -123,15 +117,29 @@ public class SearchCache {
         }
         T data = supplier.get();
         long estimatedBytes = sizeEstimator.applyAsLong(data);
-        synchronized (this) {
-            evictExpired(now);
-            if (totalBytes + estimatedBytes > this.maxBytes) {
-                return new SingleCacheResult<>(data, false);
-            }
-            cache.put(key, new Entry(data, now + ttlMs, estimatedBytes, troveScope(troveIds)));
-            totalBytes += estimatedBytes;
+        boolean fits = store(key, new Entry(data, now + ttlMs, estimatedBytes, troveScope(troveIds)), now, computedFrom);
+        return new SingleCacheResult<>(data, fits);
+    }
+
+    /**
+     * Changes whenever something is invalidated. A result computed from data read at an older version
+     * may be outdated, so it isn't stored: the invalidation meant to remove it has already happened.
+     */
+    public synchronized long version() {
+        return version;
+    }
+
+    /** @return false if the entry doesn't fit in the cache's memory limit */
+    private synchronized boolean store(String key, Entry entry, long now, long computedFrom) {
+        evictExpired(now);
+        if (totalBytes + entry.estimatedBytes > maxBytes) {
+            return false;
         }
-        return new SingleCacheResult<>(data, true);
+        if (computedFrom == version) {
+            Entry replaced = cache.put(key, entry);
+            totalBytes += entry.estimatedBytes - (replaced == null ? 0 : replaced.estimatedBytes);
+        }
+        return true;
     }
 
     private void evictExpired(long now) {
@@ -182,6 +190,7 @@ public class SearchCache {
         }
         String id = troveId.trim();
         synchronized (this) {
+            version++;
             cache.entrySet().removeIf(e -> {
                 Entry ent = e.getValue();
                 if (ent.troveIds.isEmpty() || ent.troveIds.contains(id)) {
@@ -196,6 +205,7 @@ public class SearchCache {
     /** Remove all entries from the cache. */
     public void clear() {
         synchronized (this) {
+            version++;
             cache.clear();
             totalBytes = 0;
         }

@@ -47,4 +47,25 @@ class SearchCacheTest {
         });
         assertThat(computed.get()).isEqualTo(1);
     }
+
+    /** An item is added to the trove while a search of it runs: what that search found is outdated. */
+    @Test
+    void aResultComputedDuringAnInvalidationIsNotKept() {
+        cache.getOrCompute("search", List.of("dyn"), () -> {
+            cache.invalidateTrove("dyn");
+            return List.of();
+        });
+        cache.getOrComputeDupUniq("dups", List.of("dyn"), () -> {
+            cache.clear();
+            return new DupUniqPair(List.of(), List.of());
+        });
+
+        long beforeRead = cache.version();
+        cache.invalidateTrove("dyn");
+        cache.getOrComputeSingle("counts", List.of("dyn"), beforeRead, () -> 0, n -> 8);
+
+        assertThat(cache.getStats()).isEqualTo(new SearchCache.CacheStats(0, 0));
+        assertThat(lookup("search", List.of("dyn"))).isEqualTo(1);
+        assertThat(lookup("search", List.of("dyn"))).as("kept from then on").isZero();
+    }
 }
