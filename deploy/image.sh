@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."  # the repo root: the Dockerfile and its build context
 usage() {
   echo "Usage: $0 [-h|--help] [-f|--force] [--skip-tests]
     --force       allow uncommitted changes to be deployed
-    --skip-tests  deploy without running the checks first (frontend lint and types, backend and frontend tests)" >&2
+    --skip-tests  deploy without running the checks first (frontend lint and types; backend, frontend and smoke tests)" >&2
 }
 
 force=false tests=true
@@ -21,6 +21,25 @@ while [ $# -gt 0 ]; do
   shift
 done
 
+# How long each step took, printed at the end, also when a step fails.
+# `step <name>` ends the step before it and starts the next one.
+timings="" step_name="" step_start=0
+minutes() { printf '%d:%02d' $(($1 / 60)) $(($1 % 60)); }
+step() {
+  if [ -n "$step_name" ]; then
+    timings+="$(printf '  %-24s %6s' "$step_name" "$(minutes $((SECONDS - step_start)))")"$'\n'
+  fi
+  step_name="$1" step_start=$SECONDS
+}
+print_timings() {
+  local status=$? result="Deployed ${MORSOR_VERSION:-}"
+  if [ "$status" -ne 0 ]; then result="NOT finished: stopped at '$step_name'"; fi
+  step ""
+  printf '\n%s\nTime (min:sec):\n%s  %-24s %6s\n' "$result" "$timings" "Total" "$(minutes $SECONDS)"
+}
+trap print_timings EXIT
+
+step "Git checks"
 if [ "$force" != true ] && [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   echo "Error: there are uncommitted changes. Commit or stash them before deploying, or use -f to force." >&2
   exit 1
@@ -37,10 +56,16 @@ fi
 
 if [ "$tests" = true ]; then
   # These checks stand in for CI: nothing is deployed if one fails. Quickest first.
+  step "Lint"
   (cd frontend && npm run lint -- --quiet) || { echo "Error: frontend lint failed; not deploying." >&2; exit 1; }
+  step "Type check"
   (cd frontend && npm run typecheck) || { echo "Error: the frontend has type errors; not deploying." >&2; exit 1; }
+  step "Backend tests"
   ./gradlew test || { echo "Error: a backend test failed; not deploying." >&2; exit 1; }
+  step "Frontend tests"
   (cd frontend && npm test) || { echo "Error: a frontend test failed; not deploying." >&2; exit 1; }
+  step "Smoke tests"
+  (cd frontend && npm run test:smoke) || { echo "Error: a smoke test failed; not deploying." >&2; exit 1; }
 fi
 
 : "${MORSOR_REGISTRY:=cschuyle/morsor}"
@@ -151,8 +176,10 @@ check_docker_hub_push_access() {
   esac
 }
 
+step "Docker Hub login check"
 check_docker_hub_push_access "$MORSOR_REGISTRY" || exit 1
 
+step "Image build"
 echo "Building for architecture: ${MORSOR_ARCHITECTURE}"
 (set -x && docker build --platform "${MORSOR_ARCHITECTURE}" \
   --build-arg MORSOR_VERSION="${MORSOR_VERSION}" \
@@ -160,9 +187,11 @@ echo "Building for architecture: ${MORSOR_ARCHITECTURE}"
   -t "${MORSOR_REGISTRY}:${MORSOR_VERSION}" \
   -t "${MORSOR_REGISTRY}:latest" \
   .)
+step "Image push"
 docker push "${MORSOR_REGISTRY}:${MORSOR_VERSION}"
 docker push "${MORSOR_REGISTRY}:latest"
 
+step "Git tag and push"
 # Tag this commit with the deployed version and push the tag
 tag="release-v${MORSOR_VERSION}"
 git tag -a "$tag" -m "Deploy morsor version ${MORSOR_VERSION} to ${MORSOR_REGISTRY}"

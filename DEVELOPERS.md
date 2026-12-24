@@ -54,6 +54,8 @@ Watch mode (re-run on file changes): `npm run test:watch`. Run a single test fil
 
 **Lint and types:** `npm run lint` and `npm run typecheck`, also in `frontend`. Lint warnings mark known structural problems. Their number is capped (`--max-warnings` in `package.json`), so a new one fails; lower the cap when you fix some.
 
+**Smoke tests:** `npm run test:smoke` in `frontend` runs the main flows (login, search, duplicates, uniques, editing) against the real server: in Chromium, on desktop and mobile, and as plain API requests. For one kind only, add `-- --project=api` (or `desktop`, `mobile`). It builds the app and starts it on port 18090 with the sample data and a throwaway Postgres in Docker, and removes both afterwards. The first time, download the browser: `npx playwright install chromium`.
+
 **Tests with canned data:** To run frontend tests against the same data shape as the dev backend (e.g. Little Prince trove, "The Little Prince, in Ancient Greek"), use the fixture-based mocks. Fixtures live in `frontend/src/fixtures/` (troves, search response, health). In tests, call `mockFetchWithCannedData()` and stub `fetch` with it so requests return that data without starting the backend. See `App.cannedData.test.jsx` and `mockFetchWithCannedData.js`. Trove JSON for the backend lives in **`fixtures/data/`** at the repo root; run the app from the project root with `MORSOR_TROVE_SOURCE=file:./fixtures/data/*.json`.
 
 
@@ -129,7 +131,7 @@ Script that does everything:
 
 ## Deploying the Docker image to a container registry
 
-The script `deploy/image.sh` builds the image, pushes it to a registry, tags the commit `release-v<version>` and pushes the tag, then pushes the branch. It refuses to run with uncommitted changes (unless `-f`) or when the upstream branch has commits not pulled here, and first runs the frontend lint and type check and the backend and frontend tests (unless `--skip-tests`), deploying nothing if one fails. This is the project's CI: there are no GitHub Actions. Keep Docker running for it: without Docker the PostgreSQL upgrade test is skipped. You can configure it with these environment variables (all prefixed with `MORSOR_`):
+The script `deploy/image.sh` builds the image, pushes it to a registry, tags the commit `release-v<version>` and pushes the tag, then pushes the branch. It refuses to run with uncommitted changes (unless `-f`) or when the upstream branch has commits not pulled here, and first runs the frontend lint and type check and the backend, frontend and smoke tests (unless `--skip-tests`), deploying nothing if one fails. At the end it prints how long each step took. This is the project's CI: there are no GitHub Actions. Keep Docker running for it: the smoke tests need it, and without it the PostgreSQL upgrade test is skipped. You can configure it with these environment variables (all prefixed with `MORSOR_`):
 
 | Variable | Default | Description |
 |----------|---------|-------------|
