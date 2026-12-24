@@ -611,8 +611,8 @@ function App() {
 
   useEffect(() => {
     if (!fileTypeDropdownOpen) return
-    function handleClickOutside(e) {
-      if (fileTypeDropdownRef.current && !fileTypeDropdownRef.current.contains(e.target)) {
+    function handleClickOutside(e: MouseEvent) {
+      if (fileTypeDropdownRef.current && !fileTypeDropdownRef.current.contains(e.target as Node)) {
         setFileTypeDropdownOpen(false)
       }
     }
@@ -622,7 +622,7 @@ function App() {
 
   useEffect(() => {
     if (!openTroveMenu) return
-    function handleClickOutside(e) {
+    function handleClickOutside(e: MouseEvent) {
       if (
         !(e.target instanceof Element) ||
         (!e.target.closest('.trove-menu-wrap') && !e.target.closest('.trove-menu-portal-dropdown'))
@@ -636,7 +636,7 @@ function App() {
 
   useEffect(() => {
     if (!newTroveMenuOpen) return
-    function handleClickOutside(e) {
+    function handleClickOutside(e: MouseEvent) {
       if (!(e.target instanceof Element) || !e.target.closest('.trove-picker-new-wrap')) {
         setNewTroveMenuOpen(false)
       }
@@ -657,7 +657,7 @@ function App() {
 
   useEffect(() => {
     if (!openTroveMenu) return
-    function handleEscape(e) {
+    function handleEscape(e: KeyboardEvent) {
       if (e.key === 'Escape') setOpenTroveMenu(null)
     }
     window.addEventListener('keydown', handleEscape)
@@ -670,7 +670,7 @@ function App() {
 
   useEffect(() => {
     if (!fileTypeDropdownOpen) return
-    function handleEscape(e) {
+    function handleEscape(e: KeyboardEvent) {
       if (e.key === 'Escape') setFileTypeDropdownOpen(false)
     }
     window.addEventListener('keydown', handleEscape)
@@ -1152,7 +1152,7 @@ function App() {
     }
   }
 
-  function urlTroveId(value, troveList) {
+  function urlTroveId(value: string, troveList: Trove[]): string | null {
     if (!value || !troveList?.length) return value || null
     const t = troveList.find((x) => x.id === value || (x.name && x.name === value))
     return t ? t.id : value
@@ -1546,7 +1546,7 @@ function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [compareRawSourceLightbox])
 
-  function toggleTrove(id) {
+  function toggleTrove(id: string) {
     if (searchMode === 'search') setFreezeTroveListOrder(true)
     setSelectedTroveIds((prev) => {
       const next = new Set(prev)
@@ -1690,11 +1690,6 @@ function App() {
     )
   }
 
-  function selectAllTroves() {
-    if (searchMode === 'search') setFreezeTroveListOrder(true)
-    setSelectedTroveIds(new Set(troves.map((t) => t.id)))
-  }
-
   function clearTroves() {
     setSelectedTroveIds(new Set())
     setBoostTroveId(null)
@@ -1711,11 +1706,11 @@ function App() {
     ), { replace: true })
   }
 
-  function selectOnlyTrove(id) {
+  function selectOnlyTrove(id: string) {
     setSelectedTroveIds(new Set([id]))
   }
 
-  function handleBoostClick(troveId) {
+  function handleBoostClick(troveId: string) {
     if (searchMode !== 'search') return
     setFreezeTroveListOrder(true)
     setBoostTroveId((prev) => (prev === troveId ? null : troveId))
@@ -1725,7 +1720,7 @@ function App() {
     }
   }
 
-  function handleTargetClick(troveId) {
+  function handleTargetClick(troveId: string) {
     setFreezeTroveListOrder(true)
     selectOnlyTrove(troveId)
     if (searchMode === 'search' && !searchQuery.trim()) {
@@ -2103,7 +2098,7 @@ function App() {
     })
   }
 
-  function handleSearch(e) {
+  function handleSearch(e?: React.SyntheticEvent) {
     e?.preventDefault()
     if (searchMode === 'duplicates') {
       if (!primaryTroveId.trim()) return
@@ -2214,7 +2209,7 @@ function App() {
     fetchUniques(0)
   }
 
-  function handlePageSizeChange(e) {
+  function handlePageSizeChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const newSize = Number(e.target.value)
     setPageSize(newSize)
     if (searchResult != null && searchQuery.trim()) fetchSearch(0, newSize)
@@ -2223,7 +2218,7 @@ function App() {
     nextParams.set('page', '1')
     setSearchParams(nextParams, { replace: true })
   }
-  function handleDupPageSizeChange(e) {
+  function handleDupPageSizeChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const newSize = Number(e.target.value)
     setDupPageSize(newSize)
     if (duplicatesResult != null && primaryTroveId.trim()) fetchDuplicates(0, newSize)
@@ -2232,7 +2227,7 @@ function App() {
     nextParams.set('page', '1')
     setSearchParams(nextParams, { replace: true })
   }
-  function handleUniqPageSizeChange(e) {
+  function handleUniqPageSizeChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const newSize = Number(e.target.value)
     setUniqPageSize(newSize)
     if (uniquesResult != null && primaryTroveId.trim() && selectedTroveIds.size > 0) fetchUniques(0, null, null, newSize)
@@ -2242,7 +2237,7 @@ function App() {
     setSearchParams(nextParams, { replace: true })
   }
 
-  function goToPage(nextPage) {
+  function goToPage(nextPage: number) {
     fetchSearch(nextPage)
     skipPageNavSearchRef.current = true
     const nextParams = new URLSearchParams(searchParams)
@@ -2250,7 +2245,7 @@ function App() {
     setSearchParams(nextParams, { replace: true })
   }
 
-  function handleSearchPageInputKeyDown(e, totalPages, currentPage) {
+  function handleSearchPageInputKeyDown(e: React.KeyboardEvent<HTMLInputElement>, totalPages: number, currentPage: number) {
     if (e.key !== 'Enter') return
     const raw = e.currentTarget.value.trim()
     const num = Number(raw)
@@ -2273,13 +2268,13 @@ function App() {
     if (queryRef.current.trim()) fetchSearch(0)
   }
 
-  function handleGridSortChange(newSortBy, newSortDir) {
+  function handleGridSortChange(newSortBy: string | null, newSortDir: 'asc' | 'desc') {
     const pageNum = searchResult != null && typeof searchResult.page === 'number' ? searchResult.page : 0
     const sortBy = newSortBy ? nextSortChain(gridSortChain, effectiveSortDir, newSortBy, newSortDir) : newSortBy
     fetchSearch(pageNum, null, null, sortBy, newSortDir)
   }
 
-  function handleGallerySortChange(e) {
+  function handleGallerySortChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const nextSortBy = e.target.value
     const nextSortDir = defaultGallerySortDirForSortBy(nextSortBy)
     if (isStarQuery) {
@@ -2351,19 +2346,20 @@ function App() {
     )
   }, [troves, primaryTroveFilter])
 
-  const { selected: selectedTroves, notSelected: notSelectedTroves, displaySelectedTroveIds } = useMemo(() => {
+  const { selected: selectedTroves, notSelected: notSelectedTroves } = useMemo(() => {
     const hasResults = searchResult?.results != null && Array.isArray(searchResult.results) && searchResult.results.length > 0
     const troveCounts = searchResult?.troveCounts != null && typeof searchResult.troveCounts === 'object'
       ? searchResult.troveCounts
       : null
-    const withCounts = troves.map((t) => ({
+    type TroveWithCount = Trove & { resultCount: number }
+    const withCounts: TroveWithCount[] = troves.map((t) => ({
       ...t,
       resultCount: searchResult?.results != null && Array.isArray(searchResult.results)
         ? (troveCounts != null ? (troveCounts[t.id] ?? 0) : searchResult.results.filter((r) => r.troveId === t.id).length)
         : 0,
     }))
     const filterLower = troveFilter.trim().toLowerCase()
-    const textMatches = (t) =>
+    const textMatches = (t: Trove) =>
       !filterLower ||
       (t.name && t.name.toLowerCase().includes(filterLower)) ||
       (t.id && t.id.toLowerCase().includes(filterLower))
@@ -2381,13 +2377,7 @@ function App() {
     if (filterDirLinkedOnly) {
       filtered = filtered.filter((t) => dirLinkedTroveIds.has(t.id))
     }
-    const sortByName = (a, b) => (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' })
-    const sortByHitsDesc = (a, b) => {
-      if (searchMode === 'search' && boostTroveId && a.id === boostTroveId && b.id !== boostTroveId) return -1
-      if (searchMode === 'search' && boostTroveId && b.id === boostTroveId && a.id !== boostTroveId) return 1
-      const c = (b.resultCount ?? 0) - (a.resultCount ?? 0)
-      return c !== 0 ? c : sortByName(a, b)
-    }
+    const sortByName = (a: Trove, b: Trove) => (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' })
     const idsForSplit =
       searchMode === 'search' && hasResults
         ? new Set(withCounts.filter((t) => t.resultCount > 0 || selectedTroveIds.has(t.id) || (boostTroveId != null && t.id === boostTroveId)).map((t) => t.id))
@@ -2396,14 +2386,14 @@ function App() {
           : selectedTroveIds
     const doSplit = searchMode !== 'search' || !freezeTroveListOrder || (searchMode === 'search' && (hasResults || selectedTroveIds.size > 0 || boostTroveId != null))
     const selectedSortWhenResults =
-      (a, b) => {
+      (a: TroveWithCount, b: TroveWithCount) => {
         const diff = (b.resultCount ?? 0) - (a.resultCount ?? 0)
         if (diff !== 0) return diff
         if (boostTroveId != null && a.id === boostTroveId && b.id !== boostTroveId) return -1
         if (boostTroveId != null && b.id === boostTroveId && a.id !== boostTroveId) return 1
         return sortByName(a, b)
       }
-    const selectedSortNoResults = (a, b) => {
+    const selectedSortNoResults = (a: Trove, b: Trove) => {
       if (boostTroveId != null && a.id === boostTroveId && b.id !== boostTroveId) return -1
       if (boostTroveId != null && b.id === boostTroveId && a.id !== boostTroveId) return 1
       return sortByName(a, b)
@@ -2429,7 +2419,7 @@ function App() {
     }
     const selected = doSplit ? withCounts.filter((t) => idsForSplit.has(t.id)).sort(selectedSort) : []
     const notSelected = doSplit ? [...bottomPoolExclusive].sort(sortByName) : [...filtered].sort(sortByName)
-    return { selected, notSelected, displaySelectedTroveIds: idsForSplit }
+    return { selected, notSelected }
   }, [troves, searchResult, troveFilter, showFilter, filterDynamicOnly, filterDirLinkedOnly, dirLinkedTroveIds, selectedTroveIds, searchMode, freezeTroveListOrder, boostTroveId])
 
   const dynamicTroveCount = useMemo(
@@ -3193,7 +3183,7 @@ function App() {
                 </button>
                 <SaveSearchButton getCurrent={currentSavedSearch} />
                 {searchMode === 'search' && (() => {
-                  const upper = (s) => (s || '').toUpperCase()
+                  const upper = (s: string) => (s || '').toUpperCase()
                   const seenDisplay = new Set(ALL_KNOWN_FILE_TYPES.map(upper))
                   const displayFileTypes = [...ALL_KNOWN_FILE_TYPES]
                   ;(allAvailableFileTypes || []).forEach((t) => {
@@ -3213,7 +3203,6 @@ function App() {
                   const availableUpper = new Set(displayFileTypes.map(upper))
                   const selectedUpper = new Set([...fileTypesForLabel].map(upper))
                   const allSelected = availableUpper.size > 0 && availableUpper.size === selectedUpper.size && [...availableUpper].every((t) => selectedUpper.has(t))
-                  const hasFileTypeFilter = fileTypesForLabel.size > 0 && !allSelected
                   const anyQuickSelected = fileTypeQuickMode === FileTypeQuickMode.Any
                   const mehQuickSelected = fileTypeQuickMode === FileTypeQuickMode.Meh
                   const mehQuickActiveStyle = mehQuickSelected && fileTypesForLabel.size === 0

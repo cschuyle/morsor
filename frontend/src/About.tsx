@@ -29,7 +29,7 @@ export default function About() {
           .map((t) => t.updateTimestamp)
           .sort()
           .reverse()
-        const mostRecent = timestamps.length > 0 ? timestamps[0] : null
+        const mostRecent = timestamps[0] ?? null
         setUploadTimestamp(mostRecent)
       })
       .catch(() => {

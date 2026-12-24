@@ -3,10 +3,11 @@
  * in sessionStorage while the URL only reflects the active tab.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { act, render, screen, waitFor, fireEvent } from '@testing-library/react'
+import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
 import MobileApp from './MobileApp'
+import { settle } from './test/settle'
 
 const SESSION_KEY = 'morsor.queryConsole.tabState.v1'
 
@@ -29,14 +30,6 @@ function mockFetch() {
     }
     return Promise.resolve({ ok: true, json: () => Promise.resolve({}) })
   })
-}
-
-/**
- * The apps re-apply the URL state in an effect that runs shortly after troves load or the tab
- * changes, so a change event fired in between is overwritten. Let pending effects finish first.
- */
-async function settle() {
-  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)) })
 }
 
 async function waitForDesktopReady() {

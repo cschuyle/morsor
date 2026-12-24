@@ -7,6 +7,7 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
 import { mockFetchWithCannedData } from './test/mockFetchWithCannedData'
+import { settle } from './test/settle'
 
 describe('App with canned data', () => {
   beforeEach(() => {
@@ -36,6 +37,7 @@ describe('App with canned data', () => {
     await waitFor(() => {
       expect(screen.getByText(/Little Prince/)).toBeInTheDocument()
     })
+    await settle()
     const searchInput = screen.getByPlaceholderText(/e\.g\. Greek/)
     fireEvent.change(searchInput, { target: { value: 'Greek' } })
     const searchBtn = screen.getByRole('button', { name: 'Search' })

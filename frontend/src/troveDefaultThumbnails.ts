@@ -197,7 +197,7 @@ function iconsFor(ids: readonly TroveId[], icon: string): Partial<Record<TroveId
 const IMDB_TROVES = [...TROVES].filter((id) => id.startsWith('imdb-'))
 const AMAZON_TROVES = [...TROVES].filter((id) => id.startsWith('amazon-'))
 
-export const TROVE_DEFAULT_THUMBNAIL: Partial<Record<TroveId, string>> = {
+const TROVE_DEFAULT_THUMBNAIL: Partial<Record<TroveId, string>> = {
   'tintenfass-little-prince': ICON.inkwell,
   spotify: ICON.spotifyLogo,
   namecheap: ICON.globe,
@@ -247,4 +247,9 @@ export const TROVE_DEFAULT_THUMBNAIL: Partial<Record<TroveId, string>> = {
   'music': ICON.musicNote,
   manning: ICON.book,
   afternic: ICON.globe
+}
+
+/** Icon for items of this trove that have no thumbnail of their own, if it has one. */
+export function troveDefaultThumbnail(troveId: string): string | undefined {
+  return (TROVE_DEFAULT_THUMBNAIL as Partial<Record<string, string>>)[troveId]
 }

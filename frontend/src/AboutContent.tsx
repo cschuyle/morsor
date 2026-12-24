@@ -29,7 +29,7 @@ export default function AboutContent({ uploadTimestamp, troves }: { uploadTimest
     }
   }
 
-  function handleColumnSort(column: 'name' | 'timestamp') {
+  function handleColumnSort(column: 'id' | 'name' | 'timestamp') {
     if (sortColumn === column) {
       setSortDir(sortDir === 'asc' ? 'desc' : 'asc')
     } else {
@@ -59,7 +59,7 @@ export default function AboutContent({ uploadTimestamp, troves }: { uploadTimest
     return sorted
   }
 
-  function SortIndicator({ column }: { column: 'name' | 'timestamp' }) {
+  function SortIndicator({ column }: { column: 'id' | 'name' | 'timestamp' }) {
     if (sortColumn !== column) return <span className="sort-indicator-none"> ⇅</span>
     return <span className="sort-indicator">{sortDir === 'asc' ? ' ↑' : ' ↓'}</span>
   }

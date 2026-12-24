@@ -6,6 +6,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
+import { settle } from './test/settle'
 
 function makeSearchResponse(count, page, size, resultsLength) {
   const results = Array.from({ length: resultsLength }, (_, i) => ({
@@ -109,6 +110,7 @@ describe('Desktop search pagination', () => {
       expect(screen.getByText(/Test Trove/)).toBeInTheDocument()
     })
 
+    await settle()
     const queryInput = screen.getByPlaceholderText(/e\.g\. Greek/)
     fireEvent.change(queryInput, { target: { value: 'x' } })
     fireEvent.click(screen.getByRole('button', { name: 'Search' }))

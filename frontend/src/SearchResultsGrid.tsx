@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useCallback, useRef, Fragment, type ReactNode, type MouseEvent } from 'react'
+import { useState, useMemo, useEffect, useCallback, useRef, Fragment, type ReactNode, type MouseEvent, type SyntheticEvent } from 'react'
 import { createPortal } from 'react-dom'
 import {
   useTable,
@@ -17,7 +17,7 @@ import { formatVideoExtraFieldValue, formatVideoFileSummaryLine, isVideoMetadata
 import { openLinkedTroveFile } from './troveDirectoryHandles'
 import { looksLikeStandaloneHttpUrl, normalizeUrlForHref, trimUrlTrailingPunctuation } from './urlUtils'
 import { CopyFeedbackFlare, useCopyFeedback } from './CopyFeedback'
-import { TROVE_DEFAULT_THUMBNAIL } from './troveDefaultThumbnails'
+import { troveDefaultThumbnail } from './troveDefaultThumbnails'
 import './SearchResultsGrid.css'
 
 /** The react-table features the grid uses. Sorting is manual (server-side), so there is no sorted row model. */
@@ -411,7 +411,6 @@ function getUrlTooltipAnchor(
 
   if (gridEl) {
     const gridRect = gridEl.getBoundingClientRect()
-    const relX = startX - gridRect.left
     const containerWidth = gridRect.width
     if (containerWidth > 0) {
       const maxTooltipFraction = 2 / 3
@@ -543,12 +542,16 @@ function LittlePrinceExtraLinesRich({ lines }: { lines: LittlePrinceExtraLine[] 
   )
 }
 
+/** What the grid's cell and header renderers use of react-table's context. */
+type CellInfo = { getValue: () => unknown; row: { original: SearchResultRow } }
+type SortableColumn = { getIsSorted: () => false | 'asc' | 'desc' }
+
 const textColumns = [
   {
     id: 'title',
     accessorKey: 'title',
     header: 'Title',
-    cell: (info) => info.getValue(),
+    cell: (info: CellInfo) => info.getValue() as ReactNode,
     size: 320,
     minSize: 48,
     maxSize: 1200,
@@ -557,7 +560,7 @@ const textColumns = [
     id: 'trove',
     accessorKey: 'trove',
     header: 'Trove',
-    cell: (info) => info.getValue(),
+    cell: (info: CellInfo) => info.getValue() as ReactNode,
     size: 64,
     minSize: 40,
     maxSize: 400,
@@ -838,7 +841,7 @@ function getFileTypeTooltip(pdfs: string[], imageUrls: string[], ebooks: string[
   return list.length > 0 ? `Media: ${list.join(', ')}` : null
 }
 
-function ThumbColumnHeader({ column }: { column: { getIsSorted: () => false | 'asc' | 'desc' } }) {
+function ThumbColumnHeader({ column }: { column: SortableColumn }) {
   const sorted = column.getIsSorted()
   return (
     <span className="grid-thumb-header-icons">
@@ -856,8 +859,6 @@ type LpExtraHoverHandlers = {
 
 function thumbnailColumnDef(
   onThumbnailClick: (payload: LightboxPayload) => void,
-  isMobile = false,
-  setRawSourceLightbox: ((state: { title: string; rawSourceItem: string } | null) => void) | null = null,
   hasThumbnails = true,
   lpExtraHover: LpExtraHoverHandlers | null = null,
   languageCodeMap: LanguageCodeMap | null = null,
@@ -865,14 +866,14 @@ function thumbnailColumnDef(
   return {
     id: 'thumb',
     accessorKey: 'thumbnailUrl',
-    header: ({ column }) => <ThumbColumnHeader column={column} />,
+    header: ({ column }: { column: SortableColumn }) => <ThumbColumnHeader column={column} />,
     size: hasThumbnails ? 64 : 40,
     minSize: 32,
     maxSize: hasThumbnails ? 200 : 48,
     enableResizing: false,
-    cell: (info) => {
+    cell: (info: CellInfo) => {
       const row = info.row.original
-      const url = info.getValue()
+      const url = info.getValue() as string | null | undefined
       const itemType = row?.itemType
       const largeUrl = row?.largeImageUrl
       const itemUrl = row?.itemUrl && String(row.itemUrl).trim() ? row.itemUrl.trim() : null
@@ -895,7 +896,7 @@ function thumbnailColumnDef(
       const lpLines = formatLittlePrinceExtraLines(rowExtras ?? undefined, languageCodeMap)
       const lpExtraPlain = formatLittlePrinceExtraTooltip(rowExtras ?? undefined, languageCodeMap)
       const payload = rowToLightboxPayload(row)
-      const troveDefaultThumb = row?.troveId ? TROVE_DEFAULT_THUMBNAIL[String(row.troveId)] : undefined
+      const troveDefaultThumb = row?.troveId ? troveDefaultThumbnail(row.troveId) : undefined
       const linkIcon = troveDefaultThumb ? (
         <img src={troveDefaultThumb} alt="" className="search-thumb search-thumb-default" loading="lazy" />
       ) : (
@@ -955,7 +956,7 @@ const scoreColumn = {
   id: 'score',
   accessorKey: 'score',
   header: 'Score',
-  cell: (info) => {
+  cell: (info: CellInfo) => {
     const v = info.getValue()
     return typeof v === 'number' ? v.toFixed(2) : '—'
   },
@@ -1078,7 +1079,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
   useEffect(() => {
     const active = lightbox || rawSourceLightbox
     if (!active) return
-    const onKey = (e) => { if (e.key === 'Escape') { closeLightbox(); closeRawSourceLightbox() } }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { closeLightbox(); closeRawSourceLightbox() } }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [lightbox, rawSourceLightbox, closeLightbox, closeRawSourceLightbox])
@@ -1112,7 +1113,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
       if (!row) return false
       const url = row.thumbnailUrl
       if (url && String(url).trim() && !isPlaceholderThumb(url)) return true
-      return Boolean(row.troveId && TROVE_DEFAULT_THUMBNAIL[String(row.troveId)])
+      return Boolean(row.troveId && troveDefaultThumbnail(row.troveId))
     }),
     [data]
   )
@@ -1248,11 +1249,11 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
       ...(deleteItemColumn ? [deleteItemColumn] : []),
       ...(hasAnyThumbnail ? [thumbnailColumnDef((payload) => {
         setLightbox(payload)
-      }, isMobile, setRawSourceLightbox, hasThumbnails, lpExtraHoverHandlers, languageCodeMap)] : []),
+      }, hasThumbnails, lpExtraHoverHandlers, languageCodeMap)] : []),
       ...listTextColumns,
       ...extraFieldColumns,
     ],
-    [deleteItemColumn, hasAnyThumbnail, hasThumbnails, isMobile, listTextColumns, lpExtraHoverHandlers, extraFieldColumns, languageCodeMap]
+    [deleteItemColumn, hasAnyThumbnail, hasThumbnails, listTextColumns, lpExtraHoverHandlers, extraFieldColumns, languageCodeMap]
   )
   const columns = useMemo(
     () => (showScoreColumn ? [...baseColumns, scoreColumn] : baseColumns),
@@ -1823,10 +1824,9 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
               const payload = getLightboxPayload(row)
               const thumbUrl = row?.thumbnailUrl
               const thumbIsPlaceholder = isPlaceholderThumb(thumbUrl)
-              const itemUrl = row?.itemUrl && String(row.itemUrl).trim() ? row.itemUrl.trim() : null
               const hasImage = thumbUrl && !thumbIsPlaceholder && row?.itemType === 'littlePrinceItem'
               const showLinkIcon = row?.itemType === 'littlePrinceItem' && (!thumbUrl || thumbIsPlaceholder)
-              const troveDefaultThumb = row?.troveId ? TROVE_DEFAULT_THUMBNAIL[String(row.troveId)] : undefined
+              const troveDefaultThumb = row?.troveId ? troveDefaultThumbnail(row.troveId) : undefined
               const title = row?.title ?? ''
               const trove = row?.trove ?? ''
               const files = Array.isArray(row?.files) ? row.files : []
@@ -1838,14 +1838,14 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
               const hasTextNotPdf = textFiles.length > 0
               const hasAudio = audios.length > 0
               const hasVideo = videos.length > 0
-              const openSashFile = (e, url) => {
+              const openSashFile = (e: SyntheticEvent, url: string | undefined) => {
                 e.preventDefault()
                 e.stopPropagation()
                 if (url) window.open(normalizeUrlForHref(url), '_blank', 'noopener,noreferrer')
               }
-              const isPdf = (u) => typeof u === 'string' && /\.pdf(\?|$)/i.test(u)
-              const isAudio = (u) => typeof u === 'string' && /\.(mp3|m4a|wav|ogg|flac|aac|wma)(\?|$)/i.test(u)
-              const isVideo = (u) => typeof u === 'string' && /\.(mp4|webm|mov|avi|mkv|m4v|ogv|wmv)(\?|$)/i.test(u)
+              const isPdf = (u: string) => typeof u === 'string' && /\.pdf(\?|$)/i.test(u)
+              const isAudio = (u: string) => typeof u === 'string' && /\.(mp3|m4a|wav|ogg|flac|aac|wma)(\?|$)/i.test(u)
+              const isVideo = (u: string) => typeof u === 'string' && /\.(mp4|webm|mov|avi|mkv|m4v|ogv|wmv)(\?|$)/i.test(u)
               const otherFileExts = new Set()
               files.forEach((u) => {
                 if (typeof u !== 'string' || isPdf(u) || isAudio(u) || isVideo(u)) return
@@ -1859,7 +1859,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
                 </span>
               )
               const rawSourceItem = row?.rawSourceItem
-              const openRawSource = (e) => {
+              const openRawSource = (e: MouseEvent<HTMLElement>) => {
                 e.preventDefault()
                 e.stopPropagation()
                 if (galleryClickTimeoutRef.current) {
@@ -1886,7 +1886,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
                   ? `Open ${payload.itemUrl}`
                   : lpExtraPlain || 'View full size'
                 : undefined
-              const handleUrlTooltipEnter = (e) => {
+              const handleUrlTooltipEnter = (e: MouseEvent<HTMLElement>) => {
                 if (!showUrlTooltip) return
                 setLpExtraRichTooltipState(null)
                 if (urlTooltipLeaveTimerRef.current) {

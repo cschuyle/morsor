@@ -1320,7 +1320,7 @@ function MobileApp() {
   }, [searchResult])
   useEffect(() => {
     if (!showTrovePicker) return
-    const onKeyDown = (e) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setShowTrovePicker(false)
     }
     window.addEventListener('keydown', onKeyDown)
@@ -1765,7 +1765,7 @@ function MobileApp() {
     if (queryRef.current.trim()) fetchSearch(0)
   }, [boostTroveId, searchMode])
 
-  function toggleTrove(id) {
+  function toggleTrove(id: string) {
     if (searchMode === 'search') setFreezeTroveListOrder(true)
     const next = new Set(selectedTroveIds)
     if (next.has(id)) next.delete(id)
@@ -1776,7 +1776,7 @@ function MobileApp() {
     setSearchParams(buildSearchParams(null, next), { replace: true })
   }
 
-  function setPrimary(id) {
+  function setPrimary(id: string) {
     setPrimaryTroveId(id)
     setCompareTroveIds((prev) => {
       const next = new Set(prev)
@@ -1785,7 +1785,7 @@ function MobileApp() {
     })
   }
 
-  function toggleCompare(id) {
+  function toggleCompare(id: string) {
     if (searchMode === 'uniques' && id === primaryTroveId && !compareTroveIds.has(id)) return
     setCompareTroveIds((prev) => {
       const next = new Set(prev)
@@ -1896,7 +1896,7 @@ function MobileApp() {
     setSearchParams(buildSearchParamsForMode(searchMode, primaryTroveId, new Set()), { replace: true })
   }
 
-  function handleBoostClick(troveId) {
+  function handleBoostClick(troveId: string) {
     if (!isDupOrUniques) {
       setFreezeTroveListOrder(true)
       setBoostTroveId((prev) => (prev === troveId ? null : troveId))
@@ -1908,7 +1908,7 @@ function MobileApp() {
     }
   }
 
-  function handleCompareTargetClick(troveId) {
+  function handleCompareTargetClick(troveId: string) {
     if (!isDupOrUniques) return
     if (searchMode === 'uniques' && troveId === primaryTroveId) {
       setCompareTroveIds(new Set())
@@ -1918,7 +1918,7 @@ function MobileApp() {
     setShowTrovePicker(false)
   }
 
-  function handleTargetClick(troveId) {
+  function handleTargetClick(troveId: string) {
     if (isDupOrUniques) {
       if (searchMode === 'duplicates' && !dupQuery.trim()) {
         queryRef.current = '*'
@@ -1945,7 +1945,7 @@ function MobileApp() {
     }
   }
 
-  function handleSearch(e) {
+  function handleSearch(e?: React.SyntheticEvent) {
     e?.preventDefault()
     setSearchError(null)
     if (searchMode === 'duplicates') {
@@ -2063,7 +2063,7 @@ function MobileApp() {
     fetchUniques(0)
   }
 
-  function goToPage(nextPage) {
+  function goToPage(nextPage: number) {
     fetchSearch(nextPage)
     setPage(nextPage)
     skipPageNavSearchRef.current = true
@@ -2073,7 +2073,7 @@ function MobileApp() {
     setSearchParams(nextParams, { replace: true })
   }
 
-  function applyPageSizeChange(newSize) {
+  function applyPageSizeChange(newSize: number) {
     setPageSize(newSize)
     if (searchResult != null && searchQuery.trim()) fetchSearch(0, null, null, undefined, newSize)
     const nextParams = buildSearchParams()
@@ -2093,7 +2093,7 @@ function MobileApp() {
     setMobileSearchPageInput(String(page + 1))
   }
 
-  function handleMobileSearchPageInputKeyDown(e, totalPages, currentPage) {
+  function handleMobileSearchPageInputKeyDown(e: React.KeyboardEvent<HTMLInputElement>, totalPages: number, currentPage: number) {
     if (e.key !== 'Enter') return
     const raw = e.currentTarget.value.trim()
     const num = Number(raw)
@@ -2108,7 +2108,7 @@ function MobileApp() {
     }
   }
 
-  function applyGallerySortChange(nextSortBy) {
+  function applyGallerySortChange(nextSortBy: string) {
     const nextSortDir = defaultGallerySortDirForSortBy(nextSortBy)
     if (isStarQuery) {
       setStarSortBy(nextSortBy)
@@ -2220,7 +2220,7 @@ function MobileApp() {
   const wouldProduceMultiplePages = count > Math.min(...MOBILE_PAGE_SIZE_OPTIONS)
   const showSearchPaginationControls = totalPages > 1 || wouldProduceMultiplePages
   const displayFileTypes = useMemo(() => {
-    const upper = (s) => (s || '').toUpperCase()
+    const upper = (s: string) => (s || '').toUpperCase()
     const seen = new Set(ALL_KNOWN_FILE_TYPES.map(upper))
     const out = [...ALL_KNOWN_FILE_TYPES]
     ;(allAvailableFileTypes || []).forEach((t) => {
@@ -2257,14 +2257,7 @@ function MobileApp() {
     }
   }, [effectiveSearchResultsViewMode, extraFieldDropdownOpen])
 
-  const troveLabel = isDupOrUniques
-    ? (primaryTroveId
-        ? <><strong>Primary:</strong> {troves.find((t) => t.id === primaryTroveId)?.name ?? primaryTroveId} · {(compareTroveIds.size === 0 || (compareTroveIds.size === 1 && compareTroveIds.has(primaryTroveId))) ? <strong>Self-compare</strong> : <><strong>Compare:</strong> {formatCount(compareTroveIds.size)}</>}</>
-        : 'Set primary & compare troves')
-    : (selectedTroveIds.size === 0 ? 'All troves' : `${formatCount(selectedTroveIds.size)} trove${selectedTroveIds.size !== 1 ? 's' : ''}`)
   const invalidCompareHint = <>Select <strong>Primary</strong> & <strong>Comparison</strong> troves</>
-  const invalidCompareSelection = (searchMode === 'duplicates' && !dupPrimaryTroveId) ||
-    (searchMode === 'uniques' && (!uniqPrimaryTroveId || uniqCompareTroveIds.size === 0 || uniqCompareTroveIds.has(uniqPrimaryTroveId)))
   const mobileTroveDropdownLabel = (() => {
     if (searchMode === 'search') {
       const trovePart = selectedTroveIds.size === 0 ? 'All troves. Click to change' : `${formatCount(selectedTroveIds.size)} trove${selectedTroveIds.size !== 1 ? 's' : ''}`
@@ -2313,23 +2306,14 @@ function MobileApp() {
     const q = trovePickerFilter.trim().toLowerCase()
     return !q || (t.name && t.name.toLowerCase().includes(q)) || (t.id && t.id.toLowerCase().includes(q))
   })
-  const sortByName = (a, b) => (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' })
+  const sortByName = (a: Trove, b: Trove) => (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' })
   const mobileSearchTrovesWithResults = useMemo(() => {
     if (searchMode !== 'search') return { selected: [], notSelected: [...filteredTroves].sort(sortByName) }
     const troveCounts = searchResult?.troveCounts != null && typeof searchResult.troveCounts === 'object' ? searchResult.troveCounts : null
     const hasResults = searchResult?.results != null && Array.isArray(searchResult.results) && searchResult.results.length > 0
-    const sortByHitsDesc =
-      troveCounts != null
-        ? (a, b) => {
-            if (searchMode === 'search' && boostTroveId && a.id === boostTroveId && b.id !== boostTroveId) return -1
-            if (searchMode === 'search' && boostTroveId && b.id === boostTroveId && a.id !== boostTroveId) return 1
-            const c = (troveCounts[b.id] ?? 0) - (troveCounts[a.id] ?? 0)
-            return c !== 0 ? c : sortByName(a, b)
-          }
-        : sortByName
     if (!hasResults || freezeTroveListOrder) {
       const topSectionIds = new Set([...displaySelectedTroveIds, ...(boostTroveId != null ? [boostTroveId] : [])])
-      const sortTopSection = (a, b) => {
+      const sortTopSection = (a: Trove, b: Trove) => {
         if (boostTroveId != null && a.id === boostTroveId && b.id !== boostTroveId) return -1
         if (boostTroveId != null && b.id === boostTroveId && a.id !== boostTroveId) return 1
         return sortByName(a, b)
@@ -2338,10 +2322,10 @@ function MobileApp() {
       const notSelected = [...filteredTroves.filter((t) => !topSectionIds.has(t.id))].sort(sortByName)
       return { selected, notSelected }
     }
-    const hitCount = (t) => troveCounts?.[t.id] ?? 0
+    const hitCount = (t: Trove) => troveCounts?.[t.id] ?? 0
     const withHits = troves.filter((t) => hitCount(t) > 0)
     const selectedWithNoHits = troves.filter((t) => hitCount(t) === 0 && (selectedTroveIds.has(t.id) || (boostTroveId != null && t.id === boostTroveId)))
-    const sortByHitsDescThenBoostThenName = (a, b) => {
+    const sortByHitsDescThenBoostThenName = (a: Trove, b: Trove) => {
       const diff = hitCount(b) - hitCount(a)
       if (diff !== 0) return diff
       if (boostTroveId != null && a.id === boostTroveId && b.id !== boostTroveId) return -1
@@ -2706,11 +2690,10 @@ onClick={() => {
           {searchMode === 'search' && showMobileFileTypePicker && (displayFileTypes.length >= 1 || fileTypeFilters.size > 0) && (() => {
             const urlFileTypes = new Set(parseFileTypesQueryValues(searchParams.getAll('fileTypes')))
             const fileTypesForLabel = fileTypeFilters.size > 0 ? fileTypeFilters : urlFileTypes
-            const upper = (s) => (s || '').toUpperCase()
+            const upper = (s: string) => (s || '').toUpperCase()
             const availableUpper = new Set(displayFileTypes.map(upper))
             const selectedUpper = new Set([...fileTypesForLabel].map(upper))
             const allSelected = availableUpper.size > 0 && availableUpper.size === selectedUpper.size && [...availableUpper].every((t) => selectedUpper.has(t))
-            const hasFileTypeFilter = fileTypesForLabel.size > 0 && !allSelected
             const anyQuickSelected = fileTypeQuickMode === FileTypeQuickMode.Any
             const mehQuickSelected = fileTypeQuickMode === FileTypeQuickMode.Meh
             const mehQuickActiveStyle = mehQuickSelected && fileTypesForLabel.size === 0
@@ -3564,7 +3547,7 @@ onClick={() => {
                     })()
                   : (() => {
                       const { selected, notSelected } = mobileSearchTrovesWithResults
-                      const renderTrove = (t) => {
+                      const renderTrove = (t: Trove) => {
                         const resultCount =
                           searchResult != null
                             ? (searchResult.troveCounts != null && typeof searchResult.troveCounts === 'object'
