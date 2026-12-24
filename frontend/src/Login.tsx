@@ -71,10 +71,14 @@ async function loginOutcomeFromResponse(res: Response, redirectTo: string): Prom
     }
     return { kind: 'error', message: 'Invalid username or password.' }
   }
-  if (res.status === 401 || res.status === 403) {
+  if (res.status === 401) {
     return { kind: 'error', message: 'Invalid username or password.' }
   }
-  return { kind: 'error', message: 'Invalid username or password.' }
+  if (res.status === 403) {
+    // The CSRF check failed, even after a retry: the credentials were never looked at.
+    return { kind: 'error', message: 'Could not sign in. Reload the page and try again.' }
+  }
+  return { kind: 'error', message: 'Server problem: could not check your password. Please try again in a minute.' }
 }
 
 export default function Login() {
@@ -224,7 +228,7 @@ export default function Login() {
           setError(out.message)
         }
       })
-      .catch(() => setError('Login failed.'))
+      .catch(() => setError('Could not reach the server. Please try again in a minute.'))
       .finally(() => setSubmitting(false))
   }
 

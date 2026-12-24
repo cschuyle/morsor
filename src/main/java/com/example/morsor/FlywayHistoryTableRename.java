@@ -5,6 +5,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import javax.sql.DataSource;
 
 /**
@@ -48,6 +50,61 @@ final class FlywayHistoryTableRename {
             }
             return true;
         }
+    }
+
+    /**
+     * PostgreSQL: renames the constraints of {@code table} still named after {@link #LEGACY_TABLE}. Since version 18
+     * every NOT NULL is a named constraint, and renaming the table leaves those names alone. V14 renames any that
+     * lack the prefix, but Flyway keeps its history table locked while it migrates, so V14 would wait for ever: do
+     * it here, before Flyway starts. Also covers a database whose table was renamed without them. Returns how many.
+     */
+    static int renameLegacyConstraints(DataSource dataSource, String table) throws SQLException {
+        if (LEGACY_TABLE.equals(table)) {
+            return 0;
+        }
+        try (Connection c = dataSource.getConnection()) {
+            if (!"PostgreSQL".equals(c.getMetaData().getDatabaseProductName())) {
+                return 0;
+            }
+            List<String> names = legacyConstraints(c, table);
+            if (names.isEmpty()) {
+                return 0;
+            }
+            boolean autoCommit = c.getAutoCommit();
+            c.setAutoCommit(false);
+            try (Statement s = c.createStatement()) {
+                // Fail the startup, rather than hang, if another instance has the table locked.
+                s.execute("SET LOCAL lock_timeout = '30s'");
+                for (String name : names) {
+                    s.execute("ALTER TABLE " + q(table) + " RENAME CONSTRAINT " + q(name)
+                            + " TO " + q(table + name.substring(LEGACY_TABLE.length())));
+                }
+                c.commit();
+            } catch (SQLException e) {
+                c.rollback();
+                throw e;
+            } finally {
+                c.setAutoCommit(autoCommit);
+            }
+            return names.size();
+        }
+    }
+
+    private static List<String> legacyConstraints(Connection c, String table) throws SQLException {
+        String sql = "SELECT con.conname FROM pg_constraint con JOIN pg_class t ON t.oid = con.conrelid"
+                + " WHERE t.relnamespace = current_schema()::regnamespace AND t.relname = ?"
+                + " AND starts_with(con.conname::text, ?) ORDER BY con.conname";
+        List<String> names = new ArrayList<>();
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, table);
+            ps.setString(2, LEGACY_TABLE);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    names.add(rs.getString(1));
+                }
+            }
+        }
+        return names;
     }
 
     private static String q(String identifier) {
