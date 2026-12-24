@@ -46,8 +46,8 @@ test.describe('signed in', () => {
   })
 
   test('searches', async ({ page, home }) => {
-    // The app wipes text typed while it is still loading (a known bug): wait until it is done.
-    await page.goto(home, { waitUntil: 'networkidle' })
+    // Typed while the page is still loading: that text used to get lost.
+    await page.goto(home)
     await queryBox(page).fill('Ancient Greek')
     await searchButton(page).click()
 

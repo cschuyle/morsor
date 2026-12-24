@@ -55,6 +55,7 @@ import {
   serializeUrlFromTabSessions,
   type TabMode,
 } from './tabUrlParams'
+import { createUrlQueryTracker } from './urlQueryTracker'
 import {
   loadSearchTabSession,
   loadDuplicatesTabSession,
@@ -272,6 +273,7 @@ function App() {
   const [loadErrorsPopupOpen, setLoadErrorsPopupOpen] = useState(false)
   const troveUpdateTimestampsRef = useRef<Map<string, string>>(new Map())
   const queryRef = useRef('')
+  const [urlQueryTracker] = useState(createUrlQueryTracker)
   /** Set when a saved search changes the URL: run it once the URL has been applied to state. */
   const pendingSavedRunRef = useRef(false)
   /** Skip the state→URL sync for the commit where a saved search's URL has not yet been applied to state. */
@@ -1242,12 +1244,13 @@ function App() {
   /** Active tab only — `mode` comes from the URL. Inactive tabs from session. */
   useEffect(() => {
     const u = deserializeActiveTabFromUrl(searchParams, troves, urlTroveId)
+    const takeQuery = urlQueryTracker.isNews(searchParams) || pendingSavedRunRef.current
     const sSearch = loadSearchTabSession()
     const sDup = loadDuplicatesTabSession()
     const sUniq = loadUniquesTabSession()
 
     if (u.mode === 'search') {
-      setSearchQuery(u.searchQuery)
+      if (takeQuery) setSearchQuery(u.searchQuery)
       setSearchSelectedTroveIds((prev) => stableSet(prev, new Set(u.searchTroveIds)))
       if (u.pageSize != null) setPageSize(u.pageSize)
       setFileTypeFilters((prev) => stableSet(prev, new Set(u.fileTypeFilters.map(normalizeFileTypeToken))))
@@ -1281,7 +1284,7 @@ function App() {
       mergeDupFromSession(sDup)
       mergeUniqFromSession(sUniq)
     } else if (u.mode === 'duplicates') {
-      setDupQuery(u.dupQuery)
+      if (takeQuery) setDupQuery(u.dupQuery)
       setDupPrimaryTroveId(u.dupPrimary)
       setDupCompareTroveIds((prev) => stableSet(prev, new Set(u.dupCompare)))
       if (u.dupPageSize != null) setDupPageSize(u.dupPageSize)
@@ -1290,7 +1293,7 @@ function App() {
       mergeSearchFromSession(sSearch)
       mergeUniqFromSession(sUniq)
     } else {
-      setUniqQuery(u.uniqQuery)
+      if (takeQuery) setUniqQuery(u.uniqQuery)
       setUniqPrimaryTroveId(u.uniqPrimary)
       setUniqCompareTroveIds((prev) => stableSet(prev, new Set(u.uniqCompare)))
       if (u.uniqPageSize != null) setUniqPageSize(u.uniqPageSize)
@@ -1445,6 +1448,7 @@ function App() {
     if (searchStateNotSynced) return
     const next = buildAppUrlParams()
     if (next.toString() !== searchParams.toString()) {
+      urlQueryTracker.wrote(next)
       setSearchParams(next, { replace: true })
     }
   }, [

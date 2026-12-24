@@ -1,8 +1,8 @@
 import { act } from '@testing-library/react'
 
 /**
- * The apps re-apply the URL state in an effect that runs shortly after troves load or the tab
- * changes, so a change event fired in between is overwritten. Let pending effects finish first.
+ * Let pending effects finish, such as the one that applies the URL to the page after the tab changes:
+ * a change event fired before it, sooner than anyone can type, would be overwritten.
  */
 export async function settle() {
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)) })
