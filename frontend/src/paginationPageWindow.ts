@@ -15,11 +15,9 @@ export function paginationPageWindow(
     return { start: 0, end: totalPages, pageNumbers }
   }
   let w = maxPageButtons
-  let start = 0
-  let end = totalPages
   while (w >= 1) {
-    start = Math.max(0, pageNum - Math.floor(w / 2))
-    end = Math.min(totalPages, start + w)
+    let start = Math.max(0, pageNum - Math.floor(w / 2))
+    const end = Math.min(totalPages, start + w)
     if (end - start < w) {
       start = Math.max(0, end - w)
     }
@@ -34,9 +32,8 @@ export function paginationPageWindow(
     }
     w -= 1
   }
-  start = Math.min(Math.max(0, pageNum), totalPages - 1)
-  end = start + 1
-  return { start, end, pageNumbers: [start] }
+  const only = Math.min(Math.max(0, pageNum), totalPages - 1)
+  return { start: only, end: only + 1, pageNumbers: [only] }
 }
 
 /** Count how many numeric page buttons the UI renders for a window (matches App.tsx markup). */

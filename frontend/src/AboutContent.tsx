@@ -5,10 +5,19 @@
 import { useState } from 'react'
 import { Trove } from './types'
 
+type SortColumn = 'id' | 'name' | 'timestamp'
+type SortDir = 'asc' | 'desc'
+
+/** `dir`: how the column is sorted, null when it isn't the sorted one. */
+function SortIndicator({ dir }: { dir: SortDir | null }) {
+  if (dir === null) return <span className="sort-indicator-none"> ⇅</span>
+  return <span className="sort-indicator">{dir === 'asc' ? ' ↑' : ' ↓'}</span>
+}
+
 export default function AboutContent({ uploadTimestamp, troves }: { uploadTimestamp?: string | null; troves?: Trove[] }) {
   const [activeTab, setActiveTab] = useState<'about' | 'troves'>('about')
-  const [sortColumn, setSortColumn] = useState<'id' | 'name' | 'timestamp'>('name')
-  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc')
+  const [sortColumn, setSortColumn] = useState<SortColumn>('name')
+  const [sortDir, setSortDir] = useState<SortDir>('asc')
 
   function formatTimestamp(ts: string): string {
     try {
@@ -29,7 +38,7 @@ export default function AboutContent({ uploadTimestamp, troves }: { uploadTimest
     }
   }
 
-  function handleColumnSort(column: 'id' | 'name' | 'timestamp') {
+  function handleColumnSort(column: SortColumn) {
     if (sortColumn === column) {
       setSortDir(sortDir === 'asc' ? 'desc' : 'asc')
     } else {
@@ -59,9 +68,8 @@ export default function AboutContent({ uploadTimestamp, troves }: { uploadTimest
     return sorted
   }
 
-  function SortIndicator({ column }: { column: 'id' | 'name' | 'timestamp' }) {
-    if (sortColumn !== column) return <span className="sort-indicator-none"> ⇅</span>
-    return <span className="sort-indicator">{sortDir === 'asc' ? ' ↑' : ' ↓'}</span>
+  function sortDirFor(column: SortColumn): SortDir | null {
+    return sortColumn === column ? sortDir : null
   }
 
   return (
@@ -165,13 +173,13 @@ export default function AboutContent({ uploadTimestamp, troves }: { uploadTimest
           <thead>
             <tr>
               <th className="sortable-header" style={{width: '1%', whiteSpace: 'nowrap'}} onClick={() => handleColumnSort('id')}>
-                Trove ID <SortIndicator column="id" />
+                Trove ID <SortIndicator dir={sortDirFor('id')} />
               </th>
               <th style={{minWidth: '250px'}} className="sortable-header" onClick={() => handleColumnSort('name')}>
-                Trove <SortIndicator column="name" />
+                Trove <SortIndicator dir={sortDirFor('name')} />
               </th>
               <th className="sortable-header" onClick={() => handleColumnSort('timestamp')}>
-                Last Updated <SortIndicator column="timestamp" />
+                Last Updated <SortIndicator dir={sortDirFor('timestamp')} />
               </th>
             </tr>
           </thead>

@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."  # the repo root: the Dockerfile and its build context
 usage() {
   echo "Usage: $0 [-h|--help] [-f|--force] [--skip-tests]
     --force       allow uncommitted changes to be deployed
-    --skip-tests  deploy without running the backend and frontend tests first" >&2
+    --skip-tests  deploy without running the checks first (frontend lint and types, backend and frontend tests)" >&2
 }
 
 force=false tests=true
@@ -36,7 +36,9 @@ if [ "$behind" -gt 0 ]; then
 fi
 
 if [ "$tests" = true ]; then
-  # Backend and frontend tests; nothing is deployed if one fails.
+  # These checks stand in for CI: nothing is deployed if one fails. Quickest first.
+  (cd frontend && npm run lint -- --quiet) || { echo "Error: frontend lint failed; not deploying." >&2; exit 1; }
+  (cd frontend && npm run typecheck) || { echo "Error: the frontend has type errors; not deploying." >&2; exit 1; }
   ./gradlew test || { echo "Error: a backend test failed; not deploying." >&2; exit 1; }
   (cd frontend && npm test) || { echo "Error: a frontend test failed; not deploying." >&2; exit 1; }
 fi

@@ -36,7 +36,7 @@ export function RequireAuth({ children }: RequireAuthProps) {
           window.location.href = '/login?error=service_unavailable'
           return
         }
-        let authenticated = false
+        let authenticated: boolean
         try {
           const body = (await res.json()) as { authenticated?: boolean }
           authenticated = body.authenticated === true

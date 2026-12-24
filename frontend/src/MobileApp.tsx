@@ -1070,7 +1070,7 @@ function MobileApp() {
           const data = JSON.parse(line)
           if (data.type === 'progress') onProgress(data.current, data.total)
           else if (data.type === 'done') onDone(data.result)
-        } catch (_) {}
+        } catch { /* skip a malformed line */ }
       }
     }
     if (buffer.trim()) {
@@ -1078,7 +1078,7 @@ function MobileApp() {
         const data = JSON.parse(buffer)
         if (data.type === 'progress') onProgress(data.current, data.total)
         else if (data.type === 'done') onDone(data.result)
-      } catch (_) {}
+      } catch { /* skip a malformed line */ }
     }
   }
 
@@ -2381,7 +2381,7 @@ function MobileApp() {
                   if (copyFlareTimeoutRef.current) clearTimeout(copyFlareTimeoutRef.current)
                   setCopiedUrlFlare(true)
                   copyFlareTimeoutRef.current = setTimeout(() => setCopiedUrlFlare(false), 2000)
-                } catch (_) {}
+                } catch { /* clipboard not available: no copied message */ }
               }}
               aria-label="Copy URL to clipboard"
               title="Copy URL"
@@ -2960,7 +2960,7 @@ onClick={() => {
             }
           }
           // Smooth ETA using a moving average of the most recent 5 measurements
-          let smoothedEtaSec: number | null = null
+          let smoothedEtaSec: number | null
           if (etaSec != null) {
             const history = compareEtaHistoryRef.current
             history.push(etaSec)
@@ -3942,10 +3942,10 @@ onClick={() => {
                             .catch(() => setLanguageCodeMap(null))
                           refreshStatusMessage()
                         }
-                      } catch (_) {}
+                      } catch { /* skip a malformed line */ }
                     }
                   }
-                } catch (_) {}
+                } catch { /* the reload stream broke off: finish as if done */ }
                 setReloadTrovesProgress({ current: 0, total: 0 })
                 if (runId === reloadRunIdRef.current) {
                   reloadInProgressRef.current = false

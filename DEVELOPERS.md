@@ -52,6 +52,8 @@ npm run test
 ```
 Watch mode (re-run on file changes): `npm run test:watch`. Run a single test file: `npm run test -- src/RequireAuth.test.jsx`.
 
+**Lint and types:** `npm run lint` and `npm run typecheck`, also in `frontend`. Lint warnings mark known structural problems. Their number is capped (`--max-warnings` in `package.json`), so a new one fails; lower the cap when you fix some.
+
 **Tests with canned data:** To run frontend tests against the same data shape as the dev backend (e.g. Little Prince trove, "The Little Prince, in Ancient Greek"), use the fixture-based mocks. Fixtures live in `frontend/src/fixtures/` (troves, search response, health). In tests, call `mockFetchWithCannedData()` and stub `fetch` with it so requests return that data without starting the backend. See `App.cannedData.test.jsx` and `mockFetchWithCannedData.js`. Trove JSON for the backend lives in **`fixtures/data/`** at the repo root; run the app from the project root with `MORSOR_TROVE_SOURCE=file:./fixtures/data/*.json`.
 
 
@@ -127,7 +129,7 @@ Script that does everything:
 
 ## Deploying the Docker image to a container registry
 
-The script `deploy/image.sh` builds the image, pushes it to a registry, tags the commit `release-v<version>` and pushes the tag, then pushes the branch. It refuses to run with uncommitted changes (unless `-f`) or when the upstream branch has commits not pulled here, and runs the backend and frontend tests first (unless `--skip-tests`), deploying nothing if one fails. You can configure it with these environment variables (all prefixed with `MORSOR_`):
+The script `deploy/image.sh` builds the image, pushes it to a registry, tags the commit `release-v<version>` and pushes the tag, then pushes the branch. It refuses to run with uncommitted changes (unless `-f`) or when the upstream branch has commits not pulled here, and first runs the frontend lint and type check and the backend and frontend tests (unless `--skip-tests`), deploying nothing if one fails. This is the project's CI: there are no GitHub Actions. Keep Docker running for it: without Docker the PostgreSQL upgrade test is skipped. You can configure it with these environment variables (all prefixed with `MORSOR_`):
 
 | Variable | Default | Description |
 |----------|---------|-------------|
