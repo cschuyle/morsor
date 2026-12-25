@@ -16,7 +16,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from http.cookiejar import CookieJar
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -101,21 +100,6 @@ _DEFAULT_HEADERS: dict[str, str] = {
     "Accept": "application/json",
     "User-Agent": _BROWSER_USER_AGENT,
 }
-
-# Accept header for the form-login flow. The session login mirrors what a real
-# browser does (cookie jar + browser User-Agent), so it must also send a
-# browser-style Accept. Spring's form login redirects to "/" on success, which
-# urllib follows; "/" serves the SPA's index.html (text/html). An
-# "application/json"-only Accept can make the followed request fail content
-# negotiation with 406 Not Acceptable, so accept HTML first (and anything else).
-_LOGIN_FLOW_HEADERS: dict[str, str] = {
-    "Accept": (
-        "text/html,application/xhtml+xml,application/xml;q=0.9,"
-        "application/json;q=0.9,*/*;q=0.8"
-    ),
-    "User-Agent": _BROWSER_USER_AGENT,
-}
-
 
 def strip_trailing_slash(s: str) -> str:
     return s[:-1] if s.endswith("/") and len(s) > 1 else s
@@ -747,61 +731,6 @@ def _register_inline_trove(
     return trove_id
 
 
-def _extract_xsrf(jar: CookieJar, resp: Any, debug: bool = False) -> str | None:
-    """Return the XSRF-TOKEN value from:
-      1. The cookie jar (standard path).
-      2. The raw Set-Cookie response header (if the jar rejected the cookie).
-      3. The X-XSRF-TOKEN response header (server-side fallback when the cookie
-         cannot be set, e.g. Cloudflare stripping Set-Cookie).
-    """
-    if debug:
-        print("[debug] cookie jar after CSRF prime:", file=sys.stderr)
-        found_any = False
-        for c in jar:
-            found_any = True
-            print(f"[debug]   {c.name}={c.value!r} domain={c.domain!r} path={c.path!r} secure={c.secure}", file=sys.stderr)
-        if not found_any:
-            print("[debug]   (empty)", file=sys.stderr)
-        if resp is not None:
-            status = getattr(resp, "status", getattr(resp, "code", "?"))
-            url = getattr(resp, "url", "?")
-            print(f"[debug] CSRF prime response: status={status} url={url}", file=sys.stderr)
-            if hasattr(resp, "headers"):
-                print(f"[debug] All response headers:", file=sys.stderr)
-                for hk, hv in resp.headers.items():
-                    print(f"[debug]   {hk}: {hv}", file=sys.stderr)
-                sc_vals = resp.headers.get_all("Set-Cookie") or []
-                print(f"[debug] Set-Cookie headers ({len(sc_vals)}):", file=sys.stderr)
-                for sc in sc_vals:
-                    print(f"[debug]   {sc}", file=sys.stderr)
-                if not sc_vals:
-                    print("[debug]   (none)", file=sys.stderr)
-        else:
-            print("[debug] no response object from CSRF prime", file=sys.stderr)
-    # 1. Cookie jar
-    for c in jar:
-        if c.name.upper() == "XSRF-TOKEN":
-            return c.value
-    # 2. Raw Set-Cookie header (jar may have rejected due to SameSite/domain policy)
-    if resp is not None and hasattr(resp, "headers"):
-        raw_cookies = resp.headers.get_all("Set-Cookie") or []
-        for sc in raw_cookies:
-            name_val = sc.split(";", 1)[0].strip()
-            if "=" in name_val:
-                cname, cval = name_val.split("=", 1)
-                if cname.strip().upper() == "XSRF-TOKEN":
-                    if debug:
-                        print("[debug] XSRF-TOKEN found in raw Set-Cookie header", file=sys.stderr)
-                    return cval.strip()
-        # 3. X-XSRF-TOKEN response header (server fallback when cookie is stripped by proxy)
-        header_token = resp.headers.get("X-XSRF-TOKEN")
-        if header_token:
-            if debug:
-                print("[debug] XSRF-TOKEN found in X-XSRF-TOKEN response header (proxy fallback)", file=sys.stderr)
-            return header_token.strip()
-    return None
-
-
 def run_logout(base: str, bearer: str | None, debug: bool = False, revoke_all: bool = False) -> None:
     if not bearer or not bearer.strip():
         die(f"not logged in — no token found in {_SESSION_TOKEN_FILE}, MORSOR_CLI_TOKEN, or -T/--token")
@@ -835,110 +764,33 @@ def run_login(base: str, debug: bool = False) -> None:
     pw = getpass.getpass("Password: ")
     if not user or not pw:
         die("username and password are required")
-    jar = CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-    opener.addheaders = list(_LOGIN_FLOW_HEADERS.items())
-    try:
-        _run_login_inner(base, user, pw, jar, opener, debug=debug)
-    except HTTPError as e:
-        die(f"login failed: HTTP {e.code} {e.reason} — check the server URL and your credentials")
-    except URLError as e:
-        die(_server_unreachable(base, e))
-
-
-def _run_login_inner(base: str, user: str, pw: str, jar: CookieJar, opener: Any, debug: bool = False) -> None:
-
-    def open_req(r: urllib.request.Request) -> Any:
-        return opener.open(r, timeout=120)
-
+    # One request: credentials in, a token for this machine out. Each login mints its own
+    # token named after this machine rather than revoking other machines' tokens, so
+    # morsor-cli can run signed in on several machines. 'morsor-cli logout --all' revokes all.
     base_u = strip_trailing_slash(base)
-    csrf_resp = open_req(urllib.request.Request(base_u + "/api/auth/csrf-prime", method="GET"))
-    csrf_resp.read()  # consume body to ensure connection is fully processed
-    xsrf = _extract_xsrf(jar, csrf_resp, debug=debug)
-    if not xsrf:
-        die("missing XSRF-TOKEN cookie after CSRF prime; is the server reachable?\n"
-            "  Run with -v for diagnostic output.")
-    form = urllib.parse.urlencode({"username": user, "password": pw}).encode("utf-8")
-
-    def _do_login_post(xsrf_token: str) -> Any:
-        req = urllib.request.Request(
-            base_u + "/login",
-            data=form,
-            method="POST",
-            headers={
-                "Content-Type": "application/x-www-form-urlencoded",
-                "X-XSRF-TOKEN": xsrf_token,
-            },
-        )
-        return open_req(req)
-
-    def _debug_login_response(label: str, resp: Any) -> None:
-        if not debug:
-            return
-        final_url = getattr(resp, "url", "?")
-        print(f"[debug] {label}: final_url={final_url}", file=sys.stderr)
-        print(f"[debug] cookie jar after {label}:", file=sys.stderr)
-        found = False
-        for c in jar:
-            found = True
-            print(f"[debug]   {c.name}={c.value!r} domain={c.domain!r} path={c.path!r}", file=sys.stderr)
-        if not found:
-            print("[debug]   (empty)", file=sys.stderr)
-
-    try:
-        login_resp = _do_login_post(xsrf)
-        _debug_login_response("login POST", login_resp)
-    except HTTPError as e:
-        if e.code in (401, 403):
-            csrf_resp2 = open_req(urllib.request.Request(base_u + "/api/auth/csrf-prime", method="GET"))
-            csrf_resp2.read()
-            xsrf = _extract_xsrf(jar, csrf_resp2, debug=debug) or xsrf
-            try:
-                login_resp = _do_login_post(xsrf)
-                _debug_login_response("login POST retry", login_resp)
-            except HTTPError as e2:
-                if e2.code in (401, 403):
-                    die("login failed: invalid username or password")
-                raise
-        else:
-            raise
-
-    # Detect Spring redirect to /login?error (bad credentials or CSRF mismatch)
-    login_final_url = getattr(login_resp, "url", "") or ""
-    if "login" in login_final_url and "error" in login_final_url:
-        die("login failed: invalid username or password")
-
-    sess = open_req(urllib.request.Request(base_u + "/api/auth/session", method="GET"))
-    sb = sess.read().decode("utf-8", errors="replace")
-    if debug:
-        print(f"[debug] /api/auth/session response: {sb!r}", file=sys.stderr)
-    if '"authenticated":true' not in sb and '"authenticated": true' not in sb:
-        die("login failed: session not authenticated (check credentials and server)")
-
-    # Spring's session-fixation protection invalidates the CSRF token on login
-    # (CsrfAuthenticationStrategy clears the old cookie). Re-prime to get a fresh token.
-    csrf_resp3 = open_req(urllib.request.Request(base_u + "/api/auth/csrf-prime", method="GET"))
-    csrf_resp3.read()
-    xsrf = _extract_xsrf(jar, csrf_resp3, debug=debug) or xsrf
-
-    # Each login mints its own token named after this machine, rather than revoking
-    # tokens from other machines — that's what lets morsor-cli run authenticated on
-    # more than one machine at once. Use 'morsor-cli logout --all' to revoke everywhere.
-    tok_req = urllib.request.Request(
-        base_u + "/api/tokens",
-        data=json.dumps({"name": socket.gethostname()}).encode("utf-8"),
+    req = urllib.request.Request(
+        base_u + "/api/auth/app-login",
+        data=json.dumps({"username": user, "password": pw, "device": socket.gethostname()}).encode("utf-8"),
         method="POST",
-        headers={"Content-Type": "application/json", "X-XSRF-TOKEN": xsrf},
+        headers={**_DEFAULT_HEADERS, "Content-Type": "application/json"},
     )
     try:
-        tr = open_req(tok_req)
+        resp = urllib.request.urlopen(req, timeout=120)
     except HTTPError as e:
-        die(f"token creation failed: HTTP {e.code} {e.read().decode(errors='replace')}")
-    tb = tr.read().decode("utf-8", errors="replace")
-    m = TOKEN_JSON.search(tb)
+        if e.code == 401:
+            die("login failed: invalid username or password")
+        if e.code == 503:
+            die("login failed: the server could not check the credentials right now; try again later")
+        die(f"login failed: HTTP {e.code} {e.reason} — check the server URL")
+    except URLError as e:
+        die(_server_unreachable(base, e))
+    body = resp.read().decode("utf-8", errors="replace")
+    if debug:
+        print(f"[debug] /api/auth/app-login: HTTP {resp.status}", file=sys.stderr)
+    m = TOKEN_JSON.search(body)
     tok = m.group(1) if m else None
     if not tok:
-        die("token creation failed: no token in response")
+        die("login failed: no token in response")
     _save_session_token(tok, base_u)
     print(f"morsor-cli: logged in — token saved to {_SESSION_TOKEN_FILE}", file=sys.stderr)
     print(f"morsor-cli: run 'eval $(morsor-cli login)' to also set MORSOR_CLI_TOKEN in this shell", file=sys.stderr)

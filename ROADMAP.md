@@ -1,15 +1,5 @@
 # Roadmap
 
-## URGENT: V14 hangs on PostgreSQL 18 databases with an older Flyway history table
-
-**Symptom:** startup stops at `Migrating schema "public" to version "14 - morsor prefix object names"` and never finishes (seen on the local dev database, 2026-12-24).
-
-**Cause:** PostgreSQL 18 records every NOT NULL as a named constraint. A history table created before the `morsor_` naming has ones like `flyway_schema_history_description_not_null`. V14 renames every unprefixed constraint on `morsor_*` tables, so it tries to rename these too. That needs an exclusive lock on `morsor_flyway_schema_history`, which Flyway itself holds open (shared lock, separate connection) for the whole run: a deadlock Postgres can't detect, since the other connection is idle.
-
-**Who's affected:** any PostgreSQL 18 database still at V13 whose history table predates the prefix. Fresh databases are fine (their constraints already carry the prefix). Prod got past V14 (likely an older Postgres); check its version before any upgrade to 18.
-
-**Fix:** V14 is applied in prod, so don't edit it. Options: a Flyway callback (e.g. `beforeMigrate`) or a repeatable/earlier step that prefixes the history table's own unprefixed constraints first, or skip the history table in a corrected follow-up migration with an `outOfOrder`-safe approach. Pick one that leaves already-migrated databases untouched.
-
 ## Search: joined vs. separate words ("crybaby" / "cry-baby" / "cry baby")
 
 **Today:** to make "crybaby" find "cry-baby" and "cry baby", the index stores every pair of adjacent words joined (`AccentInsensitiveAnalyzer.forIndexing()`, ShingleFilter with an empty separator). Estimated cost: 2–3× the in-memory index. It also joins words across field boundaries (end of the title + start of the snippet).

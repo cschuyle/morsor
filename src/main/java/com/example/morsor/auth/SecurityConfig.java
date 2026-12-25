@@ -93,7 +93,9 @@ public class SecurityConfig {
                 .csrfTokenRepository(csrfRepo)
                 .csrfTokenRequestHandler(requestHandler)
                 // CLI and other stateless clients use Bearer only (no X-XSRF-TOKEN cookie flow).
-                .ignoringRequestMatchers(bearerTokenPresentMatcher()))
+                .ignoringRequestMatchers(bearerTokenPresentMatcher())
+                // App sign-in takes credentials in the body and uses no session, so there's nothing to forge.
+                .ignoringRequestMatchers("/api/auth/app-login"))
 
             // Cursor let me get away with this wihtout noticing a thing. Baaaad Cursor! Also, Bad Me for trusting it
             // .authorizeHttpRequests(auth -> auth
@@ -109,6 +111,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, "/api/auth/csrf-prime").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/auth/session").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/app-login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/troves/sync-state").permitAll()
                 .requestMatchers("/login", "/favicon.ico", "/favicon.png", "/apple-touch-icon.png").permitAll()
                 .requestMatchers("/assets/**").permitAll() // Because, Vite.
