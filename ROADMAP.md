@@ -1,5 +1,15 @@
 # Roadmap
 
+## URGENT: V14 hangs on PostgreSQL 18 databases with an older Flyway history table
+
+**Symptom:** startup stops at `Migrating schema "public" to version "14 - morsor prefix object names"` and never finishes (seen on the local dev database, 2026-12-24).
+
+**Cause:** PostgreSQL 18 records every NOT NULL as a named constraint. A history table created before the `morsor_` naming has ones like `flyway_schema_history_description_not_null`. V14 renames every unprefixed constraint on `morsor_*` tables, so it tries to rename these too. That needs an exclusive lock on `morsor_flyway_schema_history`, which Flyway itself holds open (shared lock, separate connection) for the whole run: a deadlock Postgres can't detect, since the other connection is idle.
+
+**Who's affected:** any PostgreSQL 18 database still at V13 whose history table predates the prefix. Fresh databases are fine (their constraints already carry the prefix). Prod got past V14 (likely an older Postgres); check its version before any upgrade to 18.
+
+**Fix:** V14 is applied in prod, so don't edit it. Options: a Flyway callback (e.g. `beforeMigrate`) or a repeatable/earlier step that prefixes the history table's own unprefixed constraints first, or skip the history table in a corrected follow-up migration with an `outOfOrder`-safe approach. Pick one that leaves already-migrated databases untouched.
+
 ## Search: joined vs. separate words ("crybaby" / "cry-baby" / "cry baby")
 
 **Today:** to make "crybaby" find "cry-baby" and "cry baby", the index stores every pair of adjacent words joined (`AccentInsensitiveAnalyzer.forIndexing()`, ShingleFilter with an empty separator). Estimated cost: 2–3× the in-memory index. It also joins words across field boundaries (end of the title + start of the snippet).
@@ -40,3 +50,14 @@ Ways to predict which pairs (cheapest first; they can be combined):
 - **Query-driven:** record searches that return no results. If such a word can be split into two indexed words that are adjacent somewhere, add that pair to a list of pairs to index.
 
 **To measure:** index size (`ramBytesUsed()`) and build time, before and after, plus a few known pairs as test cases.
+
+## Lucene: enable the Java Vector API
+
+At startup Lucene warns: `Java vector incubator module is not readable. For optimal vector performance, pass '--add-modules jdk.incubator.vector'`. Add `--add-modules jdk.incubator.vector` to the JVM options wherever the app runs (Gradle `bootRun`/`application` JVM args and the Docker image's `JAVA_TOOL_OPTIONS` or entrypoint). It speeds up Lucene's vectorized code paths (mainly vector search, some scoring); expect little gain without vector fields, but it removes the warning. Java prints its own one-line "incubator module" notice instead.
+
+## Dynamic trove ids: keep hyphens and underscores
+
+Creating a dynamic trove by name builds its id with `SearchDataService.normalizeDynamicTroveName` (since 071ce1b, 2026-07-24): lowercase, drop everything but letters, digits and whitespace, then whitespace runs to `-`. So a typed hyphen or underscore is dropped: `vids-wishlist` becomes `vidswishlist`, while `Vids Wishlist` becomes `vids-wishlist`. Surprising, and clients that expect the typed id (e.g. brdzai's wish list) miss it.
+
+Change: keep `-` and `_` (strip only other punctuation), still lowercase and turn whitespace into `-`. Existing ids stay as they are; only new troves are affected. Converted troves already keep their original id.
+
