@@ -12,6 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.stream.StreamSupport;
 
 import org.slf4j.Logger;
@@ -40,6 +41,8 @@ public final class CollectionToSearchResultMapper {
     private static final Logger log = LoggerFactory.getLogger(CollectionToSearchResultMapper.class);
 
     private static final String AMAZON_PLACEHOLDER_THUMB = "https://m.media-amazon.com/images/I/01RmK+J4pJL._SS135_.gif";
+    /** IMDb title ids, e.g. {@code tt0064106}. */
+    private static final Pattern IMDB_ID = Pattern.compile("tt\\d+");
     private static final ObjectMapper PRETTY_MAPPER = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
 
     /**
@@ -228,6 +231,8 @@ public final class CollectionToSearchResultMapper {
 
         if ("littlePrinceItem".equals(itemTypeRaw)) {
             itemUrl = text(item, "itemUrl");
+        } else {
+            itemUrl = imdbUrl(text(item, "imdbId"));
         }
 
         Map<String, Object> extraFields = buildExtraFields(item, mappedTitleKey);
@@ -428,6 +433,11 @@ public final class CollectionToSearchResultMapper {
             return text(item, "title");
         }
         return String.join(" · ", parts);
+    }
+
+    /** The IMDb page for an IMDb title id ({@code tt…}); null for anything else. */
+    static String imdbUrl(String imdbId) {
+        return imdbId != null && IMDB_ID.matcher(imdbId).matches() ? "https://www.imdb.com/title/" + imdbId + "/" : null;
     }
 
     /** Text field, or comma-joined text elements when the JSON value is an array. */

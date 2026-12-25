@@ -11,6 +11,8 @@ This is the simplest. Just a list of strings.
 
 Designed to capture a subset of the data as you might find at IMDB or TMDB.
 
+An item with an `imdbId` (an IMDb title id such as `tt0064106`) links to its IMDb page.
+
 ## little-prince
 
 This is a specialized format that I use for my collection of translations of the book "Le Petit Prince" by Antoine de St.-Exupéry. It's a superset of data you would expect to find for a book.
