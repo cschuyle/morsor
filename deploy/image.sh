@@ -68,9 +68,9 @@ if [ "$tests" = true ]; then
   (cd frontend && npm run test:smoke) || { echo "Error: a smoke test failed; not deploying." >&2; exit 1; }
 fi
 
-: "${MORSOR_REGISTRY:=cschuyle/morsor}"
+: "${MORSOR_REGISTRY:?not set: the image repository to push to, e.g. your-dockerhub-user/morsor}"
 : "${MORSOR_ARCHITECTURE:=linux/amd64}"
-# Version, as in pnit: the deploy time in UTC and the commit, YYYY-MM-DD_hh.mm.ss_<short sha>.
+# Version: the deploy time in UTC and the commit, YYYY-MM-DD_hh.mm.ss_<short sha>.
 if [ -z "${MORSOR_VERSION:-}" ]; then
   MORSOR_VERSION="$(date -u +%Y-%m-%d_%H.%M.%S)_$(git rev-parse --short HEAD)"
 fi

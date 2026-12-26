@@ -60,7 +60,7 @@ export default function About() {
       <hr className="backend-status-divider" />
       <footer className="app-footer">
         <span className="app-footer-text">
-          GitHub: <a target="_blank" rel="noopener noreferrer" href="https://github.com/cschuyle/morsor">https://github.com/cschuyle/morsor</a>
+          GitHub: <a target="_blank" rel="noopener noreferrer" href="https://github.com/carlschuyler/morsor">https://github.com/carlschuyler/morsor</a>
           {' · '}
           Version {APP_VERSION}
         </span>

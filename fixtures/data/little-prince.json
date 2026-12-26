@@ -67,7 +67,6 @@
         "quantity": 3,
         "translator": "Wai-chuen Thomas Tsoi",
         "year": "2017",
-        "acquired-from": "Super Book City https://www.hkbookcity.com/showbook2.php?serial_no=1242069",
         "comments": [
           "This is the front cover of The Little Prince translated into Cantonese. The other image shows the back cover."
         ],
@@ -501,7 +500,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Perez, Avner; Pimienta, Gladys",
         "year": "2012",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ translated into Ladino (Judeo-Spanish), the endangered language of Sephardic Jews.",
         "tintenfassId": "81",
         "owned": "true",
@@ -523,7 +521,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Perez, Avner; Pimienta, Gladys",
         "year": "2012",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ translated into Ladino (Judeo-Spanish), the endangered language of Sephardic Jews.",
         "tintenfassId": "81",
         "lpid": "PP-7094",
@@ -602,7 +599,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Jannasch, Klaus-Peter",
         "year": "2010",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ in Wendish (Lower Sorbian), the West Slavic language of the small Sorbian minority in Lower Lusatia (Brandenburg).",
         "tintenfassId": "82"
       }
@@ -750,7 +746,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Gallo, Mario",
         "year": "2010",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ first translated into the Italian dialect, or the Romance language of Sicily.",
         "tintenfassId": "78",
         "owned": "true",
@@ -965,7 +960,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Knobloch, Claudia",
         "year": "2006",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“Le Petit Prince“ now translated for the first time into Upper Sorbian, a West Slavic language native to the area around Bautzen, Kamenz, Hoyerswerda, Weißwasser (Saxony).",
         "tintenfassId": "37"
       }
@@ -996,7 +990,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Kemmler, Fritz",
         "year": "2009",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "A translation of the French classic into Old English (Anglo-Saxon), the historical variety of English spoken and written in the south of England around the year 1000 A.D.",
         "tintenfassId": "73",
         "tags": [
@@ -1230,7 +1223,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-karelian.jpeg",
         "language": "Karelian",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-karelian.jpeg",
-        "acquired-from": "https://ruslania.com/en/books/1485679-pieni-prinsut/",
         "publisher": "Karjalan Kielen Seura",
         "isbn13": "9789525790825",
         "year": "2018",
@@ -1397,7 +1389,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Virahsawmy, Dev",
         "year": "2006",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“Le Petit Prince“ in Morisien (Mauritian Creole, Créole Mauritien), the Creole mother tongue of most inhabitants of the island of Mauritius in the Indian Ocean.",
         "tintenfassId": "35"
       }
@@ -1712,7 +1703,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "ap Stephen, Davydh; et al.",
         "year": "2010",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ translated into Cornish (Kernewek), the Celtic language of Cornwall (Great Britain), which is currently experiencing a certain revival.",
         "tintenfassId": "80"
       }
@@ -1740,7 +1730,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Colli Colli, Amedée",
         "year": "2010",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ in the language of the Mayan people native to the Yucatan Peninsula (Mexico). Yucateco is one of the world’s endangered languages.",
         "tintenfassId": "77"
       }
@@ -2061,7 +2050,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Johann, Solange Maria Hamester",
         "year": "2014",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation into Hunsrück, the language of descendants of German emigrants in southern Brazil.",
         "tintenfassId": "165",
         "owned": "true"
@@ -2431,7 +2419,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Arfsten, Antje Kristine",
         "year": "2010",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ congenially translated into Fering, the North Frisian of the island of Föhr (Schleswig-Holstein).",
         "tintenfassId": "74"
       }
@@ -2510,7 +2497,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Westling, Bo",
         "year": "2007",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "A translation of the French classic into the idiom of a vibrant linguistic minority in Sweden.",
         "tintenfassId": "47"
       }
@@ -2537,7 +2523,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Garibbo, Alessandro",
         "year": "2011",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“Le Petit Prince“ in a successful translation into the Romance language of Liguria, more precisely: into the dialect of Genoa (Italy).",
         "tintenfassId": "100"
       }
@@ -2706,7 +2691,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Froschauer, Regine",
         "year": "2009",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of “The Little Prince“ into Early Alemannic Old High German, late 8th / early 9th c. A clever delight for every philologist!",
         "tintenfassId": "67",
         "tags": [
@@ -2786,7 +2770,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Garcia Matzar, Lolmay Pedro Oscar",
         "year": "2011",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“Le Petit Prince“ in Kaqchikel, a Mayan language spoken by about 500,000 indigenous people in central Guatemala.",
         "tintenfassId": "99"
       }
@@ -3043,8 +3026,7 @@
         "title": "35 7746247486. Texto predictivo T9 para leer con el teléfono celular (The Little Prince, in T9 predictive text)",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince---35-774647486---T9-predictive-text-(keypad).jpeg",
         "language": "Spanish, T9 predictive text (phone keypad)",
-        "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---35-774647486---T9-predictive-text-(keypad).jpeg",
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com"
+        "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---35-774647486---T9-predictive-text-(keypad).jpeg"
       }
     },
     {
@@ -3141,8 +3123,7 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince---Ch'in-Ajvalil---Tsotsil.jpeg",
         "language": "Tsotsil, Tzotzil",
         "language-spoken-in": "Chiapas, Mexico",
-        "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---Ch'in-Ajvalil---Tsotsil.jpeg",
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com"
+        "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---Ch'in-Ajvalil---Tsotsil.jpeg"
       }
     },
     {
@@ -3170,7 +3151,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Birkhan, Helmut",
         "year": "2008",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ authentically translated into 13th century Middle High German.",
         "tintenfassId": "56"
       }
@@ -3314,8 +3294,7 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---El-Principigasito---Rosarigasino,-Gasó-(play-language-from-Argentina).jpeg",
         "tags": [
           "constructed language"
-        ],
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com"
+        ]
       }
     },
     {
@@ -3341,7 +3320,6 @@
         "publication-country": "Italy",
         "year": "2018",
         "translator": "Danilo Zanetti, Teresa Zanetti",
-        "acquired-from": "https://www.amazon.it/gp/product/8897891527",
         "format": "paperback",
         "isbn13": "978-88-97891-52-9",
         "translation-title": "El principe tosatel",
@@ -3361,7 +3339,6 @@
         "publication-country": "Italy",
         "year": "2017",
         "translator": "Sergio Zangirolami, Teresa Zangirolami",
-        "acquired-from": "https://www.amazon.it/gp/product/8897891470",
         "format": "paperback",
         "isbn13": "978-88-97891-47-5",
         "translation-title": "El principe boceta",
@@ -3699,7 +3676,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince---Mitãmi---Guaraní.jpeg",
         "language": "Guaraní",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---Mitãmi---Guaraní.jpeg",
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com",
         "language-spoken-in": "Paraguay, South America",
         "translator": "De Las Nieves Dominguez & Enrique Chamorro",
         "year": "2005",
@@ -3722,7 +3698,6 @@
         "title": "Pirinsipi Wawa (The Little Prince, in Aymara)",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince---Pirinsipi-Wawa---Aymara.jpeg",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---Pirinsipi-Wawa---Aymara.jpeg",
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com",
         "language-spoken-in": "Peru",
         "language": "AymaraSouth Peruvian (Lupaca)",
         "translator": "Roger Gonzalo Segura",
@@ -3740,7 +3715,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince---Principe'i-(published-in-Asunción)--Guaraní.jpeg",
         "language": "Guaraní",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---Principe'i-(published-in-Asunción)--Guaraní.jpeg",
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com",
         "language-spoken-in": "Paraguay, South America",
         "translator": "María Gloria Pereira",
         "year": "2018",
@@ -3894,7 +3868,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Wurth, Wendelinus; Adolf, Paul",
         "year": "2019",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the two dialects Lower Alsatian and Lower Alemannic. Bilingual edition.",
         "tintenfassId": "312"
       }
@@ -3969,7 +3942,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Jones, George",
         "year": "2008",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of “The Little Prince“ into Scottish Gaelic, the Celtic language of the Scottish “Highlands“ and the Outer Hebrides.",
         "tintenfassId": "58"
       }
@@ -4029,7 +4001,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Darwinkel, Abel",
         "year": "2009",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ in its first translation into Drent, a dialect of Lower Saxon spoken in the northeast of the Netherlands, in the province of Drenthe.",
         "tintenfassId": "68"
       }
@@ -4069,7 +4040,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Louden, Mark L.",
         "year": "2017",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“Le Petit Prince“ in an edition in Pennsylvania-Dutch, the still vibrant language of the descendants of German-speaking emigrants in America and Canada.",
         "tintenfassId": "36"
       }
@@ -4116,7 +4086,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/the little prince - Le Petit Preincz - Galo, gallo, gallot.jpeg",
         "language": "Galo, gallo, gallot",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/the little prince - Le Petit Preincz - Galo, gallo, gallot.jpeg",
-        "acquired-from": "Javier Tejerina (paverius on eBay)",
         "date-added": "Jan 2021"
       }
     },
@@ -4134,7 +4103,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Fauconnier, Jean-Luc",
         "year": "2008",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of “The Little Prince“ into Western Walloon, a French dialect of Belgium.",
         "tintenfassId": "59"
       }
@@ -4145,7 +4113,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/the little prince - Lo Prinselhon - francoprovençal.jpeg",
         "language": "Francoprovençal, Piedmont dialect",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/the little prince - Lo Prinselhon - francoprovençal.jpeg",
-        "acquired-from": "Javier Tejerina (paverius on eBay)",
         "date-added": "Feb 2021"
       }
     },
@@ -4181,7 +4148,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "KRAS",
         "year": "2005",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Aramaic translation of “The Little Prince“ in the dialect of Tur Abdin, “Surayt“. The world’s first book published in modern Aramaic! In the Aramaic alphabet and in Latin transcription. With vocabulary aids.",
         "tintenfassId": "26"
       }
@@ -4207,7 +4173,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "KRAS",
         "year": "2005",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Aramaic translation of “The Little Prince“ in the dialect of Tur Abdin, “Surayt“. The world’s first book published in modern Aramaic! In the Aramaic alphabet and in Latin transcription. With vocabulary aids.",
         "tintenfassId": "26"
       }
@@ -4274,7 +4239,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Sauer, Walter",
         "year": "2008",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ in Chaucer’s English (c1400).",
         "tintenfassId": "57"
       }
@@ -4307,7 +4271,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Bari, Abdul",
         "year": "2007",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ in Pashto (Afghan), one of the two official languages of Afghanistan; also spoken in Pakistan.",
         "tintenfassId": "46"
       }
@@ -4445,7 +4408,6 @@
         "comments": [
           "Signed by the translator"
         ],
-        "acquired-from": "Javier Tejerina (paverius on eBay)",
         "date-added": "Feb 2021"
       }
     },
@@ -4490,7 +4452,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - El Principito - Spanish Braille.jpeg",
         "language": "Spanish Braille",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - El Principito - Spanish Braille.jpeg",
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com",
         "date-added": "Feb 2021"
       }
     },
@@ -4499,8 +4460,7 @@
         "title": "El Principito (The Little Prince, in lenguaje inclusivo (Spanish))",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - El Principito - lenguaje inclusivo.jpeg",
         "language": "Lenguaje inclusivo (Spanish)",
-        "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - El Principito - lenguaje inclusivo.jpeg",
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com"
+        "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - El Principito - lenguaje inclusivo.jpeg"
       }
     },
     {
@@ -4508,7 +4468,6 @@
         "title": "El picio principe (The Little Prince, in Fiumano)",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - El picio principe - Fiumano.jpeg",
         "language-spoken-in": "Croatia",
-        "acquired-from": "Javier Tejerina (ebay: Paverius)",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - El picio principe - Fiumano.jpeg",
         "language": "Italian Fiumano",
         "translator": "Daniela Kružič",
@@ -4582,7 +4541,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Môłi princ - Kashubian.jpeg",
         "language": "Kashubian",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Môłi princ - Kashubian.jpeg",
-        "acquired-from": "Javier Tejerina (paverius on eBay)",
         "date-added": "Feb 2021",
         "language-spoken-in": "Eastern Pomerania (Pomerelia) region of northern Poland"
       }
@@ -4593,7 +4551,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Muna Kaïsa - Batanga.jpeg",
         "language": "Batanga",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Muna Kaïsa - Batanga.jpeg",
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com",
         "date-added": "Mar 2021",
         "language-spoken-in": "Ghana, West Africa"
       }
@@ -4634,7 +4591,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Principe huahua (Principitu) - Quicha Santiagueño.jpeg",
         "language": "Quichua Santiagueño, Quecha of Santiago",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Principe huahua (Principitu) - Quicha Santiagueño.jpeg",
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com",
         "date-added": "Feb 2021",
         "language-spoken-in": "Latin America"
       }
@@ -4664,7 +4620,6 @@
         "language": "Toba, Toba Qom, Qom, Kom, Chaco Sur, Toba Sur",
         "language-spoken-in": "Argentina, in the eastern regions of the provinces of Formosa and Chaco",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - So Shiỹaxauolec Nta'a - Toba.jpeg",
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com",
         "date-added": "Feb 2021"
       }
     },
@@ -4757,7 +4712,6 @@
         "tags": [
           "CD"
         ],
-        "acquired-from": "Javier Tejerina (paverius on eBay)",
         "date-added": "Feb 2021"
       }
     },
@@ -4766,8 +4720,7 @@
         "title": "El Principito - The Little Prince, in \"texto borrado\"",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - texto borrado.jpeg",
         "language": "Spanish, but Texto Borrado - just punctuation and illustrations",
-        "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - texto borrado.jpeg",
-        "acquired-from": "Javier from Los Injunables: losinjunables@yahoo.com"
+        "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - texto borrado.jpeg"
       }
     },
     {
@@ -4815,7 +4768,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince assamese.jpeg",
         "language": "Assamese, Asamiya",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince assamese.jpeg",
-        "acquired-from": "Javier Tejerina (paverius on eBay)",
         "date-added": "Feb 2021",
         "language-spoken-in": "India"
       }
@@ -4826,7 +4778,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince tamil.jpeg",
         "language": "Tamil",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince tamil.jpeg",
-        "acquired-from": "Javier Tejerina (paverius on eBay)",
         "date-added": "Feb 2021",
         "language-spoken-in": "India"
       }
@@ -4895,7 +4846,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Laabs, Ingo",
         "year": "2010",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ wonderfully translated into Frasch, the North Frisian dialect of Bökingharde (Schleswig-Holstein).",
         "tintenfassId": "75"
       }
@@ -4914,7 +4864,6 @@
         "publication-location": "Neckarsteinach",
         "publisher": "Edition Tintenfaß",
         "year": "2009",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ in Sater Frisian, a West Germanic language (historically speaking: East Frisian) that is still spoken by about 2000 speakers in four villages in Saterland.",
         "tintenfassId": "70"
       }
@@ -4974,7 +4923,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Berengier, Pierette",
         "year": "2011",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“Le Petit Prince“ in a new translation into Provençal, a “langue d’oc“ native to the southeast of France. “Le Petit Prince“ en Provençal (prouvençau), langue d’oc du sud-est de la France. Nouvelle traduction.",
         "tintenfassId": "98"
       }
@@ -4994,7 +4942,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Breu, Walter",
         "year": "2009",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of “The Little Prince“ into Molise Slavonic or Na-našu, a South Slavonic language spoken by the Slavic minority in the Molise region of southern Italy, province of Campobasso.",
         "tintenfassId": "69"
       }
@@ -5076,7 +5023,6 @@
         "translation-title": "Şazadeo Qıckek",
         "titleInternal": "Sazadeo Qıckek ",
         "subTitle": "Der kleine Prinz -- Zazaki",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of “The Little Prince“ into Zazaki, an Indo-European language native to Eastern Anatolia.",
         "tintenfassId": "71"
       }
@@ -5150,7 +5096,6 @@
         "publication-country": "Turkey",
         "year": "2016",
         "translator": "Լուիզ Պաքար [Luiz Bakar]",
-        "acquired-from": "https://www.abrilbooks.com/pokrik-ishkhane-4839.html",
         "format": "paperback",
         "isbn13": "978-605-5753-65-8",
         "translation-title": "Փոքրիկ Իշխանը",
@@ -5175,7 +5120,6 @@
         "publication-country": "Italy",
         "year": "2012",
         "translator": "Renzo Bertaccini, Gilberto Casadio",
-        "acquired-from": "https://www.amazon.it/gp/product/886476030X",
         "format": "paperback",
         "isbn13": "978-8864760308",
         "translation-title": "E' prinzipì",
@@ -5199,7 +5143,6 @@
         "translator": "",
         "illustrator": "Buket Topakoğlu",
         "isbn13": "9783861217213",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07",
         "tags": [
           "dual-language"
@@ -5218,7 +5161,6 @@
         "year": "2020",
         "translator": "Jon Fosse",
         "illustrator": "",
-        "acquired-from": "Ruslania",
         "format": "hardcover",
         "isbn13": "9728234002687",
         "translation-title": "",
@@ -5240,7 +5182,6 @@
         "illustrator": "Buket Topakoğlu",
         "isbn13": "9783861217206",
         "translation-title": "",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07",
         "tags": [
           "dual-language"
@@ -5261,7 +5202,6 @@
         "year": "2020",
         "translator": "Нора Галь [Nora Zhal']",
         "illustrator": "",
-        "acquired-from": "Ruslania",
         "format": "hardcover",
         "isbn13": "9785171208516",
         "translation-title": "",
@@ -5285,7 +5225,6 @@
         "year": "2020",
         "translator": "M Virozub",
         "illustrator": "Valeria Dokampio",
-        "acquired-from": "Ruslania",
         "format": "hardcover",
         "isbn13": "9785171177904",
         "translation-title": "",
@@ -5305,7 +5244,6 @@
         "year": "",
         "translator": "",
         "illustrator": "",
-        "acquired-from": "https://www.tamakai-books.de/, https://petit-prince-collection.com/",
         "format": "hardcover",
         "isbn13": "",
         "translation-title": "",
@@ -5314,7 +5252,7 @@
           "dual-language"
         ],
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "quantity": 2
       }
@@ -5327,8 +5265,7 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Mandarian adaptation part x.png",
         "tags": [
           "adaptation"
-        ],
-        "acquired-from": "eBay, liu xing"
+        ]
       }
     },
     {
@@ -5339,8 +5276,7 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Mandarin adaptation part y.png",
         "tags": [
           "adaptation"
-        ],
-        "acquired-from": "eBay, liu xing"
+        ]
       }
     },
     {
@@ -5351,8 +5287,7 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Mandarin adaptation part z.png",
         "tags": [
           "adaptation"
-        ],
-        "acquired-from": "eBay, liu xing"
+        ]
       }
     },
     {
@@ -5370,7 +5305,6 @@
         "illustrator": "Laura Zannoni",
         "isbn13": "9789955228363",
         "translation-title": "",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07"
       }
     },
@@ -5389,7 +5323,6 @@
         "illustrator": "Buket Topakoğlu",
         "isbn13": "9783861217237",
         "translation-title": "",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07",
         "tags": [
           "dual-language"
@@ -5412,7 +5345,6 @@
         "format": "hardcover",
         "isbn13": "9788375175844",
         "translation-title": "",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07"
       }
     },
@@ -5432,7 +5364,6 @@
         "illustrator": "Buket Topakoğlu",
         "isbn13": "9783861217244",
         "translation-title": "",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07",
         "tags": [
           "dual-language"
@@ -5455,7 +5386,6 @@
         "format": "hardcover",
         "isbn13": "9789735056506",
         "translation-title": "",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07"
       }
     },
@@ -5475,7 +5405,6 @@
         "format": "hardcover",
         "isbn13": "9786067887839",
         "translation-title": "",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07"
       }
     },
@@ -5495,7 +5424,6 @@
         "illustrator": "Buket Topakoğlu",
         "isbn13": "9783861217220",
         "translation-title": "",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07",
         "tags": [
           "dual-language"
@@ -5520,7 +5448,6 @@
         "illustrator": "Bimbo Landmann",
         "isbn13": "9789533570181",
         "translation-title": "",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07"
       }
     },
@@ -5531,7 +5458,6 @@
         "language": "Hindi",
         "script": "Hindi, Devanagari",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - छोटा राजकुमार chhote raajakumaar - Hindi.png",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07",
         "language-spoken-in": "India"
       }
@@ -5543,7 +5469,6 @@
         "language": "Kannada",
         "script": "Kannada",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - ಪುಟ್ಟ ರಾಜಕುಮಾರ Putta rajakumara - Kannada.png",
-        "acquired-from": "https://www.tamakai-books.de/",
         "date-added": "2021-07-07",
         "language-spoken-in": "India"
       }
@@ -5563,7 +5488,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Bengali.png",
         "language": "Bengali",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Bengali.png",
-        "acquired-from": "Javier Tejerina (paverius on eBay)",
         "date-added": "Oct 2021",
         "language-spoken-in": "India"
       }
@@ -5667,7 +5591,6 @@
         "isbn13": "978-3-937467-74-0",
         "translator": "Capron, André",
         "year": "2010",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“Le Petit Prince“ in Borain, a variant of the Picardian language, native to the so-called Borinage, a small area in the south-west of the Belgian province of Hainaut (Hennegau) in Wallonia.",
         "tintenfassId": "79"
       }
@@ -5758,7 +5681,6 @@
         "language": "Ukrainian",
         "script": "Cyrillic",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Malenky Princ - Ukrainian.png",
-        "acquired-from": "Javier Tejerina (paverius on eBay)",
         "date-added": "Oct 2021"
       }
     },
@@ -5777,7 +5699,6 @@
         "isbn13": "978-3-937467-37-5",
         "translator": "Bara, Maria; Kahl, Thede",
         "year": "2007",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Something special: for the first time, “The Little Prince“ has been translated into the Aromanian language.",
         "tintenfassId": "44"
       }
@@ -5834,7 +5755,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Dafis, Llinos",
         "year": "2007",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "A faithful translation of the French classic into the Welsh (Cymric) language.",
         "tintenfassId": "45"
       }
@@ -5936,7 +5856,7 @@
         "isbn10": "none",
         "year": "1982",
         "comments": [
-          "Thanks to Jaume!"
+          "Thanks to Jane!"
         ],
         "tags": [
           "creole"
@@ -6003,7 +5923,7 @@
         "isbn13": "9-788409-106271",
         "year": "2019",
         "comments": [
-          "Thanks to Jaume!"
+          "Thanks to Jane!"
         ]
       }
     },
@@ -6020,7 +5940,7 @@
         "isbn13": "978-84-0910-628-8",
         "year": "2019",
         "comments": [
-          "Thanks to Jaume!"
+          "Thanks to Jane!"
         ]
       }
     },
@@ -6078,7 +5998,7 @@
         "isbn13": "9-782951-1-428706",
         "year": "1999",
         "comments": [
-          "Thanks to Jaume!"
+          "Thanks to Jane!"
         ],
         "tags": [
           "creole"
@@ -6123,7 +6043,7 @@
         "year": "2013",
         "language-spoken-in": "France",
         "comments": [
-          "Thanks to Jaume!"
+          "Thanks to Jane!"
         ],
         "tags": [
           "language isolate"
@@ -6143,7 +6063,7 @@
         "isbn13": "978-2-8289-1185-0",
         "year": "2010",
         "comments": [
-          "Thanks to Jaume!"
+          "Thanks to Jane!"
         ],
         "date-added": "2022-02-26"
       }
@@ -6175,7 +6095,6 @@
         ],
         "language": "Albanian",
         "format": "pdf",
-        "acquired-from": "https://bashkiaskrapar.gov.al/wp-content/uploads/2020/03/Princi-i-vogel-Antoine-de-Saint-Exup%C3%A9ry.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6190,7 +6109,6 @@
         ],
         "language": "Bulgarian",
         "format": "pdf",
-        "acquired-from": "http://old.ppslaveikov.com/Roditeli/knigi%20Lqto/anton.sent.ekzuperi-makiat.princ.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6206,7 +6124,6 @@
         ],
         "language": "Bulgarian",
         "format": "pdf",
-        "acquired-from": "https://www.ozone.bg/media/pdfs/55eed57e07810.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6221,7 +6138,6 @@
         ],
         "language": "Croatian",
         "format": "pdf",
-        "acquired-from": "http://os-ivanjareka.hr/wp-content/uploads/2019/10/saint-exupery_mali-prince.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6236,7 +6152,6 @@
         ],
         "language": "Croatian",
         "format": "pdf",
-        "acquired-from": "https://www.hrlektire.com/wp-content/uploads/2018/09/saint_exupery_mali_princ_verzija_2.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6251,7 +6166,6 @@
         ],
         "language": "Dutch",
         "format": "pdf",
-        "acquired-from": "http://users.telenet.be/kattenhotel-t-spinnerke/index_htm_files/De%20Kleine%20Prins.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6266,7 +6180,6 @@
         ],
         "language": "Italian",
         "format": "pdf",
-        "acquired-from": "https://portalebambini.it/wp-content/uploads/2017/11/Il-piccolo-principe.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6282,7 +6195,6 @@
         ],
         "language": "Polish",
         "format": "pdf",
-        "acquired-from": "https://wolnelektury.pl/media/book/pdf/saint-exupery-maly-ksiaze.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6299,7 +6211,6 @@
         ],
         "language": "Russian",
         "format": "pdf",
-        "acquired-from": "https://www.booksite.ru/archiv_new/02_2016/02.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6314,7 +6225,6 @@
         ],
         "language": "Serbian",
         "format": "pdf",
-        "acquired-from": "https://www.vaspitacns.edu.rs/predmet8.php/mali-princ-antoan-de-sent-egziperi.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6331,7 +6241,6 @@
         "language": "Serbian",
         "script": "Cyrillic",
         "format": "pdf",
-        "acquired-from": "https://profesorkamarina.files.wordpress.com/2017/11/d0bcd0b0d0bbd0b8-d0bfd180d0b8d0bdd186.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6346,7 +6255,6 @@
         ],
         "language": "Spanish",
         "format": "pdf",
-        "acquired-from": "http://bibliotecadigital.ilce.edu.mx/Colecciones/ObrasClasicas/_docs/ElPrincipito.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6361,7 +6269,6 @@
         ],
         "language": "Spanish",
         "format": "pdf",
-        "acquired-from": "https://www.descubrelima.pe/wp-content/uploads/2020/03/EL-PRINCIPITO.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6376,7 +6283,6 @@
         ],
         "language": "Spanish",
         "format": "pdf",
-        "acquired-from": "https://www.imprentanacional.go.cr/editorialdigital/libros/literatura%20infantil/el_principito_edincr.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6391,7 +6297,6 @@
         ],
         "language": "Spanish",
         "format": "pdf",
-        "acquired-from": "https://planetafacil.plenainclusion.org/wp-content/uploads/2019/07/el_principito_lf_1.0.pdf",
         "date-added": "2022-02-22"
       }
     },
@@ -6432,8 +6337,7 @@
         ],
         "search-words": "aranes",
         "language": "Aranés",
-        "format": "ibooks (audio)",
-        "acquired-from": "zònaÒC - https://www.zonaoc.com/producte/eth-petit-prince, email: hola@institutaranes.com"
+        "format": "ibooks (audio)"
       }
     },
     {
@@ -6451,8 +6355,7 @@
         "tags": [
           "constructed language",
           "auxiliary language"
-        ],
-        "acquired-from": "https://volapuk.temerov.org/Volap%C3%BCkanef/vol/n%C3%BCneds/Bukem/Ralph%20Midgley/Plin_smalik.doc"
+        ]
       }
     },
     {
@@ -6484,7 +6387,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Voß, Christian",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into “mäkelbörgsch Platt“, the Low German dialect spoken in the federal state of Mecklenburg-Vorpommern.",
         "tintenfassId": "351"
       }
@@ -6515,7 +6417,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Herrwegen, Alice ",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "New translation from the French original into the Cologne dialect.",
         "tintenfassId": "365"
       }
@@ -6534,7 +6435,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Arguella, René Zúniga; Parkins, Kheomara Cunningham",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the clasic into “Kryol Limon“, an English-based Creole language spoken in the province of “Limón“ along the Caribbean coast of Costa Rica.",
         "tintenfassId": "369",
         "tags": [
@@ -6556,7 +6456,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Mergel, Manfred",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the Swabian dialect spoken in Württemberg.",
         "tintenfassId": "363"
       }
@@ -6587,7 +6486,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Takala Fololiano Sui; Iva Sosefo; Vakamua Soane Manuka; Musulamu Palatina; Vaitulukina Selafina; Ikasa Alefeleto",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into Futunian (“Fakafutuna”), a Polynesian language spoken by about 6000 speakers in the Pacific islands of Wallis & Futuna and New Caledonia.",
         "tintenfassId": "373"
       }
@@ -6621,7 +6519,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Contarin-Penneroux, Madelaine / Quint, Nicolas",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers in den Dialekt von Nouzerines, gesprochen im französischen Croissant",
         "tintenfassId": "401",
         "owned": "true"
@@ -6641,7 +6538,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Moutet, Henri",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the dialect of Châtel-Montagne in the French department “Allier“ in the Massif Central. Linguistically, this variety is located between the “langues d’oïl“ and the “langues d’oc“.",
         "tintenfassId": "384"
       }
@@ -6660,7 +6556,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Larose, Pierre",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into “Castro-vicecontamlien”, the dialect of La Châtre Langlin in the French department of Indre. Linguistically, this variety is located between the “langues d’oïl“ and the “langues d’oc“.",
         "tintenfassId": "357"
       }
@@ -6706,7 +6601,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Peeters, Christian; Missaleiks, Hrothja",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the world classic “Le Petit Prince” into Gothic, the extinct East Germanic language of the 4th century.",
         "tintenfassId": "385",
         "script": "Gothic"
@@ -6756,7 +6650,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Izutsu, Katsunobu; Yousuke, Kosaka",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers in die Ainu-Sprache. Ainu ist eine isolierte Sprache, die nur noch von wenigen Angehörigen des Ainu-Volkes im Norden Japans gesprochen wird.",
         "tintenfassId": "397"
       }
@@ -6775,7 +6668,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Sobantsev, Gennady",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into Mari, a Finno-Ugric language, one of the official languages in the Russian Republic of Mari north of the Volga.",
         "tintenfassId": "367",
         "script": "cyrillic"
@@ -6795,7 +6687,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Tozhilovna, Nina",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into Buryat, a Mongolian language spoken in the Republic of Buryatia in Russia, in China and in Mongolia.",
         "tintenfassId": "363",
         "script": "cyrillic",
@@ -6816,7 +6707,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Shim Jaehong",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "A translation into the Jeollabuk-do dialect of the Korean language spoken in the North Jeolla Province of South Korea by about two million speakers.",
         "tintenfassId": "374",
         "script": "korean"
@@ -6835,7 +6725,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "CONDINA, GALINA",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the Mansi language.",
         "tintenfassId": "394",
         "script": "cyrillic",
@@ -6856,7 +6745,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Uchevatkin, Alexander",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into Erzya, a Finno-Ugric language native to the Russian Republic of Mordovia.",
         "tintenfassId": "352",
         "script": "cyrillic",
@@ -6877,7 +6765,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "ZAKHAROVA, LEVINA MARIA",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the Moksha language.",
         "tintenfassId": "393",
         "script": "cyrillic",
@@ -6898,7 +6785,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Bazhenova, Olga",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into Komi, a Finno-Ugric (Permian) language spoken in the Komi Republic of Russia.",
         "tintenfassId": "358",
         "script": "cyrillic",
@@ -6915,7 +6801,6 @@
         "year": "2017",
         "isbn10": "4327452785",
         "isbn13": "978-4327452780",
-        "acquired-from": "https://www.amazon.co.jp/gp/product/4904575873/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&psc=1",
         "date-added": "June 2022"
       }
     },
@@ -6930,7 +6815,6 @@
         "year": "2021",
         "isbn10": "4904575873",
         "isbn13": "978-4904575871",
-        "acquired-from": "https://www.amazon.co.jp/gp/product/4904575873/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&psc=1",
         "date-added": "June 2022"
       }
     },
@@ -6949,7 +6833,6 @@
         "publisher": "Institute for Management Studies, Thimphu, Bhutan",
         "year": "2014",
         "isbn13": "9789993679912",
-        "acquired-from": "https://hi.usa1lib.org/book/19188915/7ab9ec",
         "date-added": "June 2022",
         "format": "pdf"
       }
@@ -6974,7 +6857,6 @@
         ],
         "publication-location": "Santiago de Chile",
         "date-added": "August 2022",
-        "acquired-from": "ediciones.llufkentue@gmail.com",
         "quantity": 3,
         "language-spoken-in": "Chile",
         "lpid": "PP-4800"
@@ -6992,7 +6874,6 @@
         "language-spoken-in": "northwestern Venezuela and northeastern Colombia on the Guajira Peninsula",
         "format": "pdf",
         "search-words": "purinsipechonkai",
-        "acquired-from": "https://www.academia.edu/37583043/P%C3%BCrinsipechonkai",
         "translator": "José Alvarez ",
         "year": "2016",
         "publisher": "Milagros Rosales",
@@ -7129,7 +7010,6 @@
       "littlePrinceItem": {
         "title": "tahtahoki' - The Little Prince in Saisiya (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-tahtahoki'-\u8cfd\u590f\u8a9e(\u5c0f\u738b\u5b50)-\u8cfd\u590f.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-tahtahoki'-\u8cfd\u590f\u8a9e(\u5c0f\u738b\u5b50)-\u8cfd\u590f.png",
@@ -7149,7 +7029,6 @@
       "littlePrinceItem": {
         "title": "sunis na qungti - The Little Prince in Kavalan (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-sunis-na-qungti-\u5676\u746a\u862d\u8a9e(\u5c0f\u738b\u5b50)-\u5676\u746a\u862d.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-sunis-na-qungti-\u5676\u746a\u862d\u8a9e(\u5c0f\u738b\u5b50)-\u5676\u746a\u862d.png",
@@ -7169,7 +7048,6 @@
       "littlePrinceItem": {
         "title": "Si.likyatao - The Little Prince in Masami (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-Si.likyatao-\u96c5\u7f8e\u8a9e(\u5c0f\u738b\u5b50)-\u96c5\u7f8e.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-Si.likyatao-\u96c5\u7f8e\u8a9e(\u5c0f\u738b\u5b50)-\u96c5\u7f8e.png",
@@ -7189,7 +7067,6 @@
       "littlePrinceItem": {
         "title": "oko no icangaya - The Little Prince in Zou (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-oko-no-icangaya-little-prince-oko-no-icangaya-\u9112\u8a9e(\u5c0f\u738b\u5b50)-\u9112.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-oko-no-icangaya-little-prince-oko-no-icangaya-\u9112\u8a9e(\u5c0f\u738b\u5b50)-\u9112.png",
@@ -7209,7 +7086,6 @@
       "littlePrinceItem": {
         "title": "tueape ki talialaalay - The Little Prince in Rukai (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-tueape-ki-talialaalay-\u9b6f\u51f1\u8a9e(\u5c0f\u738b\u5b50)-\u9b6f\u51f1.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-tueape-ki-talialaalay-\u9b6f\u51f1\u8a9e(\u5c0f\u738b\u5b50)-\u9b6f\u51f1.png",
@@ -7229,7 +7105,6 @@
       "littlePrinceItem": {
         "title": "wawa no hongti - The Little Prince in Amis (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-wawa-no-hongti-\u963f\u7f8e\u8a9e(\u5c0f\u738b\u5b50)-\u963f\u7f8e.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-wawa-no-hongti-\u963f\u7f8e\u8a9e(\u5c0f\u738b\u5b50)-\u963f\u7f8e.png",
@@ -7249,7 +7124,6 @@
       "littlePrinceItem": {
         "title": "sasbinaz ikit - The Little Prince in Bunun (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-sasbinaz-ikit-\u5e03\u8fb2\u8a9e(\u5c0f\u738b\u5b50)-\u5e03\u8fb2.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-sasbinaz-ikit-\u5e03\u8fb2\u8a9e(\u5c0f\u738b\u5b50)-\u5e03\u8fb2.png",
@@ -7269,7 +7143,6 @@
       "littlePrinceItem": {
         "title": "aljak na mamazangiljan - The Little Prince in Paiwan (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-aljak-na-mamazangiljan-\u6392\u7063\u8a9e(\u5c0f\u738b\u5b50)-\u6392\u7063.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-aljak-na-mamazangiljan-\u6392\u7063\u8a9e(\u5c0f\u738b\u5b50)-\u6392\u7063.png",
@@ -7289,7 +7162,6 @@
       "littlePrinceItem": {
         "title": "yawan na walrak - The Little Prince in Benan (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-yawan-na-walrak-\u5351\u5357\u8a9e(\u5c0f\u738b\u5b50)-\u5351\u5357.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-yawan-na-walrak-\u5351\u5357\u8a9e(\u5c0f\u738b\u5b50)-\u5351\u5357.png",
@@ -7309,7 +7181,6 @@
       "littlePrinceItem": {
         "title": "Syaw wangc - The Little Prince in Atayal (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-Syaw-wangc-\u6cf0\u96c5\u8a9e(\u5c0f\u738b\u5b50)-\u6cf0\u96c5.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-Syaw-wangc-\u6cf0\u96c5\u8a9e(\u5c0f\u738b\u5b50)-\u6cf0\u96c5.png",
@@ -7329,7 +7200,6 @@
       "littlePrinceItem": {
         "title": "Syaw Wang Ce - The Little Prince in Sakiriya (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-Syaw-Wang-Ce-\u6492\u5947\u840a\u96c5\u8a9e(\u5c0f\u738b\u5b50)-\u6492\u5947\u840a\u96c5.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-Syaw-Wang-Ce-\u6492\u5947\u840a\u96c5\u8a9e(\u5c0f\u738b\u5b50)-\u6492\u5947\u840a\u96c5.png",
@@ -7349,7 +7219,6 @@
       "littlePrinceItem": {
         "title": "mamaini kapitan\u0289 hlahlusa - The Little Prince in La Aluwa (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-mamaini-kapitan\u0289-hlahlusa-\u62c9\u963f\u9b6f\u54c7\u8a9e(\u5c0f\u738b\u5b50)-\u62c9\u963f\u9b6f\u54c7.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-mamaini-kapitan\u0289-hlahlusa-\u62c9\u963f\u9b6f\u54c7\u8a9e(\u5c0f\u738b\u5b50)-\u62c9\u963f\u9b6f\u54c7.png",
@@ -7369,7 +7238,6 @@
       "littlePrinceItem": {
         "title": "manu Ra'ani - The Little Prince in Kanakanafu (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-manu-Ra'ani-\u5361\u90a3\u5361\u90a3\u5bcc\u8a9e(\u5c0f\u738b\u5b50)-\u5361\u90a3\u5361\u90a3\u5bcc.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-manu-Ra'ani-\u5361\u90a3\u5361\u90a3\u5bcc\u8a9e(\u5c0f\u738b\u5b50)-\u5361\u90a3\u5361\u90a3\u5bcc.png",
@@ -7389,7 +7257,6 @@
       "littlePrinceItem": {
         "title": "laqi thowlang - The Little Prince in Taroko (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-laqi-thowlang-\u592a\u9b6f\u95a3\u8a9e(\u5c0f\u738b\u5b50)-\u592a\u9b6f\u95a3.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-laqi-thowlang-\u592a\u9b6f\u95a3\u8a9e(\u5c0f\u738b\u5b50)-\u592a\u9b6f\u95a3.png",
@@ -7409,7 +7276,6 @@
       "littlePrinceItem": {
         "title": "Laqi biciq kowang - The Little Prince in Seediq (eBook)",
         "language-spoken-in": "Taiwan",
-        "acquired-from": "http://ebook.ilrdc.tw/book/104/",
         "publisher": "ILRDC - Indigenous Language Research and Development Center",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-Laqi-biciq-kowang-\u8cfd\u5fb7\u514b\u8a9e(\u5c0f\u738b\u5b50)-\u8cfd\u5fb7\u514b.png",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-Laqi-biciq-kowang-\u8cfd\u5fb7\u514b\u8a9e(\u5c0f\u738b\u5b50)-\u8cfd\u5fb7\u514b.png",
@@ -7428,7 +7294,6 @@
     {
       "littlePrinceItem": {
         "title": "Talk Taiwanese Mandarin with Abby: The Little Prince in Traditional Chinese with Pinyin (eBook)",
-        "acquired-from": "Talk Taiwanese Mandarin with Abby - https://talktaiwanesemandarin.com/",
         "script": "Traditional Chinese, Pinyin",
         "date-added": "2022-08-08",
         "comments": [
@@ -7450,7 +7315,6 @@
     {
       "littlePrinceItem": {
         "title": "Talk Taiwanese Mandarin with Abby: The Little Prince in Simplified Chinese with Pinyin (eBook)",
-        "acquired-from": "Talk Taiwanese Mandarin with Abby - https://talktaiwanesemandarin.com/",
         "script": "Simplified Chinese, Pinyin",
         "date-added": "2022-08-08",
         "comments": [
@@ -7472,7 +7336,6 @@
     {
       "littlePrinceItem": {
         "title": "Talk Taiwanese Mandarin with Abby: The Little Prince in Traditional Chinese with Bopomofo (eBook)",
-        "acquired-from": "Talk Taiwanese Mandarin with Abby - https://talktaiwanesemandarin.com/",
         "script": "Traditional Chinese, Bopomofo (Zhuyin fuhao)",
         "date-added": "2022-08-08",
         "comments": [
@@ -7494,7 +7357,6 @@
     {
       "littlePrinceItem": {
         "title": "Talk Taiwanese Mandarin with Abby, Audiobook",
-        "acquired-from": "Talk Taiwanese Mandarin with Abby - https://talktaiwanesemandarin.com/",
         "date-added": "2022-08-08",
         "comments": [
           "I paid for this"
@@ -7539,7 +7401,6 @@
         "date-published": "2002",
         "publisher": "Errekaldeko Lagun Artea Kultur Taldea",
         "publication-location": "Bilbao",
-        "acquired-from": "https://www.euskerazaleak.biz/PDF/idazleak/Benito%20Otazua/Liburuak/PRINZIPITO.pdf",
         "year": "2002",
         "translator": "Benito Otazua"
       }
@@ -7553,8 +7414,7 @@
           "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/Antoine-De-Saint-Exupe\u0301ry-El-principito.pdf"
         ],
         "language": "Spanish",
-        "format": "pdf",
-        "acquired-from": "http://web.seducoahuila.gob.mx/biblioweb/upload/Antoine%20De%20Saint-Exup%C3%A9ry%20-%20El%20principito.pdf"
+        "format": "pdf"
       }
     },
     {
@@ -7571,7 +7431,6 @@
         ],
         "language": "Berber Kabyle, Tamasheq",
         "format": "pdf, mobi, epub (eBook)",
-        "acquired-from": "https://archive.org/details/lepetitprinceenkabyle",
         "date-added": "Sept 17, 2022",
         "language-spoken-in": "North-Western Africa"
       }
@@ -7593,7 +7452,6 @@
           "constructed language"
         ],
         "translator": "Thomas Schmidt",
-        "acquired-from": "https://occidental-lang.com/LiLittPrince/print.html",
         "date-added": "Sept 18, 2022"
       }
     },
@@ -7945,7 +7803,6 @@
         "comments": [
           "Signed by the translator"
         ],
-        "acquired-from": "Javier Tejerina (paverius on eBay)",
         "date-added": "Jan 2021",
         "language-spoken-in": "Dagestan, North Ossetia and Chechen republics of the Russian Federation"
       }
@@ -8719,7 +8576,6 @@
         "translator": "Alicia Sisso Raz",
         "year": "2022",
         "date-added": "Jan 12, 2023",
-        "acquired-from": "https://desdetuma.wixsite.com/libros/shop",
         "language-spoken-in": "the Moroccan cities of Tétouan, Tangier, Asilah, Larache, Chefchaouen, Ksar el-Kebir, and the Spanish towns of Ceuta and Melilla",
         "quantity": 5
       }
@@ -8737,7 +8593,7 @@
         "translator": "Jony Odochao",
         "year": "2019",
         "comments": [
-          "With many thanks to Supoj Lokunsombat"
+          "With many thanks to Bhanruk"
         ],
         "date-added": "Jan 12, 2023",
         "isbn13": "978-616-478-514-4",
@@ -8755,7 +8611,7 @@
         "translator": "Wiluck Sripasang",
         "year": "2018",
         "comments": [
-          "With many thanks to Supoj Lokunsombat"
+          "With many thanks to Bhanruk"
         ],
         "date-added": "Jan 12, 2023",
         "language-spoken-in": "Northern Thailand",
@@ -8789,7 +8645,6 @@
           "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/O-PRINCIPIN\u0303O.pdf"
         ],
         "language": "Gallego",
-        "acquired-from": "https://drive.google.com/file/d/0BwnIiu1bE7GZRXBFUURXTTZSM2c/edit?resourcekey=0-IiYKZ0veap-zPLNRRvy0vA",
         "format": "pdf"
       }
     },
@@ -8805,9 +8660,8 @@
         "publisher": "Institute for Management Studies",
         "publication-location": "Thimphu",
         "translator": "Dr. Tandin Dorji & Phurba",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -8827,9 +8681,8 @@
         "tags": [
           "slang"
         ],
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -8846,9 +8699,8 @@
         "tags": [
           "slang"
         ],
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "quantity": 6
       }
@@ -8863,9 +8715,8 @@
         "publisher": "Fondation JMP pour le Petit Prince",
         "publication-location": "Lausanne",
         "translator": "Martin Ptasiński",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "tags": [
           "constructed language",
@@ -8886,9 +8737,8 @@
         "publication-location": "Istanbul",
         "translator": "Nebahat Yücel",
         "illustrator": "Burak Daniș (cover illustration)",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -8904,9 +8754,8 @@
         "publication-location": "Kingstown",
         "translator": "Paula Prescod",
         "language-spoken-in": "Saint Vincent and the Grenadines",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -8921,9 +8770,8 @@
         "publisher": "Alianza Francesa de Lima",
         "publication-location": "Lima, Peru",
         "translator": "Jeiser Suárez Maynas",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "language-spoken-in": "primarily Peru and Brazil, South America"
       }
@@ -8941,9 +8789,8 @@
         "publication-location": "Mexico",
         "language-spoken-in": "Mexico",
         "translator": "Pedro Pérez Luna",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -8959,9 +8806,8 @@
         "publication-location": "Ankara",
         "translator": "Manolya Tufan Eriș",
         "illustrator": "Sevda Nur Demirci, Gül Ezgi Karaman (cover design), Ceyda Çakici Baș (page design)",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -8974,9 +8820,8 @@
         "publication-location": "Arequipa, Peru",
         "publisher": "Ediciones El Lector",
         "year": "2021",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -8996,9 +8841,8 @@
         "tags": [
           "slang"
         ],
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -9015,9 +8859,8 @@
         "publisher": "Kiblat Buku Utama",
         "publication-location": "Bandung",
         "translator": "Syauqi Ahmad Zulfauzi Stya Lacksana",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "tags": [
           "dual-script"
@@ -9036,9 +8879,8 @@
         "publication-location": "Istanbul",
         "translator": "Seyidxan Kurij",
         "illustrator": "Naze Baweri",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -9053,9 +8895,8 @@
         "year": "2019",
         "publisher": "Penerbit PT. Sekali Bali",
         "publication-location": "Jakarta",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "script": "Balinese and latin (dual-script)"
       }
@@ -9072,9 +8913,8 @@
         "publisher": "Supoj & Wanida",
         "publication-location": "Surin",
         "translator": "Adsadang Chomdee & Direk Hongthong",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -9089,9 +8929,8 @@
         "publisher": "Moai Editions",
         "publication-location": "Rapa Nui (Isla de Pascua, Easter Island), Chile",
         "translator": "Maria Eugenia Tuki Pakarati",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -9107,9 +8946,8 @@
         "publisher": "Editorial Fray Bartolomé de Las Casas, A.C.",
         "publication-location": "San Cristóbal de Las Casas",
         "translator": "Hugo Héctor Vázquez López",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -9124,9 +8962,8 @@
         "translator": "Bakitbek Junusaliev",
         "year": "2021",
         "isbn13": "978-9967-480-57-5",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -9141,9 +8978,8 @@
         "publisher": "Media Holding Yakutia",
         "publication-location": "Yakutsk",
         "translator": "Elena Sleptsova-Kuosunnakh",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -9159,9 +8995,8 @@
         "publisher": "Cuatro Hojas",
         "publication-location": "Madrid",
         "translator": "Antòniu Garríu Correas",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -9340,8 +9175,7 @@
         "translator": "Josy Braun",
         "isbn10": "2879622638",
         "isbn13": "978-2-87962-263-7",
-        "date-added": "2023-01-03",
-        "acquired-from": "Olé tus libros / https://principitoenidiomas.com"
+        "date-added": "2023-01-03"
       }
     },
     {
@@ -9352,8 +9186,7 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - El Principino - Bresciano.png",
         "translator": "Dario Piva, Elena Campanelli",
         "publisher": "Papero Editore, Piacenza",
-        "date-added": "2023-01-03",
-        "acquired-from": "Olé tus libros / https://principitoenidiomas.com"
+        "date-added": "2023-01-03"
       }
     },
     {
@@ -9366,8 +9199,7 @@
         "publisher": "Editores Mexicanos Unidos, S.A. - https://editoresmexicanosunidos.com",
         "year": "2022",
         "isbn13": "978-607-14-3727-3",
-        "date-added": "2023-01-03",
-        "acquired-from": "Olé tus libros / https://principitoenidiomas.com"
+        "date-added": "2023-01-03"
       }
     },
     {
@@ -9381,8 +9213,7 @@
         "translator": "Mia Pervan",
         "year": "2000",
         "isbn13": "9789530603820",
-        "date-added": "2023-01-03",
-        "acquired-from": "Olé tus libros / https://principitoenidiomas.com"
+        "date-added": "2023-01-03"
       }
     },
     {
@@ -9410,8 +9241,7 @@
         "language": "Nepali",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Nepali 33.png",
         "isbn13": "978-9937-711-11-1",
-        "date-added": "2023-01-03",
-        "acquired-from": "Olé tus libros / https://principitoenidiomas.com"
+        "date-added": "2023-01-03"
       }
     },
     {
@@ -9459,7 +9289,6 @@
         "translator": "Александр А. Канчуга [Alexander A. Kanchuga]",
         "editor": "Toshiro Tsumagari",
         "publisher": "Graduate School of Letters, Department of Philological Research, Hokkaido University, Japan",
-        "acquired-from": "Hokkaido University Library. https://eprints.lib.hokudai.ac.jp/dspace/handle/2115/56901",
         "comments": [
           "Assembled from several PDFs downloaded from source"
         ],
@@ -9482,7 +9311,6 @@
         "editor": "Yoshiko Yamada",
         "supervisor": "Toshiro Tsumagari",
         "publisher": "Graduate School of Letters, Department of Philological Research, Hokkaido University, Japan",
-        "acquired-from": "Hokkaido University Library. https://eprints.lib.hokudai.ac.jp/dspace/handle/2115/62998",
         "comments": [
           "Assembled from several PDFs downloaded from source"
         ],
@@ -9497,9 +9325,8 @@
         "language-synonyms": "Yakuba, Yacouba, Yakubasa, Gio, Gyo, Gio-Dan, Da",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Eastern Dan.jpeg",
         "language-spoken-in": "Liberia, Ivory Coast, Africa",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-01-24"
       }
@@ -9513,9 +9340,8 @@
         "tags": [
           "multi-language"
         ],
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-01-24"
       }
@@ -9526,9 +9352,8 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Igikomangoma Gito - Kinyarwanda.jpeg",
         "language": "Ikinyarwanda, Kinyarwanda",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Igikomangoma Gito - Kinyarwanda.jpeg",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-01-24",
         "language-spoken-in": "Rwanda, Africa"
@@ -9540,9 +9365,8 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Igl Prenzi Pintg - Romansch Sutsilvan.jpeg",
         "language": "Romansch, Sutsilvan",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Igl Prenzi Pintg - Romansch Sutsilvan.jpeg",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-01-24"
       }
@@ -9553,9 +9377,8 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Il Pitschen Prinz - Romansch Putera.jpeg",
         "language": "Romansch, Puter",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Il Pitschen Prinz - Romansch Putera.jpeg",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-01-24"
       }
@@ -9573,9 +9396,8 @@
         "isbn13": "978-953-7176-28-0",
         "language-spoken-in": "Northeastern & Central Istria, Croatia",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Minji kraljić - Chakavian.jpeg",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-01-24"
       }
@@ -9586,9 +9408,8 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Pangeran Alit - Javanese.jpeg",
         "language": "Javanese",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Pangeran Alit - Javanese.jpeg",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-01-24"
       }
@@ -9599,9 +9420,8 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Thai Sukhothai.jpeg",
         "language": "Thai, Sukhothai script",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Thai Sukhothai.jpeg",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "script": "Modern Thai and Sukhothai",
         "date-added": "2023-01-24",
@@ -9622,7 +9442,7 @@
         "publication-country": "Tunisia",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Arabic, Tunisia.png",
         "comments": [
-          "Thanks to Javier Tejerina"
+          "Thanks to Roberto"
         ],
         "date-added": "2023-01-27",
         "publisher": "Pop Libris",
@@ -9639,7 +9459,7 @@
         "script": "Arabic",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Azeri, Persian script.png",
         "comments": [
-          "Thanks to Javier Tejerina"
+          "Thanks to Roberto"
         ],
         "date-added": "2023-01-27",
         "publication-country": "Iran",
@@ -9654,7 +9474,7 @@
         "language": "Bribri",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Bulu' alà - Bribri.png",
         "comments": [
-          "Thanks to Javier Tejerina"
+          "Thanks to Roberto"
         ],
         "date-added": "2023-01-27",
         "translator": "Franklin Morales López",
@@ -9670,7 +9490,7 @@
         "language": "Buryat",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Edir Khaan Tayja - Buryat.png",
         "comments": [
-          "Thanks to Javier Tejerina"
+          "Thanks to Roberto"
         ],
         "date-added": "2023-01-27",
         "publisher": "Edition Tintenfaß",
@@ -9686,7 +9506,7 @@
         "language": "Occitan Gascon from Béarn",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Lou Princetoû - Occitan Gascon from Béarn.png",
         "comments": [
-          "Thanks to Javier Tejerina"
+          "Thanks to Roberto"
         ],
         "publisher": "Institut Béarnais & Gascon",
         "publication-location": "Pau, France",
@@ -9703,7 +9523,7 @@
         "language": "Interslavic",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Maly Princ - Interslavic 1.png",
         "comments": [
-          "Thanks to Javier Tejerina"
+          "Thanks to Roberto"
         ],
         "tags": [
           "constructed language",
@@ -9727,7 +9547,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Binder, Wolfgang",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers in die niederdeutsche Varietät \"Hamborger Platt\", u.a. bekannt aus dem Ohnsorg-Theater",
         "tintenfassId": "390",
         "date-added": "2022-03-01"
@@ -9746,7 +9565,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Press, Hartmut ",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers ins Fränkische",
         "tintenfassId": "400",
         "date-added": "2022-03-01"
@@ -9766,7 +9584,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Thum, Rolf",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into “Ungordäitsch“, the Middle Bavarian dialect, as it was and still is spoken in Hungary in Budakeszi (Wudigess) and the districts of Budapest in the XI and XII districts (among others Zugliget, Auwinkel and Jánoshegy, Johannesberg).",
         "tintenfassId": "386",
         "date-added": "2022-03-01"
@@ -9785,7 +9602,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Fröhlich, Christian",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers ins Berlinische.",
         "tintenfassId": "402",
         "date-added": "2022-03-01"
@@ -9818,7 +9634,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Floris, Romina",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into Istrian, a Romance language native to the Istrian peninsula in Croatia.",
         "tintenfassId": "359",
         "date-added": "2022-03-01"
@@ -9838,7 +9653,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Barbier, Pierre",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into “Allousien“, the dialect of Alloue in the French department “Charente“ in the Massif Central. Linguistically, this variety is located between the “langues d’oïl“ and the “langues d’oc“.",
         "tintenfassId": "361",
         "date-added": "2022-03-01"
@@ -9856,7 +9670,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Ducluzeaud, Serge; Quint, Nicolas",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers in den Dialekt von Saint-Front et Valence (Charente) im französischen Croissant, einer Region nördlich des Massif Central.",
         "tintenfassId": "396",
         "date-added": "2022-03-01"
@@ -9876,7 +9689,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Pradeau, Guy",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into “Nothois“, the dialect of the small village of Boscavillot near the town of Noth in the French department “Creuze“ in the Massif Central. Linguistically, this variety is located between the “langues d’oïl“ and the “langues d’oc“.",
         "tintenfassId": "366",
         "owned": "true"
@@ -9896,7 +9708,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Yvernault, Èdith",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into “Archignat“ in the French department “Allier“ in the Massif Central. Linguistically, this variety is located between the “langues d’oil“ and the “langues d’oc“.",
         "tintenfassId": "370",
         "date-added": "2022-03-01"
@@ -9916,7 +9727,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Brunet, Pierre; Quint, Nicolas",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the dialect of Celle-Dunoise",
         "tintenfassId": "393",
         "date-added": "2022-03-01"
@@ -9936,7 +9746,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Dubac, Gerard",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the dialect of Saint-Pierre-le-Bost in the French department “Creuse“ in the Massif Central. Linguistically, this variety is located between the “langues d’oïl“ and the “langues d’oc“.",
         "tintenfassId": "372",
         "date-added": "2022-03-01"
@@ -9953,7 +9762,6 @@
         "publication-location": "Neckarsteinach",
         "publisher": "Edition Tintenfaß",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Der Klassiker LE PETIT PRINCE, mit dem französischen Originaltext, neu illustriert nach Art der Zentangle",
         "tintenfassId": "403",
         "date-added": "2022-03-01"
@@ -9973,7 +9781,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Paletti, Silvane; Pila, Malinke",
         "year": "2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into “Po näs“ (Resiano), a South Slavic language related to Slovenian and spoken in the Friuli-Venezia Giulia region of northern Italy, province of Udine.",
         "tintenfassId": "371",
         "date-added": "2022-03-01"
@@ -9993,7 +9800,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Zhalovsky, Anatoly",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers ins Ukrainische in einer zweisprachig ukrainisch-deutschen Ausgabe",
         "tintenfassId": "400",
         "date-added": "2022-03-01"
@@ -10012,7 +9818,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Zhalovsky, Anatoly",
         "year": "2022",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers ins Ukr1ainische in einer zweisprachig ukrainisch-französischen Ausgabe",
         "tintenfassId": "404",
         "date-added": "2022-03-01"
@@ -10025,9 +9830,8 @@
         "language": "Hiligaynon, Ilonggo, Binisaya, Bisaya nga Hiniligaynon, Inilonggo",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Ang Gamay nga Prinsipe - Hiligaynon, Ilonggo, Binisaya, Bisaya nga Hiniligaynon, Inilonggo.jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "isbn13": "978-2-970-1584-3-1",
         "year": "2022",
@@ -10045,9 +9849,8 @@
         "language": "Sarnami Hindustani (Suriname)",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Chottá Rádjkoemár - Sarnami Hindustani .jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "isbn13": "978-2-9701584-1-7",
         "year": "2022",
@@ -10064,9 +9867,8 @@
         "language": "Uzbek",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Kichkina Shakzoda - Uzbek 3.jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "publisher": "siz izlagan kitob, Adabiyot uchqunlari",
         "isbn13": "978-9943-5285-4-3",
@@ -10082,9 +9884,8 @@
         "language": "Uzbek",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Kichkina shahzoda - Uzbek 4.jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "publisher": "Yoshlar matbuoti",
         "publication-location": "Tashkent",
@@ -10101,9 +9902,8 @@
         "language": "Italian, Monte Compatri dialect",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Lu Pringipe ciucu -  Monte Compatri dialect.jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "isbn13": "979-12-80402-23-3",
         "year": "2022",
@@ -10120,9 +9920,8 @@
         "language": "Italian - Foligno",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Lu Pringipe fandìllu - Foligno.jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "isbn13": "978-88-942662-4-5",
         "year": "2022",
@@ -10139,9 +9938,8 @@
         "language": "Interslavic, Medžuslovjansky / Меджусловјанскы",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Maly Princ - Interslavic Cyriliic.jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "year": "2021",
         "publisher": "Fondation JMP pour le Petit Prince",
@@ -10156,9 +9954,8 @@
         "language": "Udege, Udegei",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Nitsa Printse - Udegei.jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "year": "2009",
         "publisher": "Graduate School of Letters",
@@ -10174,9 +9971,8 @@
         "language": "Uilta",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Nuchike Prinsi - Uilta.jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "year": 2016,
         "publisher": "Graduate School of Letters",
@@ -10193,9 +9989,8 @@
         "language": "Dutch and Latin",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Principulus - Dutch and Latin.jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "isbn13": "978-90-6100-765-4",
         "year": "2022",
@@ -10212,9 +10007,8 @@
         "language": "Malay",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Putera Kecil - Malay.jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "isbn13": "978-967-18976-7-6",
         "year": "2021",
@@ -10231,9 +10025,8 @@
         "language": "Rajasthani",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Rajasthani.jpeg",
         "date-added": "2023-04-21",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "year": "2013",
         "publisher": "Neelam Prakashan",
@@ -10249,9 +10042,8 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Thai Gold.jpeg",
         "language": "Thai",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Thai Gold.jpeg",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "isbn13": "978-616-93674-6-8",
         "year": "2021",
@@ -10268,9 +10060,8 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - ul principìn - Canegratese.jpeg",
         "language": "Italian - Canegratese dialect",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - ul principìn - Canegratese.jpeg",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "isbn13": "978-88-3195-426-6",
         "year": "2022",
@@ -10303,7 +10094,6 @@
         "language": "Carinthien, Karntnarisch",
         "year": "2002",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Da klaane Prinz - Kartntnarisch.jpeg",
-        "acquired-from": "OleTusLibros / principitoenidiomas.com",
         "date-added": "2023-05-01",
         "publisher": "Verlag M. Naumann",
         "publication-location": "Hanau",
@@ -10316,7 +10106,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Da kloa Prinz - Boarisch.jpeg",
         "language": "Bavarian, Boarisch",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Da kloa Prinz - Boarisch.jpeg",
-        "acquired-from": "OleTusLibros / principitoenidiomas.com",
         "date-added": "2023-05-01",
         "publisher": "Verlag M. Naumann",
         "publication-location": "Hanau",
@@ -10332,7 +10121,6 @@
         "language": "English and Arabic",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - English and Arabic.jpeg",
         "publisher": "Dar Al-Bihar",
-        "acquired-from": "OleTusLibros / principitoenidiomas.com",
         "date-added": "2023-05-01",
         "format": "paperback, English and Arabic side-by-side",
         "isbn13": "9789953751276"
@@ -10344,7 +10132,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - For Koreans learning Spanish.jpeg",
         "language": "Spanish and Korean, with translations of Spanish words into Korean",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - For Koreans learning Spanish.jpeg",
-        "acquired-from": "OleTusLibros / principitoenidiomas.com",
         "date-added": "2023-05-01",
         "format": "paperback, French and Korean on facing pages",
         "isbn13": "978-89-7318-334-0",
@@ -10359,7 +10146,6 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - French and Arabic.jpeg",
         "publisher": "Dar Al-Bihar",
         "format": "paperback, French and Arabic side-by-side",
-        "acquired-from": "OleTusLibros / principitoenidiomas.com",
         "date-added": "2023-05-01",
         "isbn13": "9789953751238"
       }
@@ -10371,7 +10157,6 @@
         "language": "English and Arabic",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - English and Arabic, back cover.jpeg",
         "publisher": "Dar Al-Bihar",
-        "acquired-from": "OleTusLibros / principitoenidiomas.com",
         "date-added": "2023-05-01",
         "format": "paperback, English and Arabic side-by-side",
         "isbn13": "9789953751276"
@@ -10383,7 +10168,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - French and Arabic, back cover.jpeg",
         "language": "French and Arabic",
         "format": "paperback, French and Arabic side-by-side",
-        "acquired-from": "OleTusLibros / principitoenidiomas.com",
         "date-added": "2023-05-01",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - French and Arabic, back cover.jpeg",
         "publisher": "Dar Al-Bihar",
@@ -10435,7 +10219,6 @@
         "language": "Català",
         "search-words": "catalan",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - El Petit Princep - Català pop-up.jpeg",
-        "acquired-from": "Barcelona airport",
         "publisher": "Salamandra",
         "format": "Paperback, pop-up",
         "date-added": "2023-05-22"
@@ -10453,7 +10236,6 @@
         "translator": "Lorenz Banfi",
         "year": "2023",
         "isbn13": "9783943052114",
-        "acquired-from": "Carosello Carugate, near Milan, Italy",
         "date-added": "2023-06-08"
       }
     },
@@ -10468,13 +10250,11 @@
         "translator": "Nini Bompiani Bregoli",
         "isbn13": "9788845278617",
         "year": "2017",
-        "acquired-from": "Carosello Carugate, near Milan, Italy",
         "date-added": "2023-06-08"
       }
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers in den schottischen Dialekt der Shetland Inseln",
         "isbn13": "978-3-98651-018-3",
         "language": "Shaetlan (Shetlandic)",
@@ -10495,7 +10275,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into Mittelhessian (Marburger Land)",
         "isbn13": "978-3-98651-021-3",
         "language": "Mittelhessisch (Marburger Land)",
@@ -10515,7 +10294,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the Highest Alemmanic dialect of the Kleines Walsertal (Austria).",
         "isbn13": "978-3-98651-034-3",
         "language": "German from the Kleinwalsertal valley, Kleinwalsertaler Mundart",
@@ -10535,7 +10313,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "New translation of the classic into Spanish, bilingual edition with the French original.",
         "isbn13": "978-3-98651-023-7",
         "language": "Español & Francés",
@@ -10555,7 +10332,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into a dialect of the Croissant",
         "isbn13": "978-3-98651-039-8",
         "language": "Patouè d'Plleuviye, Pleuvillois, Dialecte of the Croissant marchois de Pleuville",
@@ -10575,7 +10351,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the dialect of Sainte-Colombe",
         "isbn13": "978-3-98651-020-6",
         "language": "Patoué d'Sinte-Coulombe, Sainte-Colombinois",
@@ -10596,7 +10371,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into a dialect of the Croissant",
         "isbn13": "978-3-98651-028-2",
         "language": "Patouaî d'Sint-Piantére, Sain-Pantaléonnien",
@@ -10617,7 +10391,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into a dialect of the Croissant",
         "isbn13": "978-3-98651-030-5",
         "language": "Patouaîs d'Lôrdoué, Lourdoueisien",
@@ -10638,7 +10411,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers ins Morterolais, einen Dialekt des französischen Croissant",
         "isbn13": "978-3-98651-015-2",
         "language": "Morterolais, Térros (Mortrôu, Morterolais",
@@ -10659,7 +10431,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers ins Toullois, einen Dialekt des französischen Croissant",
         "isbn13": "978-3-98651-017-6",
         "language": "Patuai d'Tour, Toullois, bourbonnais from Toulx-Sainte-Croix",
@@ -10680,7 +10451,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Bilingual edition of the classic: Arabic and French",
         "isbn13": "978-3-98651-031-2",
         "language": "Arabe classique et français, Standard modern (Fusha) Arabic",
@@ -10701,7 +10471,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "The Little Prince in a multilingual edition published on the occasion of the book's 80th \"birthday\" in 30 languages, all of which are related to French by virtue of their common Gallo-Romance ancestry. For each chapter, the book presents the original French along with a version in a regional or French-based creole language. These are languages spoken in France (including overseas France), Belgium, Switzerland, Italy, the United States, Mauritius, and Haiti.",
         "isbn13": "978-3-98651-045-",
         "language": "Many French dialects",
@@ -10719,7 +10488,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des Klassikers ins siPhuthi, eine in Lesotho und angrenzenden Gebieten gesprochen Bantusprache",
         "isbn13": "978-3-98651-019-0",
         "language": "siPhuthi",
@@ -10740,7 +10508,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the West Scandinavian Language \"Jamska\" /Jämtland dialect, spoken in the Swedish province of Jämtland.",
         "isbn13": "978-3-98651-033-6",
         "language": "Jamska",
@@ -10761,7 +10528,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the \"Little Prince\" into the Franco-Provençal dialect of the French-speaking part of the Swiss canton of Valais, in this case the Burgergemeinde Chermignon within the municipality of Crans-Montana.",
         "isbn13": "978-3-98651-035-0",
         "language": "Patouè dè Tsèrmegnôn, Patois de Chermignon (Francoprovençal), dialect of Chermignon",
@@ -10782,7 +10548,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Bilingual edition of the classic: Ukrainian and Italian",
         "isbn13": "978-3-98651-027-5",
         "language": "Ucraino & italiano, Українська та італійська, Ukrainian & Italian",
@@ -10803,7 +10568,6 @@
     },
     {
       "littlePrinceItem": {
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into Beserman, a Finno-Ugrian language spoken in Udmurtia in the Volga Federal District of Russia. The Day of Besermanic Writing and Literature is celebrated on October 21 since 2022.",
         "isbn13": "978-3-98651-022-0",
         "language": "Бещерман көл, Beserman",
@@ -11066,9 +10830,8 @@
         "isbn13": "978-604-472-460-7",
         "publisher": "Maison d'édition des femmes du vietnam",
         "lpid": "PP-6888",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-12-07"
       }
@@ -11085,9 +10848,8 @@
         "isbn13": "978-2-9701584-8-6",
         "publisher": "Alliance Française",
         "lpid": "PP-6860",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-12-07"
       }
@@ -11104,9 +10866,8 @@
         "isbn13": "978-88-8320-207-0",
         "publisher": "Il Leggio s.a.s.",
         "lpid": "PP-6903",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-12-07"
       }
@@ -11123,9 +10884,8 @@
         "isbn13": "978-90-213-4240-5",
         "publisher": "Alfabet Uitgevers",
         "lpid": "PP-6870",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-12-07"
       }
@@ -11144,9 +10904,8 @@
         "translator": "Andoni Pérez Castillo",
         "publication-location": "Guatemala",
         "lpid": "PP-6741",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2023-12-07"
       }
@@ -11164,9 +10923,8 @@
         "isbn13": "978-2-9701584-6-2",
         "publisher": "La fondation JMP pour le Petit Prince",
         "lpid": "PP-7012",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-02-03"
       }
@@ -11183,9 +10941,8 @@
         "isbn13": "978-953-50842-0-4",
         "publisher": "Peek & Poke",
         "lpid": "PP-7005",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-02-03"
       }
@@ -11203,9 +10960,8 @@
         "isbn13": "978-2-8289-2167-5",
         "publisher": "Editions FAVRE",
         "lpid": "PP-6969",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-02-03"
       }
@@ -11223,9 +10979,8 @@
         "isbn13": "978-88-86111-37-9",
         "publisher": "Insula",
         "lpid": "PP-6020",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-02-03"
       }
@@ -11244,7 +10999,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Mansouri, Habib-Allah; Abdallah, ZeÏna",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the \"Little Prince\" into the Berber language Kabyle ((ⵜⴰⵇⴱⴰⵢⵍⵉⵜ) (taqbaylit, berbère, tamazight).",
         "tintenfassId": "442",
         "date-added": "2024-03-05"
@@ -11262,7 +11016,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Benaribi, Mohammed Amin; Arrouche, Khayreddine",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the children's classic into an Arabic variety of Algeria",
         "tintenfassId": "447"
       }
@@ -11279,7 +11032,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Wei, Maoping",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "New translation of the \"Little Prince\" into Chinese by the well-known Germanist and award-winning translator Wei Maoping, Professor Emeritus of the \"Shanghai International Studies University\" in Shanghai, winner of the \"Goldene Goethe-Medaille\" of the Goethe Society Weimar.",
         "tintenfassId": "452",
         "date-added": "2024-03-05"
@@ -11297,7 +11049,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "With the present anniversary edition of \"The Little Prince in German Dialects\"\r\nEdition Tintenfaß is presenting the 200th Little Prince edition in foreign languages\r\nof the world and in numerous (not only German) dialects.\r\nThe total of 29 chapters of the \"Little Prince\" (including the dedication\r\nand an epilogue) are each dedicated to a different variety of German, beginning with the High German version of the dedication (\"Für\r\nLéon Werth\") and then, progressively per chapter, selected Low German,\r\nMiddle German and Upper German dialects. Also taken into account are\r\nGerman dialects spoken outside of Germany, in France (Alsace), Switzerland\r\nFrance (Alsace), Switzerland, Belgium, Austria, Italy (South Tyrol), Brazil and\r\nthe United States.",
         "tintenfassId": "445",
         "date-added": "2024-03-05"
@@ -11316,7 +11067,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Hinsinger, Ludovic",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the \"Little Prince\" into the regional dialect (langue d'oïl) of the Touraine/France.",
         "tintenfassId": "441",
         "lpid": "PP-6797",
@@ -11335,7 +11085,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Unterhorst, Mieke",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the \"Little Prince\" into Mokums, a dialect spoken mainly in the former working-class neighborhoods of\r\nAmsterdam. The dialect was mainly passed on orally and there are virtually no written records of language rules, as is the case with ABN (Algemeen Beschaafd Nederlands), for example.",
         "tintenfassId": "435",
         "lpid": "PP-6779",
@@ -11352,7 +11101,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Sukegawa, Durian",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the \"Little Prince\" into Japanese by the well-known Japanese poet Durian Sukegawa. Bilingual edition with the French original.",
         "tintenfassId": "453",
         "date-added": "2024-03-05",
@@ -11373,7 +11121,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des \"Kleinen Prinzen\" in einen Dialekt des Croissant.\r\n\r\nThe Croissant languages are traditionally spoken in central France, on the northern fringe of the Massif Central. Part of the Gallo-Romance language family, they simultaneously display many features of Occitan (Limousin or Auvergnat) and Oïl languages (French, Berrichon, Bourbonnais or Poitevin-Saintongeais). Beaunois or Beaune-d'Allier (Allier) speech, into which this version of The Little Prince is translated, is a variety of the eastern part of the Crescent (linguistic area of Bourbonnais d'oc). More specifically, the following translation was produced in the vernacular of the hamlet of Ladoux (Ladou).",
         "tintenfassId": "444",
         "date-added": "2024-03-05"
@@ -11391,7 +11138,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Méténier-Poirier, Monique / Quint, Nicolas",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of \"The Little Prince\" into a dialect of the French Croissant region.\r\n\r\nCrescent languages are traditionally spoken in central France, on the northern fringe of the Massif Central.\r\nAs part of the Gallo-Romance language family, they simultaneously present\r\nOccitan (Limousin or Auvergnat), as well as Oïl language (Limousin or Auvergnat) characteristics (French, Berrichon, Bourbonnais or Poitevin-Saintongeais). The Barberier language\r\n(Allier), into which this version of \"The Little Prince\" is translated, is a variety from the eastern part of the Croissant (Bourbonnais d'oc linguistic area).",
         "tintenfassId": "454",
         "date-added": "2024-03-05"
@@ -11409,7 +11155,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Autissier-Meignat, Marie-Thérèse",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the \"Little Prince\" into a dialect of the Croissant.",
         "tintenfassId": "436",
         "lpid": "PP-6801",
@@ -11428,7 +11173,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Dauby, Monique; Dauby, Marie-José; Dauby, Jean-Michel\r\n",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Übersetzung des \"Kleinen Prinzen\" in einen Dialekt des Croissant.\r\n\r\nThe Croissant languages are traditionally spoken in central France, on the northern fringe of the Massif Central. Part of the Gallo-Romance language family, they simultaneously display many of the characteristics of Occitan (Limousin or Auvergnat) and Oïl languages (French, Berrichon, Bourbonnais or Poitevin-Saintongeais). Saint-Léginaud, or the language of Saint-Léger-Magnazeix (Haute-Vienne), into which this version of The Little Prince is translated, is a variety from the western part of the Crescent (Marchois linguistic area). More precisely, Saint-Léginaud is a representative variety of Bas-Marchois, a variant of Marchois spoken in northern Haute-Vienne (on the right bank of the Gartempe) and in several neighboring communes in the Creuse (La Souterraine region).",
         "tintenfassId": "449",
         "date-added": "2024-03-05",
@@ -11448,7 +11192,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Andrieu-Cambos, Anne-Marie; Quint-Abrial, Anne-Marie",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the \"Little Prince\" into Occitan. Occitan is a Romance language traditionally spoken in the southern third of France, as well as in several Italian valleys and in the Val d'Aran (Spain). It is commonly distinguished into six major Occitan dialects: Auvergnatic, Gascon, Languedocian, Limousin, Provençal, and Vivaro-Alpine. The Cuquois or parler de Cuq (Cuq Les Vielmur, Tarn) into which this version of the Little Prince has been translated is a variety of Languedocien (Albigensian subdialect). More precisely, the following translation was produced in the dialect of the Alrié farm (l'Alriè).",
         "tintenfassId": "443",
         "date-added": "2024-03-05"
@@ -11467,7 +11210,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Pieterman, Klaas",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the \"Little Prince\" into the Lower Saxon dialect of the city and province of Groningen, Netherlands",
         "tintenfassId": "432",
         "lpid": "PP-6659",
@@ -11487,7 +11229,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Kuznecov, Maksim; Zaiceva, Nina",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the \"Little Prince\" into Wepsic. Wepsic is a Finno-Ugric language spoken east of Saint Petersburg and in the region of Lake Ladoga.",
         "tintenfassId": "440",
         "lpid": "PP-6799",
@@ -11507,7 +11248,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Teafala, Tisimasi",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the Little Prince into Faka'uvea (Wallisian), a Polynesian language spoken on the island of Wallis in the French overseas \"collectivité\" of Wallis and Futuna.",
         "tintenfassId": "448",
         "date-added": "2024-03-05"
@@ -11526,7 +11266,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Sullõv, Jüvä",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the \"Little Prince\" \r\ninto Võro, an indigenous regional language of Estonia. This Finno-Ugric \r\nlanguage still has about 70,000 speakers, who live mainly in the South of Estonia.",
         "tintenfassId": "434",
         "lpid": "PP-6780",
@@ -11545,7 +11284,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Vásquez, Ingrid Marín; Iriondo, Viviana Barra; Sessarego, Sandro\r\n",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of The Little Prince into Bolivian Afro-Spanish, spoken by the descendants of African slaves in Bolivia. All illustrations have been redesigned by a Bolivian artist and adapted to the Afro-Bolivian context. A wonderful new pictorial and linguistic perspective on the Little Prince.",
         "tintenfassId": "450",
         "date-added": "2024-03-05"
@@ -11563,7 +11301,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Dafis, Llinos",
         "year": "2023",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Bilingual edition of the \"Little Prince\" in Welsh and French. \r\n\r\nThis literary project was led by the French Honorary Consul in Wales, Céline Jones, and the Welsh poet Archippus Sturrock, known by his pen name RJ Arkhipov.",
         "tintenfassId": "439",
         "lpid": "PP-6798",
@@ -11583,7 +11320,6 @@
         "isbn13": "978-986-7897-01-5",
         "publisher": "Ecus Publishing House",
         "lpid": "PP-0994",
-        "acquired-from": "Popular Bookstore, Gurney Plaza, Penang, Malaysia",
         "date-added": "2024-04-06"
       }
     },
@@ -11615,9 +11351,8 @@
         "publisher": "Fondazione Carlo Manzana",
         "lpid": "PP-7042",
         "date-added": "2024-05-04",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -11634,9 +11369,8 @@
         "publisher": "Giorgio Bianchi",
         "lpid": "PP-7133",
         "date-added": "2024-05-04",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "quantity": 2
       }
@@ -11656,9 +11390,8 @@
         "publisher": "Blue Ormer",
         "lpid": "PP-6999",
         "date-added": "2024-05-04",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -11676,9 +11409,8 @@
         "illustrator": "Fabrizio del Monaco",
         "lpid": "PP-7017",
         "date-added": "2024-05-04",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -11697,9 +11429,8 @@
         "publisher": "Fondation Jean-Marc Probst pour Le Petit Prince",
         "lpid": "PP-7050",
         "date-added": "2024-05-04",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst.",
+          "Many thanks to a well-known LP collector.",
           "Other names for the language are žemaitiu kalba or sometimes žemaitiu rokunda, žemaitiu šnekta or žemaitiu ruoda; Lithuanian: žemaičių tarmė, žemaičių kalba)"
         ]
       }
@@ -11719,9 +11450,8 @@
         "publisher": "Fondation Jean-Marc Probst pour Le Petit Prince",
         "lpid": "PP-7077",
         "date-added": "2024-05-04",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -11738,9 +11468,8 @@
         "publisher": "Il-sam il-gong peurenjeu",
         "lpid": "PP-6853",
         "date-added": "2024-05-04",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -11758,9 +11487,8 @@
         "publisher": "Yangi Asr Avlodi",
         "lpid": "PP-5674",
         "date-added": "2024-05-04",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ]
       }
     },
@@ -11776,9 +11504,8 @@
         "isbn13": "3-933575-01-X",
         "publisher": "Verlag M. Naumann",
         "lpid": "PP-0293",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-05-15"
       }
@@ -11796,7 +11523,7 @@
         "publisher": "Verlag M. Naumann",
         "lpid": "PP-0438",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-05-15"
       }
@@ -11815,7 +11542,7 @@
         "publisher": "Verlag M. Naumann",
         "lpid": "PP-0030",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-05-15"
       }
@@ -11833,7 +11560,7 @@
         "publisher": "Editions Favre SA",
         "lpid": "PP-4016",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-05-15"
       }
@@ -11851,7 +11578,7 @@
         "publisher": "Verlag M. Naumann",
         "lpid": "PP-0299",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-05-15"
       }
@@ -11869,7 +11596,7 @@
         "publisher": "Verlag M. Naumann",
         "lpid": "PP-0028",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-05-15"
       }
@@ -11887,7 +11614,7 @@
         "publisher": "Verlag M. Naumann",
         "lpid": "PP-0295",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-05-15"
       }
@@ -11905,7 +11632,7 @@
         "publisher": "Penerbit PT Gramedia Pustaka Utama",
         "lpid": "PP-0431",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-05-15"
       }
@@ -11923,7 +11650,7 @@
         "publisher": "Editions Sagacita",
         "lpid": "PP-7146",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-05-15"
       }
@@ -11941,7 +11668,7 @@
         "publisher": "Wide Open Window Books",
         "lpid": "PP-7139",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-05-15",
         "language-spoken-in": "India"
@@ -11975,9 +11702,8 @@
         "isbn13": "-",
         "publisher": "",
         "lpid": "PP-7170",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "July 8, 2024"
       }
@@ -11994,9 +11720,8 @@
         "isbn13": "",
         "publisher": "Desde Tuma",
         "lpid": "PP-6944",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "July 8, 2024"
       }
@@ -12015,9 +11740,8 @@
         "isbn13": "-",
         "publisher": "Adela Sanz",
         "lpid": "PP-5304",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "July 8, 2024"
       }
@@ -12035,9 +11759,8 @@
         "isbn13": "979-10-90158-53-5",
         "publisher": "Haere Pô",
         "lpid": "PP-7200",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "July 8, 2024"
       }
@@ -12056,9 +11779,8 @@
         "isbn13": "978-5-60496-815-4",
         "publisher": "Women's Council of the Republic of Ingushetia",
         "lpid": "PP-7199",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "July 8, 2024"
       }
@@ -12075,7 +11797,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Pieterman, Klaas",
         "year": "2024",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "New translation of the \"Little Prince\" into Dutch. Bilingual edition: Dutch and French.",
         "tintenfassId": "457",
         "owned": "true",
@@ -12095,7 +11816,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Rodríguez, José Israel Arreola",
         "year": "2024",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "\"The Little Prince\", translated into Español aljamiado, a variant of Spanish used in the late Middle Ages on the Iberian Peninsula by the \"Morisco\" and \"Mudéjar\" populations and written in Arabic script. The text is accompanied by a version in modern standard Spanish, which can be found on the same page.",
         "tintenfassId": "459",
         "owned": "true",
@@ -12115,7 +11835,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Jo, Eunhye",
         "year": "2024",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of \"The Little Prince\" into Gangwon-do, a dialect spoken in the province of Gangwon-do in the north-east of South Korea and in the North Korean province of Kangwŏn.",
         "tintenfassId": "456",
         "owned": "true",
@@ -12135,7 +11854,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "",
         "year": "2024",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "In this multilingual edition, The Little Prince speaks 32 languages of France, one per chapter (and in the dedication and epilogue).\r\nWe are especially proud that we were able to publish this book in cooperation with the \"Cité internationale de la langue française\" in Villers-Cotterêts, France and the \"Centre des monuments nationaux\". Accompagnied by a foreword by Paul de Sinety, the \"Délégué général à la langue française et aux langues de France\" of the French \"Ministère de la Culture\" in Paris.",
         "tintenfassId": "461",
         "owned": "true",
@@ -12154,7 +11872,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Desnoël-Savy, Marguerite; Quériaud, Jean-Louis; Quint, Nicolas",
         "year": "2024",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Occitan is a Romance language that is traditionally spoken in the southern third of France as well as in several Italian valleys and in the Val d'Aran (Spain). There are generally six major Occitan dialects: Auvergne, Gascon, Languedocien, Limousin, Provençal and Vivaro-Alpine. Lesterrois or parler de Lesterps (Charente), into which this version of The Little Prince has been translated, is a variety of Limousin (sub-dialect of Haut-Limousin). More precisely, this translation comes from the hamlet of La Motte (La Mouto).",
         "tintenfassId": "455",
         "owned": "true",
@@ -12175,7 +11892,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Salimet, Maylybaeva",
         "year": "2024",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "\"The Little Prince\" translates into Nogaic, a Turkic language spoken by around 80,000 people in the north-eastern Caucasus.",
         "tintenfassId": "460",
         "owned": "true",
@@ -12851,9 +12567,6 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Līkuts Princis - Prussian.jpeg",
         "isbn13": "978-83-65053-00-8",
         "language": "Prussian",
-        "comments": [
-          "Malyksiaze.net"
-        ],
         "translation-title": "Līkuts Princis",
         "search-words": "likuts princis",
         "title": "Līkuts Princis (The Little Prince, in Old Prussian)",
@@ -12878,7 +12591,6 @@
         "isbn10": "88-87719-01-2",
         "language": "Francoprovencal, Valdostano, Patoé Valdoten, Valdôtain dialect",
         "comments": [
-          "Malyksiaze.net: https://biblio.regione.vda.it/fr/opac/detail/view/aosta:catalog:222678",
           "Previously I had isbn13: 9788887719000"
         ],
         "isbn13": "88-87719-00-4",
@@ -12902,9 +12614,6 @@
         "translation-title": "Ël Pchi Prinsë",
         "search-words": "el pchi prinse",
         "publisher": "Wesak",
-        "comments": [
-          "Malyksiaze.net"
-        ],
         "title": "Ël Pchi Prinsë (The Little Prince, in Occitan Provenzal / Ouzitan Prouvansal)"
       }
     },
@@ -12915,9 +12624,6 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Sakaganwa - Kirundi.jpeg",
         "isbn13": "979-10938-19-00-6",
         "language": "Kirundi",
-        "comments": [
-          "http://petit-prince.at"
-        ],
         "year": "2015",
         "translator": "Domisiyano (Domitien) Nizigiyimana",
         "publisher": "Editions Iwacu",
@@ -12933,9 +12639,6 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince  - Бәләкәй шаһзат [Bäläkäy şahzat] - Bashkir.jpeg",
         "translation-title-transliterated": "Bäläkäy şahzat",
         "search-words": "balakay belekey sahzat shahzat",
-        "comments": [
-          "http://petit-prince.at"
-        ],
         "translator": "Denis Ömötbaev",
         "year": "2018",
         "publisher": "self-edited",
@@ -12954,9 +12657,6 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Kâna-ka-Mfumu - Ciluba.jpeg",
         "isbn13": "978-2-36949-014-2",
         "language": "Ciluba, Luba-Kasai, Western Luba, Bena-Lulua, Cilubà/Tshilubà, Luba-Lulua, Luva",
-        "comments": [
-          "http://petit-prince.at"
-        ],
         "translator": "André Shamba",
         "year": "2018",
         "publisher": "Éditions Nzoi, Kinshasa, DR of Congo",
@@ -12972,9 +12672,6 @@
         "owned": "false",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - El Prencipinu - Extremeñu.jpeg",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - El Prencipinu - Extremeñu.jpeg",
-        "comments": [
-          "http://petit-prince.at"
-        ],
         "translator": "Antòniu Garríu Correas",
         "year": "1999",
         "publisher": "Ediciones Carisma Libros",
@@ -13010,9 +12707,6 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Konkani.png",
         "language": "Konkani (Konkani script)",
         "translation-title": "माणकुलो राजकुंवर",
-        "comments": [
-          "http://petit-prince.at"
-        ],
         "year": "1995",
         "translator": "Madhavi Sardesai",
         "translation-title-transliterated": "Manakulo Rajakunvar",
@@ -13045,9 +12739,6 @@
         "translation-title-transliterated": "Micul Prinţ",
         "search-words": "micul prints cretsu mikul prints princ chisinau",
         "year": "1974",
-        "comments": [
-          "http://www.petit-prince.at/pp-rumaen-mold.htm"
-        ],
         "translator": "Igor Creţu",
         "translation-title": "Микул Принц",
         "title": "Микул Принц [Micul Prinţ] (The Little Prince, in Romanian (Cyrillic))",
@@ -13067,13 +12758,9 @@
         "format": "pdf",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Masadennin - Bambara.jpeg",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Masadennin - Bambara.jpeg",
-        "acquired-from": "http://cormand.huma-num.fr/biblio/ouvrages/sen_tegiziperi-masadennin.pdf",
         "date-added": "2023-01-30",
         "publisher": "Editions Jamana",
         "year": "2003",
-        "comments": [
-          "https://annaslittleprincecollection.com/public/mycollection#!/filter/tlp/"
-        ],
         "translator": "Modibo Sidibe",
         "isbn10": "2-915032-19-X",
         "translation-title": "Masadennin",
@@ -13087,9 +12774,6 @@
         "owned": "false",
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - El Prencipicu - Astur-Leonese.jpg",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - El Prencipicu - Astur-Leonese.jpg",
-        "comments": [
-          "https://annaslittleprincecollection.com/public/mycollection#!/filter/tlp/"
-        ],
         "year": "2009",
         "translator": "Jonatán Rodriguez",
         "publisher": "El Búho Viajero",
@@ -13106,9 +12790,6 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - O Prenzipet - Aragonese.jpeg",
         "language": "Aragonese",
         "translation-title": "O Prenzipet",
-        "comments": [
-          "https://annaslittleprincecollection.com/public/mycollection#!/filter/tlp/"
-        ],
         "year": "1994",
         "translator": "Chusé Aragüés",
         "publisher": "Gara d'edizions",
@@ -13124,9 +12805,6 @@
         "translation-title": "Ang Munting Prinsipe",
         "publisher": "Claretian Publications",
         "year": "1991",
-        "comments": [
-          "https://annaslittleprincecollection.com/public/mycollection#!/filter/tlp/"
-        ],
         "language": "Tagalog",
         "title": "Ang Munting Prinsipe (The Little Prince, in Tagalog)",
         "publication-location": "Philippines",
@@ -13141,9 +12819,6 @@
         "translation-title": "Кичкина шаҳзода",
         "publisher": "Kamolot Kutubxonasi",
         "translator": "Khariddin Sultonov, Abdugopir Kosimov",
-        "comments": [
-          "https://annaslittleprincecollection.com/public/mycollection#!/filter/tlp/"
-        ],
         "year": "2016",
         "translation-title-transliterated": "Kichkina shahzoda",
         "script": "Cyrillic",
@@ -13160,9 +12835,6 @@
         "language": "WLS (Widgit Literary Symbols)",
         "publisher": "Erickson",
         "year": "2017",
-        "comments": [
-          "https://annaslittleprincecollection.com/public/mycollection#!/filter/tlp/"
-        ],
         "translator": "Roberta Palazzi",
         "translation-title": "Il Piccolo Principe",
         "title": "Il Piccolo Principe (The Little Prince, in WLS (Widgit Literary Symbols))",
@@ -13192,9 +12864,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - 15 24 38 - Pythagorean Numerology Script.gif",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - 15 24 38 - Pythagorean Numerology Script.gif",
         "translation-title": "15 24 38",
-        "comments": [
-          "https://www.leslanguesdupetitprince.net/doubles"
-        ],
         "translator": "Gul Ezgi Karaman",
         "year": "2021",
         "language": "Pythagorean Numerology Script",
@@ -13208,9 +12877,6 @@
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - El Prinzipito - Espagnol Réformé.jpeg",
         "language": "Espagnol Réformé",
         "translation-title": "El Prinzipito",
-        "comments": [
-          "https://www.leslanguesdupetitprince.net/doubles"
-        ],
         "year": "2021",
         "publisher": "Editorjál Krajono",
         "title": "El Prinzipito (The Little Prince, in Espagnol Réformé)"
@@ -13224,9 +12890,6 @@
         "language": "Massese, Italian Massa dialect",
         "translation-title": "El Principe Fantin",
         "year": "2020",
-        "comments": [
-          "https://www.leslanguesdupetitprince.net/doubles"
-        ],
         "translator": "Riccardo Nicolai",
         "title": "El Principe Fantin (The Little Prince, in Massese)",
         "publication-location": "Marina di Carrara",
@@ -13241,9 +12904,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Ip-Pringeddu - Patriżju.jpeg",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Ip-Pringeddu - Patriżju.jpeg",
         "translation-title": "Ip-Pringeddu",
-        "comments": [
-          "https://www.leslanguesdupetitprince.net/doubles"
-        ],
         "year": "2020",
         "language": "Patriżju",
         "title": "Ip-Pringeddu (The Little Prince, in Patriżju)"
@@ -13261,7 +12921,6 @@
         "publisher": "Circulo Rojo",
         "translator": "Gustavo J. Adriel",
         "comments": [
-          "https://www.petit-princep.cat/",
           "Publisher page: https://editorialcirculorojo.com/el-nene-principito/"
         ],
         "year": "2020",
@@ -13277,9 +12936,6 @@
         "language": "Tagalog",
         "format": "Using KINEGRAM (barrier-grid animation)",
         "translator": "Bro. Desiderio Ching, Isang Munting Kapatid ni Hesus, Loren Mendoza",
-        "comments": [
-          "https://www.petit-princep.cat/"
-        ],
         "translation-title": "Ang Munting Prinsipe",
         "title": "Ang Munting Prinsipe (The Little Prince, in Tagalog, using KINEGRAM)",
         "language-spoken-in": "Philippines"
@@ -13646,9 +13302,6 @@
         "translation-title": "Pti Prens",
         "publisher": "Edisyon Kreol LPN",
         "year": "1985",
-        "comments": [
-          "https://www.petit-princep.cat/"
-        ],
         "translator": "James J. Sabadin",
         "publication-location": "Seychelles"
       }
@@ -13981,11 +13634,9 @@
         "isbn13": "-",
         "publisher": "Babulal Hal chand Shah, or maybe Pashv Prakashan",
         "lpid": "PP-2241",
-        "at-link": "http://www.petit-prince.at/pp-gujarati.htm",
         "fragmenti-link": "https://fragomeni.it/collezione/book.php?lang=en&id=786",
         "amsoft-link": "http://www.am-soft.com/collezione/books.php?language=236",
-        "oytuneris-link": "https://oytuneris.wixsite.com/littleprince/kitaplar/gujarati",
-        "cat-link": "https://www.petit-princep.cat/la-meva-collecci%C3%B3-my-collection/gujarati"
+        "oytuneris-link": "https://oytuneris.wixsite.com/littleprince/kitaplar/gujarati"
       }
     },
     {
@@ -14639,8 +14290,7 @@
         "tags": [
           "adaptation"
         ],
-        "date-added": "2025-02-03",
-        "acquired-from": "Javier Tejerina's eBay storefront - https://www.ebay.es/sch/i.html?_nkw=little&LH_PrefLoc=1&_fss=1&_saslop=1&_sasl=paverius%2Cpaverius2%2Cilargira&LH_SpecificSeller=1&imm=1&_pgn=4"
+        "date-added": "2025-02-03"
       }
     },
     {
@@ -14853,8 +14503,7 @@
         "publication-location": "Brno",
         "isbn13": "978-80-7689-314-6",
         "publisher": "Jota",
-        "lpid": "PP-6943",
-        "acquired-from": "https://www.martinus.sk/2739215-malej-princ/kniha"
+        "lpid": "PP-6943"
       }
     },
     {
@@ -14926,7 +14575,7 @@
         "language-synonyms": "Qaraqalpaq tili, Қарақалпақ тили, قاراقالپاق تىلى",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Kishkene Shahzada - Karakalpak.png",
         "comments": [
-          "Thanks to Javier Tejerina"
+          "Thanks to Roberto"
         ],
         "publisher": "Ziyo Nashr",
         "publication-location": "Tashkent, Uzbekistan",
@@ -15295,9 +14944,6 @@
         "publisher": "ASPB",
         "translation-title-transliterated": "Thao noì",
         "translator": "Sisaliao Svèngsuksa",
-        "comments": [
-          "http://petit-prince.at"
-        ],
         "year": "2002",
         "translation-title": "້າວນ້ອຍ",
         "title": "້າວນ້ອຍ [Thao noì] (The Little Prince, in Lao)",
@@ -16479,7 +16125,6 @@
         "translator": "Mathieu Inikakpio & Carmen Peña",
         "year": "2017",
         "isbn13": "978-84-617-9416-4",
-        "acquired-from": "https://petit-prince-collection.com/",
         "date-added": "2024-08-29",
         "lpid": "PP-4394"
       }
@@ -16877,9 +16522,8 @@
         "isbn13": "978-88-7713-537-7",
         "publisher": "Istituto Editoriale Ticinese",
         "lpid": "PP-6151",
-        "acquired-from": "https://petit-prince-collection.com/",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-02-03"
       }
@@ -17438,7 +17082,6 @@
         "format": "paperback",
         "isbn13": "9876065716124",
         "translation-title": "",
-        "acquired-from": "https://www.tamakai-books.de/",
         "lpid": "PP-5111",
         "date-added": "2021-07-07"
       }
@@ -17546,8 +17189,7 @@
         "isbn13": "978-83-968728-0-7",
         "publisher": "La Fondation d'im. La bonne dame de la fin du Grand",
         "lpid": "PP-7292",
-        "date-added": "2025-03-19",
-        "acquired-from": "https://petit-prince-collection.com/"
+        "date-added": "2025-03-19"
       }
     },
     {
@@ -17582,7 +17224,6 @@
         "lpid": "PP-7336",
         "language-spoken-in": "Northeastern Part of Afghanistan and Northeast of Pakistan",
         "date-added": "2024-10-29",
-        "acquired-from": "https://www.indoaryanabookco.com/home/product_view/4469/",
         "quantity": 2
       }
     },
@@ -17678,7 +17319,6 @@
         "language-dialect-of": "Dutch - or maybe German?",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - 't klein Prinske - Maastrichtian PP-7280.gif",
         "date-added": "Sept 2024",
-        "acquired-from": "https://uitgeverijdonker.nl/product/t-klein-prinske-originele-editie-vertaald-in-het-maastrichtse-dialect-door-lydeke-van-beersum/",
         "quantity": 3
       }
     },
@@ -17694,8 +17334,7 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Italianfrom the Valley of Tassobio PP-7211.gif",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Italianfrom the Valley of Tassobio PP-7211.gif",
         "language": "Italian, from the Valley of Tassobio",
-        "date-added": "2024-10-16",
-        "acquired-from": "https://petit-prince-collection.com/"
+        "date-added": "2024-10-16"
       }
     },
     {
@@ -17711,7 +17350,6 @@
         "isbn13": "979-88-6255-006-1",
         "publisher": "Todd Sales Lucero",
         "lpid": "PP-6958",
-        "acquired-from": "https://www.amazon.com/gp/product/B0CJXLFDT1",
         "date-added": "2024-08-04"
       }
     },
@@ -17721,7 +17359,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Ang Munting Prinsipe- 18 Filipino languages and scripts - polyglot.jpeg",
         "language": "18 Filipino languages and scripts",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Ang Munting Prinsipe- 18 Filipino languages and scripts - polyglot.jpeg",
-        "acquired-from": "https://www.amazon.com/dp/B0CRR6XLC3",
         "date-added": "2024-09-13",
         "language-spoken-in": "Philippines"
       }
@@ -17732,7 +17369,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Ang Munting Prinsipe- 18 Filipino languages and scripts, Hardback - polyglot.jpeg",
         "language": "18 Filipino languages and scripts",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Ang Munting Prinsipe- 18 Filipino languages and scripts, Hardback - polyglot.jpeg",
-        "acquired-from": "https://www.amazon.com/dp/B0CRRM6V3G",
         "date-added": "2024-09-13",
         "format": "hardcover",
         "language-spoken-in": "Philippines"
@@ -17752,7 +17388,6 @@
         "illustrator": "Yoo Yu",
         "lpid": "PP-7198",
         "author": "Antoine de Saint Exupery / آنتوان دوسنت اگزوپری",
-        "acquired-from": "https://www.indoaryanabookco.com/home/product_view/2927/",
         "date-added": "2024-10-29",
         "quantity": 2
       }
@@ -17769,8 +17404,7 @@
         "isbn13": "978-958-58757-2-2",
         "publisher": "Alliance Française de Medellín",
         "lpid": "PP-7330",
-        "date-added": "2024-10-16",
-        "acquired-from": "https://petit-prince-collection.com/"
+        "date-added": "2024-10-16"
       }
     },
     {
@@ -17850,7 +17484,6 @@
         "publication-country": "Germany",
         "publication-location": "Neckarsteinach",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of \"The Little Prince\" into the Rhine-Franconian dialect of Lorraine (Département Moselle/ Grand Est)",
         "tintenfassId": "464",
         "date-added": "2024-10-07"
@@ -17868,7 +17501,6 @@
         "isbn13": "88-87719-01-2",
         "publisher": "Wesakeditions",
         "lpid": "PP-0802",
-        "acquired-from": "Abe Books",
         "date-added": "Oct 8 2024"
       }
     },
@@ -17907,7 +17539,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - El Principito - Spanish chile.jpeg",
         "language": "Spanish",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - El Principito - Spanish chile.jpeg",
-        "acquired-from": "https://www.amazon.com/gp/product/1654506729",
         "date-added": "2024-08-04"
       }
     },
@@ -17957,8 +17588,7 @@
         "isbn13": "978-88-98432-80-6",
         "publisher": "Grafema Editeurs",
         "lpid": "PP-7272",
-        "date-added": "2024-10-16",
-        "acquired-from": "https://petit-prince-collection.com/"
+        "date-added": "2024-10-16"
       }
     },
     {
@@ -17974,7 +17604,6 @@
         "publication-country": "Germany",
         "publication-location": "Neckarsteinach",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the dialect of the Korean province of Chungcheongnam-do. The project was initiated and sponsored by the \"ChungCheongNam-Do Economic Promotion Agency, Chungnam Frankfurt Office\" in Frankfurt am Main. With a foreword by the Governor of Chungcheongnam-do Province, Mr. Tae Heum Kim.",
         "tintenfassId": "467",
         "date-added": "2024-10-07"
@@ -18006,8 +17635,7 @@
         "isbn13": "9786009445790",
         "publisher": "Rybaz",
         "lpid": "PP-4961",
-        "date-added": "2024-10-29",
-        "acquired-from": "https://www.indoaryanabookco.com/home/product_view/2084/"
+        "date-added": "2024-10-29"
       }
     },
     {
@@ -18023,7 +17651,6 @@
         "publisher": "Indo Aryana Book Co",
         "lpid": "PP-7331",
         "date-added": "2024-10-29",
-        "acquired-from": "https://www.indoaryanabookco.com/home/product_view/4858/",
         "quantity": 2
       }
     },
@@ -18040,7 +17667,6 @@
         "publication-country": "Germany",
         "publication-location": "Neckarsteinach",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "The \"Croissant\" languages are traditionally spoken in central France, on the edge of the northern side of the Massif Central. As part of the Gallo-Romance language family, they have characteristics of Occitan (Limousin or Auvergnat), but also of the langues d'oïl (French, Berrichon, Bourbonnais or Poitevin-Saintongeais). This variety is spoken in small villages in the department of Haute-Vienne in the Nouvelle-Aquitaine region of south-western France.",
         "tintenfassId": "466",
         "date-added": "2024-10-07"
@@ -18059,7 +17685,6 @@
         "publication-country": "Germany",
         "publication-location": "Neckarsteinach",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "The Croissant languages are traditionally spoken on the northern edge of the Massif Central. As part of the Gallo-Romance language family, they have many features of Occitan (Limousin or Auvergnat), as well as Oïl languages (French, Berrichon, Bourbonnais or Poitevin-Saintongeais). The dialect of Champagne-Mouton and Chassiecq (Charente), into which this version of The Little Prince has been translated, is a variety of the western part of Croissant (Marchois language area). More precisely, the following translation was made in the language of the hamlets of Chez Pouvaraud (Châ Pouvaréé) for the commune of Champagne-Mouton and La Chaume (La Chaume) for the commune of Chassiecq.",
         "tintenfassId": "462",
         "date-added": "2024-10-07"
@@ -18077,7 +17702,6 @@
         "publication-location": "Neckarsteinach",
         "publisher": "Edition Tintenfaß",
         "translator": "Perez, Avner; Pimienta, Gladys",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince“ translated into Ladino (Judeo-Spanish), the endangered language of Sephardic Jews.",
         "tintenfassId": "470",
         "year": "2024",
@@ -18097,7 +17721,6 @@
         "publication-country": "Germany",
         "publication-location": "Neckarsteinach",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "“The Little Prince” - for the very first time in binary code! The individual characters of the original French text have been broken down into bits and bytes using the American Standard Code for Information Interchange (ASCII) and the ISO-8859-1 (Latin-1, Western European) coding standard and are represented in 0s or 1s.",
         "tintenfassId": "471",
         "date-added": "2025-10-07"
@@ -18135,7 +17758,6 @@
         "publication-country": "Germany",
         "publication-location": "Neckarsteinach",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of \"The Little Prince\" into the dialect (langue d'oïl) of the Val d'Ajol in the southern Vosges.",
         "tintenfassId": "463",
         "date-added": "2025-10-07"
@@ -18154,7 +17776,6 @@
         "publication-country": "Germany",
         "publication-location": "Neckarsteinach",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Antoine de Saint-Exupéry's \"The Little Prince\" is a truly international book and, next to the Bible, the world’s most translated work of literature. This polyglot edition celebrates this beloved classic’s internationality by assigning one language to each of its 29 chapters (including the dedication and epilogue), presenting an impressive global linguistic kaleidoscope, ranging from Anishinaabemowin to Yidish, from Ancient Egyptian to Wolof and from Classical Arabic to Ukrainian, including some indigenous as well as historical languages.",
         "tintenfassId": "472",
         "date-added": "2025-10-07"
@@ -18172,7 +17793,6 @@
         "isbn13": "978-183637045-1",
         "publisher": "Indo Aryana Book Co",
         "lpid": "PP-7333",
-        "acquired-from": "https://www.indoaryanabookco.com/home/product_view/3957/",
         "date-added": "2024-10-29",
         "quantity": 2
       }
@@ -18229,7 +17849,6 @@
         "publisher": "Sorosh Book",
         "lpid": "PP-6144",
         "date-added": "2024-10-29",
-        "acquired-from": "https://www.indoaryanabookco.com/home/product_view/2083/",
         "quantity": 2
       }
     },
@@ -18255,8 +17874,7 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Pokrig Ishkhane (cursive title) - Western Armenian .jpeg",
         "language": "Western Armenian",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Pokrig Ishkhane (cursive title) - Western Armenian .jpeg",
-        "date-added": "2024-08-13",
-        "acquired-from": "https://www.amazon.com/gp/product/B00B27YY7K"
+        "date-added": "2024-08-13"
       }
     },
     {
@@ -18273,7 +17891,6 @@
         "publisher": "Indo Aryana Book Co",
         "lpid": "PP-7335",
         "date-added": "2024-10-29",
-        "acquired-from": "https://www.indoaryanabookco.com/home/product_view/5174/",
         "quantity": 2
       }
     },
@@ -18291,7 +17908,6 @@
         "publisher": "Indo Aryana Book Co",
         "lpid": "PP-7334",
         "quantity": 2,
-        "acquired-from": "https://www.indoaryanabookco.com/home/product_view/3755/",
         "date-added": "2024-10-29"
       }
     },
@@ -18321,7 +17937,6 @@
         "isbn13": "978-88-86167-00-0",
         "publisher": "Alfa Editrice",
         "lpid": "PP-7218",
-        "acquired-from": "https://petit-prince-collection.com/",
         "date-added": "2024-08-29"
       }
     },
@@ -18338,7 +17953,6 @@
         "publication-country": "Germany",
         "publication-location": "Neckarsteinach",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the dialect of Yorkshire, Bradford, West Riding, a variety of English spoken in the western part of County Yorkshire in the north of England.",
         "tintenfassId": "469",
         "date-added": "2025-10-07"
@@ -18398,7 +18012,6 @@
         "isbn13": "978-183637062-8",
         "publisher": "Indo Aryana Book Co",
         "lpid": "PP-7332",
-        "acquired-from": "https://www.indoaryanabookco.com/home/product_view/4624/",
         "date-added": "2024-10-29"
       }
     },
@@ -18414,7 +18027,6 @@
         "isbn13": "979-10-424-4881-3",
         "publisher": "Association Présence Kanak",
         "lpid": "PP-7248",
-        "acquired-from": "https://petit-prince-collection.com/",
         "date-added": "2024-08-29"
       }
     },
@@ -18425,7 +18037,6 @@
         "language": "Romanian",
         "script": "Cyrillic",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Микул Принц [Micul Prinț]- Romanian (Cyrillic). Facsimilie of 1974 edition.jpeg",
-        "acquired-from": "https://www.lulu.com/shop/antoine-de-saint-exup%C3%A9ry/%D0%BC%D0%B8%D0%BA%D1%83%D0%BB-%D0%BF%D1%80%D0%B8%D0%BD%D1%86/paperback/product-q6zmq2r.html?page=1&pageSize=4",
         "date-added": "2024-09-10",
         "quantity": 3
       }
@@ -18502,7 +18113,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Dari from Lulu.jpeg",
         "language": "Dari",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Dari from Lulu.jpeg",
-        "acquired-from": "https://www.lulu.com/shop/antoine-de-saint-exup%C3%A9ry-and-akbar-barialai/shahzadagak/hardcover/product-1mm2wk9e.html?q=the+little+prince+in+dari&page=1&pageSize=4",
         "date-added": "2024-11-25",
         "year": "2024",
         "language-spoken-in": "Afghanistan"
@@ -18515,7 +18125,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Gujarati.jpeg",
         "language": "Gujarati",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Gujarati.jpeg",
-        "acquired-from": "https://www.bookpratha.com/bookdetail/Index/319727?name=The-Little-Prince-Gujarati",
         "date-added": "2024-11-25",
         "quantity": 8,
         "translator": "Nitin Bhatt",
@@ -18602,8 +18211,7 @@
         "publisher": "Jaume Arbonés / Consell insular de Menorca",
         "lpid": "PP-7340",
         "date-added": "Jan 21, 2025",
-        "language-spoken-in": "Menorca, Catalonia, Spain",
-        "acquired-from": "https://petit-prince-collection.com"
+        "language-spoken-in": "Menorca, Catalonia, Spain"
       }
     },
     {
@@ -18618,8 +18226,7 @@
         "isbn13": "978-94-64915-51-8",
         "publisher": "Bas Vissers",
         "lpid": "PP-7366",
-        "date-added": "Jan 21, 2025",
-        "acquired-from": "https://petit-prince-collection.com"
+        "date-added": "Jan 21, 2025"
       }
     },
     {
@@ -18635,8 +18242,7 @@
         "publisher": "Fondation Jean-Marc Probst pour Le Petit Prince",
         "lpid": "PP-7373",
         "language-spoken-in": "Belize, Guatemala",
-        "date-added": "Jan 21, 2025",
-        "acquired-from": "https://petit-prince-collection.com"
+        "date-added": "Jan 21, 2025"
       }
     },
     {
@@ -18652,8 +18258,7 @@
         "isbn13": "978-2-940793-00-6",
         "publisher": "Alliance Française",
         "lpid": "PP-7299",
-        "date-added": "Jan 21, 2025",
-        "acquired-from": "https://petit-prince-collection.com"
+        "date-added": "Jan 21, 2025"
       }
     },
     {
@@ -18669,8 +18274,7 @@
         "publisher": "Jota",
         "illustrator": "Marek Fisr",
         "lpid": "PP-7349",
-        "date-added": "Jan 21, 2025",
-        "acquired-from": "https://petit-prince-collection.com"
+        "date-added": "Jan 21, 2025"
       }
     },
     {
@@ -18738,7 +18342,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - experanto hard old 2.png",
         "language": "Esperanto",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - experanto hard old 2.png",
-        "acquired-from": "https://www.abebooks.com/first-edition/Eta-Princo-Kun-akvareloj-autoro-Petit/31694916192/bd",
         "date-added": "Feb 1 2025"
       }
     },
@@ -18754,8 +18357,7 @@
         "isbn13": "958-84-8168-578-7",
         "publisher": "Academia de la Llingua Asturiana",
         "lpid": "PP-6586",
-        "date-added": "2025-02-03",
-        "acquired-from": "Javier Tejerina's eBay storefront - https://www.ebay.es/sch/i.html?_nkw=little&LH_PrefLoc=1&_fss=1&_saslop=1&_sasl=paverius%2Cpaverius2%2Cilargira&LH_SpecificSeller=1&imm=1&_pgn=4"
+        "date-added": "2025-02-03"
       }
     },
     {
@@ -18770,8 +18372,7 @@
         "isbn13": "978-88-546-1397-3",
         "publisher": "Ibiskos Editrice Risolo",
         "lpid": "PP-4207",
-        "date-added": "2025-02-03",
-        "acquired-from": "Javier Tejerina's eBay storefront - https://www.ebay.es/sch/i.html?_nkw=little&LH_PrefLoc=1&_fss=1&_saslop=1&_sasl=paverius%2Cpaverius2%2Cilargira&LH_SpecificSeller=1&imm=1&_pgn=4"
+        "date-added": "2025-02-03"
       }
     },
     {
@@ -18786,8 +18387,7 @@
         "isbn13": "",
         "publisher": "Eudeshe",
         "lpid": "PP-5898",
-        "date-added": "2025-02-03",
-        "acquired-from": "Javier Tejerina's eBay storefront - https://www.ebay.es/sch/i.html?_nkw=little&LH_PrefLoc=1&_fss=1&_saslop=1&_sasl=paverius%2Cpaverius2%2Cilargira&LH_SpecificSeller=1&imm=1&_pgn=4"
+        "date-added": "2025-02-03"
       }
     },
     {
@@ -18802,8 +18402,7 @@
         "isbn13": "978-81-939067-1-2",
         "publisher": "Iris Books",
         "lpid": "PP-6084",
-        "date-added": "2025-02-03",
-        "acquired-from": "Javier Tejerina's eBay storefront - https://www.ebay.es/sch/i.html?_nkw=little&LH_PrefLoc=1&_fss=1&_saslop=1&_sasl=paverius%2Cpaverius2%2Cilargira&LH_SpecificSeller=1&imm=1&_pgn=4"
+        "date-added": "2025-02-03"
       }
     },
     {
@@ -18818,8 +18417,7 @@
         "isbn13": "978-985-7164-57-8",
         "publisher": "Vidavets Zmitser Kolas",
         "lpid": "PP-4540",
-        "date-added": "2025-02-03",
-        "acquired-from": "Javier Tejerina's eBay storefront - https://www.ebay.es/sch/i.html?_nkw=little&LH_PrefLoc=1&_fss=1&_saslop=1&_sasl=paverius%2Cpaverius2%2Cilargira&LH_SpecificSeller=1&imm=1&_pgn=4"
+        "date-added": "2025-02-03"
       }
     },
     {
@@ -18834,8 +18432,7 @@
         "isbn13": "957-622-100-5",
         "publisher": "Hann Colour",
         "lpid": "PP-2946",
-        "date-added": "2025-02-03",
-        "acquired-from": "Javier Tejerina's eBay storefront - https://www.ebay.es/sch/i.html?_nkw=little&LH_PrefLoc=1&_fss=1&_saslop=1&_sasl=paverius%2Cpaverius2%2Cilargira&LH_SpecificSeller=1&imm=1&_pgn=4"
+        "date-added": "2025-02-03"
       }
     },
     {
@@ -18850,8 +18447,7 @@
         "isbn13": "-",
         "publisher": "Summer Books",
         "lpid": "PP-5905",
-        "date-added": "2025-02-03",
-        "acquired-from": "Javier Tejerina's eBay storefront - https://www.ebay.es/sch/i.html?_nkw=little&LH_PrefLoc=1&_fss=1&_saslop=1&_sasl=paverius%2Cpaverius2%2Cilargira&LH_SpecificSeller=1&imm=1&_pgn=4"
+        "date-added": "2025-02-03"
       }
     },
     {
@@ -18866,8 +18462,7 @@
         "isbn13": "84-7148-168-5",
         "publisher": "Txertoa Argitaldaria",
         "lpid": "PP-1245",
-        "date-added": "2025-02-03",
-        "acquired-from": "Javier Tejerina's eBay storefront - https://www.ebay.es/sch/i.html?_nkw=little&LH_PrefLoc=1&_fss=1&_saslop=1&_sasl=paverius%2Cpaverius2%2Cilargira&LH_SpecificSeller=1&imm=1&_pgn=4"
+        "date-added": "2025-02-03"
       }
     },
     {
@@ -18896,8 +18491,7 @@
         "isbn13": "978-969-662-491-2",
         "publisher": "Nanha Shahzada",
         "lpid": "PP-7281",
-        "date-added": "2025-02-03",
-        "acquired-from": "Javier Tejerina's eBay storefront - https://www.ebay.es/sch/i.html?_nkw=little&LH_PrefLoc=1&_fss=1&_saslop=1&_sasl=paverius%2Cpaverius2%2Cilargira&LH_SpecificSeller=1&imm=1&_pgn=4"
+        "date-added": "2025-02-03"
       }
     },
     {
@@ -19132,7 +18726,7 @@
         "publisher": "Thai Quality Books",
         "lpid": "PP-5668",
         "comments": [
-          "Many thanks to Jean-Marc Probst"
+          "Many thanks to a well-known LP collector"
         ],
         "date-added": "2024-05-15"
       }
@@ -19160,9 +18754,6 @@
         "language": "Chechen",
         "translation-title": "",
         "translation-title-transliterated": "Zhima ela",
-        "comments": [
-          "https://www.petit-princep.cat/"
-        ],
         "translator": "Leças Abdulaev",
         "year": "2003, 2014, 2015",
         "publisher": "Respublikanskij Poligrafkombinat, or self-printed",
@@ -19274,8 +18865,7 @@
         "publication-location": "Lviv, Ukraine",
         "isbn13": "966-603-053-5",
         "lpid": "PP-0423",
-        "date-added": "Feb 17 2025",
-        "acquired-from": "https://www.ebay.com/usr/ukrainian_trade_house (https://www.ebay.com/str/kolobook)"
+        "date-added": "Feb 17 2025"
       }
     },
     {
@@ -19289,8 +18879,7 @@
         "publication-location": "Kyiv, Ukraine",
         "isbn13": "966-7657-93-0",
         "lpid": "PP-1817",
-        "date-added": "Feb 17 2025",
-        "acquired-from": "https://www.ebay.com/usr/ukrainian_trade_house (https://www.ebay.com/str/kolobook)"
+        "date-added": "Feb 17 2025"
       }
     },
     {
@@ -19305,8 +18894,7 @@
         "isbn13": "978-617-09-5050-5",
         "publisher": "Ранок",
         "lpid": "PP-5919",
-        "date-added": "Feb 17 2025",
-        "acquired-from": "https://www.ebay.com/usr/ukrainian_trade_house (https://www.ebay.com/str/kolobook)"
+        "date-added": "Feb 17 2025"
       }
     },
     {
@@ -20127,8 +19715,7 @@
         "lpid": "PP-6714",
         "quantity": 4,
         "format": "oversized hardcover",
-        "date-added": "Feb 19 2025",
-        "acquired-from": "https://chasmaistriv.com.ua/catalog/451/5608/"
+        "date-added": "Feb 19 2025"
       }
     },
     {
@@ -20165,8 +19752,7 @@
         "isbn13": "979-12-81388-90-1",
         "publisher": "Venture Edizioni",
         "lpid": "PP-7295",
-        "date-added": "Mar 1 2025",
-        "acquired-from": "https://www.venturaedizioni.it/prodotto/%e1%b5%8al-principin/"
+        "date-added": "Mar 1 2025"
       }
     },
     {
@@ -20183,7 +19769,6 @@
         "publication-country": "Germany",
         "publisher": "Edition Tintenfaß",
         "year": "2019, 2021",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "New German translation of the classic in a special edition to mark the occasion of the Gengenbach Advent Calendar 2019-2021.",
         "tintenfassId": "316"
       }
@@ -20590,8 +20175,7 @@
         "isbn13": "978-3-940168-19-1",
         "publisher": "Verlag M. Naumann",
         "lpid": "PP-0122",
-        "date-added": "Apr 8 2025",
-        "acquired-from": "https://www.abebooks.com/Bookstore-Online-Mattsies/51325731/sf?cm_sp=BOT-_-seller-_-sf"
+        "date-added": "Apr 8 2025"
       }
     },
     {
@@ -20607,8 +20191,7 @@
         "publisher": "Pavillon Books Limited",
         "illustrator": "Michael Foreman",
         "lpid": "PP-0435",
-        "date-added": "Apr 8 2025",
-        "acquired-from": "https://www.abebooks.com/WorldofBooks-Goring-By-Sea/51947087/sf?cm_sp=BOT-_-seller-_-sf"
+        "date-added": "Apr 8 2025"
       }
     },
     {
@@ -20623,8 +20206,7 @@
         "language": "English",
         "format": "pdf, epub (eBook)",
         "year": "2015 eBook from 1996 publication",
-        "date-added": "Apr 8 2025",
-        "acquired-from": "https://www.fantasticbooksstore.com/"
+        "date-added": "Apr 8 2025"
       }
     },
     {
@@ -20640,7 +20222,6 @@
         "publisher": "Ianua Editora",
         "lpid": "PP-4978",
         "date-added": "Apr 8 2025",
-        "acquired-from": "https://www.amazon.co.jp/-/en/dp/1790982073",
         "quantity": 2,
         "notes": [
           "Purchased and just-in-time printed at Amazon Japan"
@@ -20831,7 +20412,6 @@
         "lpid": "PP-7398",
         "publication-country": "Germany",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into Stellingwarfs, a variety of Dutch Low Saxon (Nedersaksisch), which is spoken in the south of the province of Friesland (Fryslân) in the Netherlands.",
         "tintenfassId": "474",
         "date-added": "May 15 2025"
@@ -20852,7 +20432,6 @@
         "subTitle": "",
         "publication-country": "Germany",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the Egerland dialect, a Bavarian dialect that was spoken between Eger, Karlsbad and Pilsen before the expulsion of ethnic Germans from the “Sudetenland” after 1945. The area of the historical Egerland is now mostly in the Czech Republic.",
         "tintenfassId": "475",
         "date-added": "May 15 2025"
@@ -20873,7 +20452,6 @@
         "subTitle": "Avec dés aquerelles ed’ l’auteur. Traductieon in picard",
         "publication-country": "Germany",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of “The Little Prince“ into Picardian, the language of the Ch’ti, a French dialect spoken in northern France and south-western Belgium.",
         "tintenfassId": "76",
         "date-added": "May 15 2025"
@@ -20892,7 +20470,6 @@
         "isbn13": "978-3-98651-092-3",
         "lpid": "PP-7399",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into Babanki, a bantoid language spoken by about 20,000 people of the Babanki ethnic group from the Cameroon grasslands.",
         "tintenfassId": "476",
         "date-added": "May 15 2025"
@@ -20910,7 +20487,6 @@
         "isbn13": "978-3-98651-094-7",
         "publisher": "Tintenfass",
         "lpid": "PP-7462",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into Gascon, a variety of Occitan spoken in the South of France, west of Toulouse.",
         "tintenfassId": "481",
         "date-added": "May 15 2025",
@@ -20932,7 +20508,6 @@
         "subTitle": "",
         "publication-country": "Germany",
         "publisher": "Edition Tintenfaß",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into the Portuguese dialect Oliventinu, which is spoken in south-west Spain on the border with Portugal around the town of Olivenza.",
         "tintenfassId": "480",
         "date-added": "May 15 2025",
@@ -20954,7 +20529,6 @@
         "publisher": "Edition Tintenfaß",
         "translator": "Naaoutchoué, Fred; Diémène, Anna",
         "year": "2025",
-        "acquired-from": "https://editiontintenfass.de",
         "description": "Translation of the classic into one of the 28 (!) languages of the Kanak, the indigenous Melanesian people of New Caledonia in the south-west Pacific. The language group belongs to the oceanic languages and has around 7,000 speakers, most of whom live in the northern province of the island.",
         "language-spoken-in": "New Caledonia",
         "tintenfassId": "482",
@@ -21237,7 +20811,7 @@
         "publisher": "Safar Amir Khan",
         "lpid": "PP-7302",
         "comments": [
-          "Thanks to Clyde"
+          "Thanks to Sherman"
         ],
         "date-added": "Sept 22, 2025"
       }
@@ -21249,10 +20823,9 @@
         "language": "Luxemburgish (not on LP foundation yet)",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - De Klenge Prënz - Luxemburgish (not on LP foundation yet).png",
         "comments": [
-          "Thanks to Clyde for guiding me to it",
+          "Thanks to Sherman for guiding me to it",
           "Not on LP foundation yet"
         ],
-        "acquired-from": "Ernster, Cloche d'Or Shoppping Center, Luxembourg",
         "date-added": "Sept 22, 2025"
       }
     },
@@ -21265,7 +20838,7 @@
         "largeImageUrl2": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Der Kleine Prinz - German DVD (2015) WB Til Schweiger, Matthias Schweighöfer, Mark Osborne back cover.png",
         "smallImageUrl2": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Der Kleine Prinz - German DVD (2015) WB Til Schweiger, Matthias Schweighöfer, Mark Osborne back cover.png",
         "comments": [
-          "Thanks to Clyde",
+          "Thanks to Sherman",
           "EAN 5051890302700",
           "Warner Bros 2015",
           "Til Schweiger and Matthias Schweighöfer",
@@ -21289,7 +20862,7 @@
         "language": "German",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Der Kleine Prinz - German PP-0227 no dust jacket.png",
         "comments": [
-          "Thanks to Clyde!",
+          "Thanks to Sherman!",
           "NOTES: No dust jacket; inscription written inside front cover in German"
         ],
         "date-added": "Sept 22, 2025"
@@ -21308,7 +20881,7 @@
         "publisher": "Edition Tintenfass",
         "lpid": "PP-2505",
         "comments": [
-          "Thanks to Clyde"
+          "Thanks to Sherman"
         ],
         "date-added": "Sept 22, 2025"
       }
@@ -21326,7 +20899,7 @@
         "publisher": "Mireva Publications",
         "lpid": "PP-265",
         "comments": [
-          "Thanks to Clyde"
+          "Thanks to Sherman"
         ],
         "date-added": "Sept 22, 2025"
       }
@@ -21344,7 +20917,7 @@
         "publisher": "Miller Distributors Ltd",
         "lpid": "PP-5026",
         "comments": [
-          "Thanks to Clyde"
+          "Thanks to Sherman"
         ],
         "date-added": "Sept 22, 2025"
       }
@@ -21362,7 +20935,7 @@
         "publisher": "Giulio Einaudi Editore",
         "lpid": "PP-3245",
         "comments": [
-          "Thanks to Clyde"
+          "Thanks to Sherman"
         ],
         "date-added": "Sept 22, 2025"
       }
@@ -21380,7 +20953,7 @@
         "publisher": "Ediçôes ASA II SA",
         "lpid": "PP-6064",
         "comments": [
-          "Thanks to Clyde"
+          "Thanks to Sherman"
         ],
         "date-added": "Sept 22, 2025"
       }
@@ -21391,7 +20964,6 @@
         "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - L Princepico - Mirandês.jpg",
         "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - L Princepico - Mirandês.jpg",
         "comments": [
-          "was on https://www.leslanguesdupetitprince.net/doubles",
           "was available at: https://www.abebooks.com/9789892313269/PRINCEPICO-MIRANDES-ANTOINE-SAINT-EXUPERY-9892313267/plp for the everyday low price of $1,600 !!",
           "was available at: Amazon",
           "reprint of 2021 appears to have same ISBN"
@@ -21421,7 +20993,7 @@
         "publisher": "Wydawnictwo Olesiejuk",
         "lpid": "PP-6716",
         "comments": [
-          "Thanks to Clyde"
+          "Thanks to Sherman"
         ],
         "date-added": "Sept 22, 2025"
       }
@@ -21439,7 +21011,7 @@
         "publisher": "Livraria Lello",
         "lpid": "PP-6750",
         "comments": [
-          "Thanks to Clyde"
+          "Thanks to Sherman"
         ],
         "date-added": "Sept 22, 2025"
       }
@@ -21457,7 +21029,7 @@
         "publisher": "Luigi Pellegrini Editore",
         "lpid": "PP-7350",
         "comments": [
-          "Thanks to Clyde"
+          "Thanks to Sherman"
         ],
         "date-added": "Sept 22, 2025"
       }
@@ -21596,9 +21168,6 @@
         "lpid": "PP-5009",
         "translation-title-transliterated": "Bäläkäy şahzat",
         "search-words": "balakay belekey sahzat shahzat",
-        "comments": [
-          "http://petit-prince.at"
-        ],
         "publisher": "self-edited",
         "translation-title": "Бәләкәй шаһзат",
         "publication-location": "Spain"
@@ -22204,9 +21773,8 @@
           "isbn13": "",
           "publisher": "Desde Tuma",
           "lpid": "PP-6748",
-          "acquired-from": "https://petit-prince-collection.com/",
           "comments": [
-            "Many thanks to Jean-Marc Probst"
+            "Many thanks to a well-known LP collector"
           ],
           "date-added": "2024-02-03"
         }

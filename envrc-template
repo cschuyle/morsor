@@ -31,7 +31,7 @@ export AWS_SECRET_ACCESS_KEY=...
 # Docker image settings (deploy/image.sh)
 # Build platform (default linux/amd64: what Render runs).
 #export MORSOR_ARCHITECTURE=linux/amd64
-# Image repository and name (default cschuyle/morsor).
-#export MORSOR_REGISTRY=cschuyle/morsor
+# Image repository and name (required by deploy/image.sh).
+#export MORSOR_REGISTRY=your-dockerhub-user/morsor
 # Image version (default: the deploy time in UTC and the commit).
 #export MORSOR_VERSION=latest

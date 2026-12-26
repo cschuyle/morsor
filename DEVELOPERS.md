@@ -135,7 +135,7 @@ The script `deploy/image.sh` builds the image, pushes it to a registry, tags the
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `MORSOR_REGISTRY` | `cschuyle/morsor` | Image repository used for tagging and push (e.g. `myregistry.io/user/morsor`). |
+| `MORSOR_REGISTRY` | required | Image repository used for tagging and push (e.g. `myregistry.io/user/morsor`). |
 | `MORSOR_VERSION` | deploy time (UTC) and commit, e.g. `2026-12-20_19.10.00_abc1234` | Image tag; also pushed as `latest`. |
 | `MORSOR_ARCHITECTURE` | `linux/amd64` | Docker build platform (what Render runs). |
 
@@ -205,7 +205,7 @@ vinyl                                                                           
 ```
 ➜ ./scripts/morsor-cli local-trove /path/to/local/directory
 troveId	local-568fbc8c-acc1-447a-9e3e-389bbf6a338f
-name	/Volumes/cschuyle/Noncloud-Data/video/_Handbreakme
+name	/path/to/local/directory
 ```
 
 _Notice that the output contains the ID of the new ephemeral trove created by the command_

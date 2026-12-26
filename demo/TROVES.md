@@ -72,6 +72,6 @@ Audible) can come later.
 | Movie posters | TMDB, linked (`image.tmdb.org`, by TMDB id)               | TMDB logo and "This product uses the TMDB API but is not endorsed or certified by TMDB." |
 | Book covers   | Open Library Covers API, linked (`covers.openlibrary.org`, by cover id or OLID, not ISBN) | "Book covers from Open Library." |
 | Album art     | Cover Art Archive, linked (`coverartarchive.org`, by MusicBrainz release id) | "Album art from the Cover Art Archive." |
-| Little Prince | Carl's own photos of his copies, linked from the S3 bucket the fixtures use | none needed                                                   |
+| Little Prince | The author's own photos of the copies, linked from the S3 bucket the fixtures use | none needed                                                   |
 
 Separate from `fixtures/data`, which serves development and tests.

@@ -57,3 +57,15 @@ Change: keep `-` and `_` (strip only other punctuation), still lowercase and tur
 Guests are read-only at first (the demo troves are canned, in the app's resources). Later: each
 guest session gets its own in-memory H2 database, seeded from the demo troves, so a visitor can
 edit troves and save searches without touching anyone else's. It goes when the session ends.
+
+## Trove icons: map them outside the app and the troves
+
+Default thumbnails come from hardwired heuristics on the trove id (`troveDefaultThumbnails.ts`):
+"netflix" in the id gets the Netflix icon, and so on. The rules have to name some troves outright
+to keep today's icons, which puts part of the trove inventory in this repo.
+
+Instead, keep the trove-to-icon mapping outside both this app and whatever produces the troves
+(moocho): its own file or source, loaded at startup like the troves, e.g. a list of id patterns and
+the icon each gets. The app keeps only its icon set and the code that applies the mapping; the
+troves stay independent of the app. Longer term, the trove schema could say explicitly what kind
+of trove it is (source service, media type), and the mapping could key on that instead of on ids.

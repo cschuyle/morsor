@@ -394,8 +394,8 @@ export default function TroveGroups() {
       <footer className="app-footer">
         <span className="app-footer-text">
           GitHub:{' '}
-          <a target="_blank" rel="noopener noreferrer" href="https://github.com/cschuyle/morsor">
-            https://github.com/cschuyle/morsor
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/carlschuyler/morsor">
+            https://github.com/carlschuyler/morsor
           </a>
           {' · '}
           Version {APP_VERSION}

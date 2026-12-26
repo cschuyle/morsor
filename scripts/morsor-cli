@@ -2527,7 +2527,7 @@ EXAMPLES
                 query=*&page=0&size=10
 
 SEE ALSO
-       https://github.com/cschuyle/morsor
+       https://github.com/carlschuyler/morsor
 
 """.strip()
 
