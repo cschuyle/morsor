@@ -28,8 +28,7 @@ FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 RUN adduser -D -s /bin/sh appuser
 COPY --from=builder /app/build/libs/*.jar app.jar
-COPY fixtures fixtures
-ENV MORSOR_TROVE_SOURCE=file:./fixtures/data/*.json
+# No troves in the image: set MORSOR_TROVE_SOURCE (a demo, MORSOR_DEMO=true, has its own).
 USER appuser
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]

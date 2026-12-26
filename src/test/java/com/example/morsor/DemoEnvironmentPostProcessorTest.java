@@ -21,12 +21,20 @@ class DemoEnvironmentPostProcessorTest {
     }
 
     @Test
-    void whatIsSetExplicitlyWins() {
+    void aDemoServesOnlyTheDemoTrovesWhateverIsSet() {
         MockEnvironment env = run(new MockEnvironment()
                 .withProperty("MORSOR_DEMO", "true")
-                .withProperty("MORSOR_TROVE_SOURCE", "file:./x/*.json")
+                .withProperty("MORSOR_TROVE_SOURCE", "file:./fixtures/data/*.json")
+                .withProperty("morsor.trove.source", "s3://bucket"));
+        assertEquals(DemoEnvironmentPostProcessor.DEMO_TROVES, env.getProperty("MORSOR_TROVE_SOURCE"));
+        assertEquals(DemoEnvironmentPostProcessor.DEMO_TROVES, env.getProperty("morsor.trove.source"));
+    }
+
+    @Test
+    void aDatabaseSetExplicitlyWins() {
+        MockEnvironment env = run(new MockEnvironment()
+                .withProperty("MORSOR_DEMO", "true")
                 .withProperty("MORSOR_DATABASE_URL", "postgresql://u:p@h/db"));
-        assertEquals("file:./x/*.json", env.getProperty("MORSOR_TROVE_SOURCE"));
         assertNull(env.getProperty("spring.datasource.url"));
     }
 
