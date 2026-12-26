@@ -4,20 +4,20 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.net.URI;
-import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
+import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -43,11 +43,14 @@ public class GuestLoginController {
             """;
 
     private final GuestLinks guestLinks;
+    private final GuestTokens guestTokens;
     private final boolean demo;
     private final SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
 
-    public GuestLoginController(GuestLinks guestLinks, @Value("${morsor.demo:false}") boolean demo) {
+    public GuestLoginController(GuestLinks guestLinks, GuestTokens guestTokens,
+                                @Value("${morsor.demo:false}") boolean demo) {
         this.guestLinks = guestLinks;
+        this.guestTokens = guestTokens;
         this.demo = demo;
     }
 
@@ -72,11 +75,33 @@ public class GuestLoginController {
         }
         request.getSession(true);
         SecurityContext context = SecurityContextHolder.createEmptyContext();
-        context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(
-                Guests.USERNAME, null, List.of(new SimpleGrantedAuthority(Guests.ROLE))));
+        context.setAuthentication(Guests.authentication());
         SecurityContextHolder.setContext(context);
         securityContextRepository.saveContext(context, request, response);
         log.info("Guest signed in");
         return ResponseEntity.status(HttpStatus.SEE_OTHER).location(URI.create("/")).build();
+    }
+
+    public record GuestTokenRequest(String t) {}
+
+    /**
+     * {@code POST /api/auth/guest-token} with {@code {"t": "<guest link token>"}}: for an app signing a guest in
+     * through morsor (on a demo instance). 200 {@code {"token", "username"}}: a read-only guest API token, good for a
+     * day; 403 for a bad or used link; 404 when this isn't a demo.
+     */
+    @PostMapping("/api/auth/guest-token")
+    public ResponseEntity<Map<String, String>> guestToken(@RequestBody(required = false) GuestTokenRequest body) {
+        if (!demo) {
+            return ResponseEntity.notFound().build();
+        }
+        if (!guestLinks.isConfigured()) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("error", "guest access isn't set up"));
+        }
+        if (body == null || !guestLinks.open(body.t())) {
+            log.info("Guest link refused (app)");
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "expired_link"));
+        }
+        log.info("Guest token issued");
+        return ResponseEntity.ok(Map.of("token", guestTokens.issue(), "username", Guests.USERNAME));
     }
 }

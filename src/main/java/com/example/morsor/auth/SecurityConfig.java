@@ -6,6 +6,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationServiceException;
+import org.springframework.security.authorization.AuthorizationDecision;
+import org.springframework.security.authorization.AuthorizationManager;
+import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -49,6 +52,9 @@ public class SecurityConfig {
     @Value("${app.cors.allowed-origins:}")
     private String allowedOriginsConfig;
 
+    @Value("${morsor.demo:false}")
+    private boolean demo;
+
     private final CustomUserDetailsService userDetailsService;
     private final ApiTokenAuthenticationFilter apiTokenAuthenticationFilter;
 
@@ -84,6 +90,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         // CSRF in cookie so SPA can read and send X-XSRF-TOKEN header
         var csrfRepo = csrfTokenRepository();
+        AuthorizationManager<RequestAuthorizationContext> apiAccess =
+                new GuestAccessAuthorizationManager(new StreamAwareAuthorizationManager());
         var requestHandler = new CsrfTokenRequestAttributeHandler();
         requestHandler.setCsrfRequestAttributeName("_csrf");
 
@@ -95,7 +103,7 @@ public class SecurityConfig {
                 // CLI and other stateless clients use Bearer only (no X-XSRF-TOKEN cookie flow).
                 .ignoringRequestMatchers(bearerTokenPresentMatcher())
                 // App sign-in takes credentials in the body and uses no session, so there's nothing to forge.
-                .ignoringRequestMatchers("/api/auth/app-login"))
+                .ignoringRequestMatchers("/api/auth/app-login", "/api/auth/guest-token"))
 
             // Cursor let me get away with this wihtout noticing a thing. Baaaad Cursor! Also, Bad Me for trusting it
             // .authorizeHttpRequests(auth -> auth
@@ -117,8 +125,11 @@ public class SecurityConfig {
                 .requestMatchers("/assets/**").permitAll() // Because, Vite.
                 .requestMatchers("/@vite/**").permitAll() // Because, Vite.
                 .requestMatchers(HttpMethod.GET, "/login/guest").permitAll()
-                .requestMatchers("/api/**").access(
-                        new GuestAccessAuthorizationManager(new StreamAwareAuthorizationManager()))
+                .requestMatchers(HttpMethod.POST, "/api/auth/guest-token").permitAll()
+                // A demo's troves are canned and public: other demo apps (brdzai) read them without signing in.
+                .requestMatchers(HttpMethod.GET, "/api/troves", "/api/troves/*")
+                        .access(demo ? (authentication, ctx) -> new AuthorizationDecision(true) : apiAccess)
+                .requestMatchers("/api/**").access(apiAccess)
                 .anyRequest().authenticated()
             )
             .exceptionHandling(ex -> ex

@@ -27,11 +27,14 @@ public class ApiTokenAuthenticationFilter extends OncePerRequestFilter {
 
     private final ApiTokenRepository apiTokenRepository;
     private final TokenHashService tokenHashService;
+    private final GuestTokens guestTokens;
 
     public ApiTokenAuthenticationFilter(ApiTokenRepository apiTokenRepository,
-                                        TokenHashService tokenHashService) {
+                                        TokenHashService tokenHashService,
+                                        GuestTokens guestTokens) {
         this.apiTokenRepository = apiTokenRepository;
         this.tokenHashService = tokenHashService;
+        this.guestTokens = guestTokens;
     }
 
     @Override
@@ -48,7 +51,9 @@ public class ApiTokenAuthenticationFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader(AUTHORIZATION);
         if (authHeader != null && authHeader.startsWith(BEARER)) {
             String token = authHeader.substring(BEARER.length()).trim();
-            if (!token.isEmpty()) {
+            if (guestTokens.isValid(token)) {
+                SecurityContextHolder.getContext().setAuthentication(Guests.authentication());
+            } else if (!token.isEmpty()) {
                 String hash = tokenHashService.hash(token);
                 apiTokenRepository.findUserByTokenHash(hash)
                         .filter(User::isEnabled)

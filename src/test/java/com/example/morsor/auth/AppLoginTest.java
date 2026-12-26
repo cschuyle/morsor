@@ -151,5 +151,8 @@ class AppLoginTest {
     void noGuestLinksOutsideADemo() throws Exception {
         mvc.perform(get("/login/guest").param("t", GuestLinks.sign("k", 4_000_000_000L, "n")))
                 .andExpect(status().isNotFound());
+        mvc.perform(post("/api/auth/guest-token").contentType(MediaType.APPLICATION_JSON).content("{\"t\":\"x.y\"}"))
+                .andExpect(status().isNotFound());
+        mvc.perform(get("/api/troves")).andExpect(status().isUnauthorized());
     }
 }

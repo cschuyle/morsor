@@ -112,4 +112,32 @@ class GuestAccessTest {
         mvc.perform(get("/api/saved-queries").session(session))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
     }
+
+    @Test
+    void anAppTradesAGuestLinkForAReadOnlyToken() throws Exception {
+        String body = "{\"t\":\"" + link("app") + "\"}";
+        String reply = mvc.perform(post("/api/auth/guest-token").contentType("application/json").content(body))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.username").value(Guests.USERNAME))
+                .andReturn().getResponse().getContentAsString();
+        String token = reply.replaceAll(".*\"token\":\"([^\"]+)\".*", "$1");
+        mvc.perform(post("/api/auth/guest-token").contentType("application/json").content(body))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/api/auth/me").header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.username").value(Guests.USERNAME));
+        mvc.perform(post("/api/dynamic-troves/demo-vids-wish-list/items").header("Authorization", "Bearer " + token)
+                        .contentType("application/json").content("{\"title\":\"Stalker (1979)\"}"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error").value("not_in_demo"));
+        mvc.perform(get("/api/auth/me").header("Authorization", "Bearer not-a-token"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void otherDemoAppsReadTheTrovesWithoutSigningIn() throws Exception {
+        mvc.perform(get("/api/troves")).andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].id", hasItem("demo-vids-wish-list")));
+        mvc.perform(get("/api/troves/imdb-demo-watchlist")).andExpect(status().isOk());
+        mvc.perform(get("/api/search").param("query", "x")).andExpect(status().isUnauthorized());
+    }
 }
