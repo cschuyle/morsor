@@ -40,6 +40,9 @@ public class SavedQueryController {
 
     @GetMapping
     public ResponseEntity<?> list() {
+        if (Guests.isGuest()) {
+            return ResponseEntity.ok(List.of());
+        }
         Optional<User> user = currentUser();
         if (user.isEmpty()) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();

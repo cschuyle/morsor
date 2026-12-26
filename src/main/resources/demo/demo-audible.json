@@ -1,0 +1,172 @@
+{
+ "id": "demo-audible",
+ "name": "Audible",
+ "shortName": "Audible",
+ "columns": [
+  "author",
+  "language",
+  "duration"
+ ],
+ "items": [
+  {
+   "audiobook": {
+    "title": "Собачье сердце",
+    "author": "Михаил Булгаков",
+    "language": "Russian",
+    "duration": "4h 12m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Братья Карамазовы",
+    "author": "Фёдор Достоевский",
+    "language": "Russian",
+    "duration": "38h 40m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Мастер и Маргарита",
+    "author": "Михаил Булгаков",
+    "language": "Russian",
+    "duration": "16h 5m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Анна Каренина",
+    "author": "Лев Толстой",
+    "language": "Russian",
+    "duration": "35h 50m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "language": "English",
+    "duration": "11h 5m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Lo Hobbit",
+    "author": "J.R.R. Tolkien",
+    "language": "Italian",
+    "duration": "10h 30m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Harry Potter and the Philosopher's Stone",
+    "author": "J.K. Rowling",
+    "language": "English",
+    "duration": "8h 18m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Harry Potter y la piedra filosofal",
+    "author": "J.K. Rowling",
+    "language": "Spanish",
+    "duration": "8h 45m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Il nome della rosa",
+    "author": "Umberto Eco",
+    "language": "Italian",
+    "duration": "22h 10m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "L'amica geniale",
+    "author": "Elena Ferrante",
+    "language": "Italian",
+    "duration": "13h 40m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "My Brilliant Friend",
+    "author": "Elena Ferrante",
+    "language": "English",
+    "duration": "12h 52m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Cien años de soledad",
+    "author": "Gabriel García Márquez",
+    "language": "Spanish",
+    "duration": "15h 20m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "La sombra del viento",
+    "author": "Carlos Ruiz Zafón",
+    "language": "Spanish",
+    "duration": "19h 2m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Le Comte de Monte-Cristo",
+    "author": "Alexandre Dumas",
+    "language": "French",
+    "duration": "52h 30m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Les Misérables",
+    "author": "Victor Hugo",
+    "language": "French",
+    "duration": "60h 15m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "language": "English",
+    "duration": "2h 40m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Le avventure di Pinocchio",
+    "author": "Carlo Collodi",
+    "language": "Italian",
+    "duration": "5h 10m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Il barone rampante",
+    "author": "Italo Calvino",
+    "language": "Italian",
+    "duration": "8h 25m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "language": "English",
+    "duration": "15h 17m"
+   }
+  },
+  {
+   "audiobook": {
+    "title": "Momo",
+    "author": "Michael Ende",
+    "language": "German",
+    "duration": "6h 55m"
+   }
+  }
+ ]
+}

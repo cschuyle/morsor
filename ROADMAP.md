@@ -51,3 +51,9 @@ Creating a dynamic trove by name builds its id with `SearchDataService.normalize
 
 Change: keep `-` and `_` (strip only other punctuation), still lowercase and turn whitespace into `-`. Existing ids stay as they are; only new troves are affected. Converted troves already keep their original id.
 
+
+## Demo: let guests edit
+
+Guests are read-only at first (the demo troves are canned, in the app's resources). Later: each
+guest session gets its own in-memory H2 database, seeded from the demo troves, so a visitor can
+edit troves and save searches without touching anyone else's. It goes when the session ends.

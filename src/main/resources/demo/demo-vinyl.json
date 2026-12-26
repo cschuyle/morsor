@@ -1,0 +1,151 @@
+{
+ "id": "demo-vinyl",
+ "name": "Vinyl",
+ "shortName": "Vinyl",
+ "columns": [
+  "artist",
+  "year"
+ ],
+ "items": [
+  {
+   "album": {
+    "title": "Kind of Blue",
+    "artist": "Miles Davis",
+    "year": "1959"
+   }
+  },
+  {
+   "album": {
+    "title": "Abbey Road",
+    "artist": "The Beatles",
+    "year": "1969"
+   }
+  },
+  {
+   "album": {
+    "title": "Rumours",
+    "artist": "Fleetwood Mac",
+    "year": "1977"
+   }
+  },
+  {
+   "album": {
+    "title": "The Dark Side of the Moon",
+    "artist": "Pink Floyd",
+    "year": "1973"
+   }
+  },
+  {
+   "album": {
+    "title": "Blue",
+    "artist": "Joni Mitchell",
+    "year": "1971"
+   }
+  },
+  {
+   "album": {
+    "title": "Getz/Gilberto",
+    "artist": "Stan Getz & João Gilberto",
+    "year": "1964"
+   }
+  },
+  {
+   "album": {
+    "title": "Elis & Tom",
+    "artist": "Elis Regina & Antônio Carlos Jobim",
+    "year": "1974"
+   }
+  },
+  {
+   "album": {
+    "title": "Buena Vista Social Club",
+    "artist": "Buena Vista Social Club",
+    "year": "1997"
+   }
+  },
+  {
+   "album": {
+    "title": "Il buono, il brutto, il cattivo",
+    "artist": "Ennio Morricone",
+    "year": "1966"
+   }
+  },
+  {
+   "album": {
+    "title": "C'era una volta il West",
+    "artist": "Ennio Morricone",
+    "year": "1968"
+   }
+  },
+  {
+   "album": {
+    "title": "Anima latina",
+    "artist": "Lucio Battisti",
+    "year": "1974"
+   }
+  },
+  {
+   "album": {
+    "title": "La buona novella",
+    "artist": "Fabrizio De André",
+    "year": "1970"
+   }
+  },
+  {
+   "album": {
+    "title": "Paris milonga",
+    "artist": "Paolo Conte",
+    "year": "1981"
+   }
+  },
+  {
+   "album": {
+    "title": "Histoire de Melody Nelson",
+    "artist": "Serge Gainsbourg",
+    "year": "1971"
+   }
+  },
+  {
+   "album": {
+    "title": "Tous les garçons et les filles",
+    "artist": "Françoise Hardy",
+    "year": "1962"
+   }
+  },
+  {
+   "album": {
+    "title": "Trans-Europe Express",
+    "artist": "Kraftwerk",
+    "year": "1977"
+   }
+  },
+  {
+   "album": {
+    "title": "Libertango",
+    "artist": "Astor Piazzolla",
+    "year": "1974"
+   }
+  },
+  {
+   "album": {
+    "title": "Transa",
+    "artist": "Caetano Veloso",
+    "year": "1972"
+   }
+  },
+  {
+   "album": {
+    "title": "África Brasil",
+    "artist": "Jorge Ben",
+    "year": "1976"
+   }
+  },
+  {
+   "album": {
+    "title": "OK Computer",
+    "artist": "Radiohead",
+    "year": "1997"
+   }
+  }
+ ]
+}

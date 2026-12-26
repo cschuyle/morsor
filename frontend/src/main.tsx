@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import './index.css'
 import { RequireAuth } from './RequireAuth'
+import { installNotInDemoNotice } from './demoNotice'
+
+installNotInDemoNotice()
 
 // Each page is its own file, fetched when its route is first opened: a device downloads the
 // desktop or the mobile page, not both.

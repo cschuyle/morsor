@@ -83,6 +83,9 @@ public class AuthController {
         if (username == null || username.isBlank() || "anonymousUser".equalsIgnoreCase(username)) {
             return ResponseEntity.ok(Map.of("authenticated", false));
         }
+        if (Guests.isGuest(auth)) {
+            return ResponseEntity.ok(Map.of("authenticated", true, "guest", true));
+        }
         try {
             Optional<User> user = userRepository.findByUsername(username);
             if (user.isEmpty()) {

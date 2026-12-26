@@ -116,7 +116,9 @@ public class SecurityConfig {
                 .requestMatchers("/login", "/favicon.ico", "/favicon.png", "/apple-touch-icon.png").permitAll()
                 .requestMatchers("/assets/**").permitAll() // Because, Vite.
                 .requestMatchers("/@vite/**").permitAll() // Because, Vite.
-                .requestMatchers("/api/**").access(new StreamAwareAuthorizationManager())
+                .requestMatchers(HttpMethod.GET, "/login/guest").permitAll()
+                .requestMatchers("/api/**").access(
+                        new GuestAccessAuthorizationManager(new StreamAwareAuthorizationManager()))
                 .anyRequest().authenticated()
             )
             .exceptionHandling(ex -> ex
@@ -139,7 +141,10 @@ public class SecurityConfig {
                     if (isApiRequestPath(request)) {
                         response.setStatus(HttpStatus.FORBIDDEN.value());
                         response.setContentType("application/json");
-                        response.getWriter().write("{\"error\":\"forbidden\"}");
+                        // The page tells a guest "not available in the demo" when it sees this.
+                        response.getWriter().write(Guests.isGuest()
+                                ? "{\"error\":\"not_in_demo\"}"
+                                : "{\"error\":\"forbidden\"}");
                         return;
                     }
                     response.sendError(HttpStatus.FORBIDDEN.value());

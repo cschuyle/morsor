@@ -1,0 +1,172 @@
+{
+ "id": "amazon-demo-wish-list",
+ "name": "Amazon: Wish list",
+ "shortName": "Amazon Wish List",
+ "columns": [
+  "author",
+  "language",
+  "format"
+ ],
+ "items": [
+  {
+   "book": {
+    "title": "L'amica geniale",
+    "author": "Elena Ferrante",
+    "language": "Italian",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "Storia del nuovo cognome",
+    "author": "Elena Ferrante",
+    "language": "Italian",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "Se una notte d'inverno un viaggiatore",
+    "author": "Italo Calvino",
+    "language": "Italian",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "Il deserto dei Tartari",
+    "author": "Dino Buzzati",
+    "language": "Italian",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "La coscienza di Zeno",
+    "author": "Italo Svevo",
+    "language": "Italian",
+    "format": "Kindle"
+   }
+  },
+  {
+   "book": {
+    "title": "Il Gattopardo",
+    "author": "Giuseppe Tomasi di Lampedusa",
+    "language": "Italian",
+    "format": "Hardcover"
+   }
+  },
+  {
+   "book": {
+    "title": "Lessico famigliare",
+    "author": "Natalia Ginzburg",
+    "language": "Italian",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "Il Signore degli Anelli",
+    "author": "J.R.R. Tolkien",
+    "language": "Italian",
+    "format": "Hardcover"
+   }
+  },
+  {
+   "book": {
+    "title": "Through the Looking-Glass",
+    "author": "Lewis Carroll",
+    "language": "English",
+    "format": "Hardcover"
+   }
+  },
+  {
+   "book": {
+    "title": "Alicia a través del espejo",
+    "author": "Lewis Carroll",
+    "language": "Spanish",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "Der kleine Hobbit",
+    "author": "J.R.R. Tolkien",
+    "language": "German",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "Rayuela",
+    "author": "Julio Cortázar",
+    "language": "Spanish",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "Ficciones",
+    "author": "Jorge Luis Borges",
+    "language": "Spanish",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "Pedro Páramo",
+    "author": "Juan Rulfo",
+    "language": "Spanish",
+    "format": "Kindle"
+   }
+  },
+  {
+   "book": {
+    "title": "La casa de los espíritus",
+    "author": "Isabel Allende",
+    "language": "Spanish",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "Les Fleurs du mal",
+    "author": "Charles Baudelaire",
+    "language": "French",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "Le Grand Meaulnes",
+    "author": "Alain-Fournier",
+    "language": "French",
+    "format": "Kindle"
+   }
+  },
+  {
+   "book": {
+    "title": "Война и мир",
+    "author": "Лев Толстой",
+    "language": "Russian",
+    "format": "Hardcover"
+   }
+  },
+  {
+   "book": {
+    "title": "Преступление и наказание",
+    "author": "Фёдор Достоевский",
+    "language": "Russian",
+    "format": "Paperback"
+   }
+  },
+  {
+   "book": {
+    "title": "Die unendliche Geschichte",
+    "author": "Michael Ende",
+    "language": "German",
+    "format": "Hardcover"
+   }
+  }
+ ]
+}

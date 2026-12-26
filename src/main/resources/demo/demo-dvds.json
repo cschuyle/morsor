@@ -1,0 +1,293 @@
+{
+ "id": "demo-dvds",
+ "name": "DVDs",
+ "shortName": "DVDs",
+ "columns": [
+  "year",
+  "subtitles",
+  "location"
+ ],
+ "items": [
+  {
+   "video": {
+    "title": "Cinema Paradiso (1988)",
+    "year": "1988",
+    "imdbId": "tt0095765",
+    "subtitles": [
+     "ita",
+     "eng",
+     "deu",
+     "pol"
+    ],
+    "location": "Shelf A1"
+   }
+  },
+  {
+   "video": {
+    "title": "Life Is Beautiful (1997)",
+    "year": "1997",
+    "imdbId": "tt0118799",
+    "subtitles": [
+     "ita",
+     "eng"
+    ],
+    "location": "Shelf A2"
+   }
+  },
+  {
+   "video": {
+    "title": "Il Postino (1994)",
+    "year": "1994",
+    "imdbId": "tt0110877",
+    "subtitles": [
+     "ita",
+     "eng"
+    ],
+    "location": "Shelf A3"
+   }
+  },
+  {
+   "video": {
+    "title": "La Dolce Vita (1960)",
+    "year": "1960",
+    "imdbId": "tt0053779",
+    "subtitles": [
+     "ita",
+     "eng",
+     "fra",
+     "swe",
+     "spa",
+     "por"
+    ],
+    "location": "Shelf B1"
+   }
+  },
+  {
+   "video": {
+    "title": "Bicycle Thieves (1948)",
+    "year": "1948",
+    "imdbId": "tt0040522",
+    "subtitles": [
+     "ita",
+     "eng"
+    ],
+    "location": "Shelf B2"
+   }
+  },
+  {
+   "video": {
+    "title": "The Good, the Bad and the Ugly (1966)",
+    "year": "1966",
+    "imdbId": "tt0060196",
+    "subtitles": [
+     "ita",
+     "eng"
+    ],
+    "location": "Shelf A1"
+   }
+  },
+  {
+   "video": {
+    "title": "Mediterraneo (1991)",
+    "year": "1991",
+    "imdbId": "tt0102426",
+    "subtitles": [
+     "ita",
+     "eng",
+     "pol",
+     "fra",
+     "por"
+    ],
+    "location": "Shelf A2"
+   }
+  },
+  {
+   "video": {
+    "title": "La Strada (1954)",
+    "year": "1954",
+    "imdbId": "tt0047528",
+    "subtitles": [
+     "ita",
+     "eng"
+    ],
+    "location": "Shelf A3"
+   }
+  },
+  {
+   "video": {
+    "title": "Amélie (2001)",
+    "year": "2001",
+    "imdbId": "tt0211915",
+    "subtitles": [
+     "fra",
+     "eng",
+     "pol",
+     "ita",
+     "spa",
+     "por"
+    ],
+    "location": "Shelf B1"
+   }
+  },
+  {
+   "video": {
+    "title": "Volver (2006)",
+    "year": "2006",
+    "imdbId": "tt0441909",
+    "subtitles": [
+     "spa",
+     "eng",
+     "ita",
+     "ell",
+     "pol",
+     "tur"
+    ],
+    "location": "Shelf B2"
+   }
+  },
+  {
+   "video": {
+    "title": "Amores Perros (2000)",
+    "year": "2000",
+    "imdbId": "tt0245712",
+    "subtitles": [
+     "spa",
+     "eng",
+     "ita"
+    ],
+    "location": "Shelf A1"
+   }
+  },
+  {
+   "video": {
+    "title": "City of God (2002)",
+    "year": "2002",
+    "imdbId": "tt0317248",
+    "subtitles": [
+     "por",
+     "eng",
+     "fra",
+     "nld",
+     "pol",
+     "tur"
+    ],
+    "location": "Shelf A2"
+   }
+  },
+  {
+   "video": {
+    "title": "Good Bye Lenin! (2003)",
+    "year": "2003",
+    "imdbId": "tt0301357",
+    "subtitles": [
+     "deu",
+     "eng",
+     "spa",
+     "ell",
+     "nld",
+     "fra"
+    ],
+    "location": "Shelf A3"
+   }
+  },
+  {
+   "video": {
+    "title": "Run Lola Run (1998)",
+    "year": "1998",
+    "imdbId": "tt0130827",
+    "subtitles": [
+     "deu",
+     "eng"
+    ],
+    "location": "Shelf B1"
+   }
+  },
+  {
+   "video": {
+    "title": "Casablanca (1942)",
+    "year": "1942",
+    "imdbId": "tt0034583",
+    "subtitles": [
+     "eng",
+     "jpn",
+     "ell",
+     "deu",
+     "nld",
+     "spa"
+    ],
+    "location": "Shelf B2"
+   }
+  },
+  {
+   "video": {
+    "title": "The Godfather (1972)",
+    "year": "1972",
+    "imdbId": "tt0068646",
+    "subtitles": [
+     "eng",
+     "tur",
+     "spa",
+     "jpn",
+     "ita",
+     "deu"
+    ],
+    "location": "Shelf A1"
+   }
+  },
+  {
+   "video": {
+    "title": "Pulp Fiction (1994)",
+    "year": "1994",
+    "imdbId": "tt0110912",
+    "subtitles": [
+     "eng",
+     "ell",
+     "rus",
+     "swe",
+     "nld"
+    ],
+    "location": "Shelf A2"
+   }
+  },
+  {
+   "video": {
+    "title": "Fight Club (1999)",
+    "year": "1999",
+    "imdbId": "tt0137523",
+    "subtitles": [
+     "eng",
+     "jpn",
+     "pol",
+     "nld",
+     "por"
+    ],
+    "location": "Shelf A3"
+   }
+  },
+  {
+   "video": {
+    "title": "Back to the Future (1985)",
+    "year": "1985",
+    "imdbId": "tt0088763",
+    "subtitles": [
+     "eng",
+     "fra",
+     "deu"
+    ],
+    "location": "Shelf B1"
+   }
+  },
+  {
+   "video": {
+    "title": "Toy Story (1995)",
+    "year": "1995",
+    "imdbId": "tt0114709",
+    "subtitles": [
+     "eng",
+     "jpn"
+    ],
+    "location": "Shelf B2"
+   }
+  }
+ ]
+}

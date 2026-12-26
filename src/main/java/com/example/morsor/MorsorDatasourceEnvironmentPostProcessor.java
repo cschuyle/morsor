@@ -18,7 +18,8 @@ import java.util.Map;
  * JDBC can't carry the user and password in the URL, so this sets {@code spring.datasource.url} (as
  * {@code jdbc:postgresql://…}), {@code .username} and {@code .password} for Spring's datasource and Flyway.
  * <p>
- * Required, except when {@code spring.datasource.url} is already set (tests use an in-memory H2 database).
+ * Required, except when {@code spring.datasource.url} is already set (tests and demo instances use an in-memory H2
+ * database).
  * Error messages never include the URL, which carries the password.
  */
 public class MorsorDatasourceEnvironmentPostProcessor implements EnvironmentPostProcessor {

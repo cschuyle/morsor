@@ -1,0 +1,252 @@
+{
+ "id": "imdb-demo-favorites",
+ "name": "IMDb: Favorites",
+ "shortName": "IMDb Favs",
+ "columns": [
+  "year",
+  "titleType",
+  "created"
+ ],
+ "items": [
+  {
+   "movie": {
+    "title": "Cinema Paradiso",
+    "display-title": "Cinema Paradiso (1988)",
+    "imdbId": "tt0095765",
+    "titleType": "Movie",
+    "year": "1988",
+    "created": "2025-04-17"
+   }
+  },
+  {
+   "movie": {
+    "title": "Life Is Beautiful",
+    "display-title": "Life Is Beautiful (1997)",
+    "imdbId": "tt0118799",
+    "titleType": "Movie",
+    "year": "1997",
+    "created": "2025-04-18"
+   }
+  },
+  {
+   "movie": {
+    "title": "Il Postino",
+    "display-title": "Il Postino (1994)",
+    "imdbId": "tt0110877",
+    "titleType": "Movie",
+    "year": "1994",
+    "created": "2025-04-19"
+   }
+  },
+  {
+   "movie": {
+    "title": "La Dolce Vita",
+    "display-title": "La Dolce Vita (1960)",
+    "imdbId": "tt0053779",
+    "titleType": "Movie",
+    "year": "1960",
+    "created": "2025-04-20"
+   }
+  },
+  {
+   "movie": {
+    "title": "The Good, the Bad and the Ugly",
+    "display-title": "The Good, the Bad and the Ugly (1966)",
+    "imdbId": "tt0060196",
+    "titleType": "Movie",
+    "year": "1966",
+    "created": "2025-04-21"
+   }
+  },
+  {
+   "movie": {
+    "title": "Amélie",
+    "display-title": "Amélie (2001)",
+    "imdbId": "tt0211915",
+    "titleType": "Movie",
+    "year": "2001",
+    "created": "2025-04-22"
+   }
+  },
+  {
+   "movie": {
+    "title": "The Intouchables",
+    "display-title": "The Intouchables (2011)",
+    "imdbId": "tt1675434",
+    "titleType": "Movie",
+    "year": "2011",
+    "created": "2025-04-23"
+   }
+  },
+  {
+   "movie": {
+    "title": "Spirited Away",
+    "display-title": "Spirited Away (2001)",
+    "imdbId": "tt0245429",
+    "titleType": "Movie",
+    "year": "2001",
+    "created": "2025-04-24"
+   }
+  },
+  {
+   "movie": {
+    "title": "Pan's Labyrinth",
+    "display-title": "Pan's Labyrinth (2006)",
+    "imdbId": "tt0457430",
+    "titleType": "Movie",
+    "year": "2006",
+    "created": "2025-04-25"
+   }
+  },
+  {
+   "movie": {
+    "title": "Volver",
+    "display-title": "Volver (2006)",
+    "imdbId": "tt0441909",
+    "titleType": "Movie",
+    "year": "2006",
+    "created": "2025-04-26"
+   }
+  },
+  {
+   "movie": {
+    "title": "Amores Perros",
+    "display-title": "Amores Perros (2000)",
+    "imdbId": "tt0245712",
+    "titleType": "Movie",
+    "year": "2000",
+    "created": "2025-04-27"
+   }
+  },
+  {
+   "movie": {
+    "title": "Good Bye Lenin!",
+    "display-title": "Good Bye Lenin! (2003)",
+    "imdbId": "tt0301357",
+    "titleType": "Movie",
+    "year": "2003",
+    "created": "2025-04-28"
+   }
+  },
+  {
+   "movie": {
+    "title": "Run Lola Run",
+    "display-title": "Run Lola Run (1998)",
+    "imdbId": "tt0130827",
+    "titleType": "Movie",
+    "year": "1998",
+    "created": "2025-05-01"
+   }
+  },
+  {
+   "movie": {
+    "title": "The Godfather",
+    "display-title": "The Godfather (1972)",
+    "imdbId": "tt0068646",
+    "titleType": "Movie",
+    "year": "1972",
+    "created": "2025-05-02"
+   }
+  },
+  {
+   "movie": {
+    "title": "The Shawshank Redemption",
+    "display-title": "The Shawshank Redemption (1994)",
+    "imdbId": "tt0111161",
+    "titleType": "Movie",
+    "year": "1994",
+    "created": "2025-05-03"
+   }
+  },
+  {
+   "movie": {
+    "title": "Pulp Fiction",
+    "display-title": "Pulp Fiction (1994)",
+    "imdbId": "tt0110912",
+    "titleType": "Movie",
+    "year": "1994",
+    "created": "2025-05-04"
+   }
+  },
+  {
+   "movie": {
+    "title": "Fight Club",
+    "display-title": "Fight Club (1999)",
+    "imdbId": "tt0137523",
+    "titleType": "Movie",
+    "year": "1999",
+    "created": "2025-05-05"
+   }
+  },
+  {
+   "movie": {
+    "title": "The Matrix",
+    "display-title": "The Matrix (1999)",
+    "imdbId": "tt0133093",
+    "titleType": "Movie",
+    "year": "1999",
+    "created": "2025-05-06"
+   }
+  },
+  {
+   "movie": {
+    "title": "Back to the Future",
+    "display-title": "Back to the Future (1985)",
+    "imdbId": "tt0088763",
+    "titleType": "Movie",
+    "year": "1985",
+    "created": "2025-05-07"
+   }
+  },
+  {
+   "movie": {
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "display-title": "The Lord of the Rings: The Fellowship of the Ring (2001)",
+    "imdbId": "tt0120737",
+    "titleType": "Movie",
+    "year": "2001",
+    "created": "2025-05-08"
+   }
+  },
+  {
+   "movie": {
+    "title": "Toy Story",
+    "display-title": "Toy Story (1995)",
+    "imdbId": "tt0114709",
+    "titleType": "Movie",
+    "year": "1995",
+    "created": "2025-05-09"
+   }
+  },
+  {
+   "movie": {
+    "title": "Up",
+    "display-title": "Up (2009)",
+    "imdbId": "tt1049413",
+    "titleType": "Movie",
+    "year": "2009",
+    "created": "2025-05-10"
+   }
+  },
+  {
+   "movie": {
+    "title": "Coco",
+    "display-title": "Coco (2017)",
+    "imdbId": "tt2380307",
+    "titleType": "Movie",
+    "year": "2017",
+    "created": "2025-05-11"
+   }
+  },
+  {
+   "movie": {
+    "title": "Star Wars",
+    "display-title": "Star Wars (1977)",
+    "imdbId": "tt0076759",
+    "titleType": "Movie",
+    "year": "1977",
+    "created": "2025-05-12"
+   }
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "id": "demo-streaming",
+ "name": "Purchased streaming titles",
+ "shortName": "Streaming",
+ "columns": [
+  "year",
+  "subtitles",
+  "location"
+ ],
+ "items": [
+  {
+   "video": {
+    "title": "The Great Beauty (2013)",
+    "year": "2013",
+    "imdbId": "tt2358891",
+    "subtitles": [
+     "ita",
+     "eng",
+     "fra",
+     "deu",
+     "rus",
+     "pol"
+    ],
+    "location": "Apple TV"
+   }
+  },
+  {
+   "video": {
+    "title": "Perfect Strangers (2016)",
+    "year": "2016",
+    "imdbId": "tt4901306",
+    "subtitles": [
+     "ita",
+     "eng",
+     "nld",
+     "deu",
+     "pol",
+     "tur",
+     "swe"
+    ],
+    "location": "Prime Video"
+   }
+  },
+  {
+   "video": {
+    "title": "Nights of Cabiria (1957)",
+    "year": "1957",
+    "imdbId": "tt0050783",
+    "subtitles": [
+     "ita",
+     "eng",
+     "swe",
+     "pol",
+     "por",
+     "deu"
+    ],
+    "location": "Google Play"
+   }
+  },
+  {
+   "video": {
+    "title": "Rome, Open City (1945)",
+    "year": "1945",
+    "imdbId": "tt0038890",
+    "subtitles": [
+     "ita",
+     "eng",
+     "deu"
+    ],
+    "location": "YouTube"
+   }
+  },
+  {
+   "video": {
+    "title": "The Intouchables (2011)",
+    "year": "2011",
+    "imdbId": "tt1675434",
+    "subtitles": [
+     "fra",
+     "eng",
+     "por",
+     "tur"
+    ],
+    "location": "Apple TV"
+   }
+  },
+  {
+   "video": {
+    "title": "Talk to Her (2002)",
+    "year": "2002",
+    "imdbId": "tt0287467",
+    "subtitles": [
+     "spa",
+     "eng",
+     "rus"
+    ],
+    "location": "Prime Video"
+   }
+  },
+  {
+   "video": {
+    "title": "Y Tu Mamá También (2001)",
+    "year": "2001",
+    "imdbId": "tt0245574",
+    "subtitles": [
+     "spa",
+     "eng",
+     "deu",
+     "nld",
+     "ell",
+     "ita",
+     "fra"
+    ],
+    "location": "Google Play"
+   }
+  },
+  {
+   "video": {
+    "title": "Roma (2018)",
+    "year": "2018",
+    "imdbId": "tt6155172",
+    "subtitles": [
+     "spa",
+     "eng",
+     "jpn",
+     "swe",
+     "ell",
+     "deu"
+    ],
+    "location": "YouTube"
+   }
+  },
+  {
+   "video": {
+    "title": "The Lives of Others (2006)",
+    "year": "2006",
+    "imdbId": "tt0405094",
+    "subtitles": [
+     "deu",
+     "eng",
+     "jpn",
+     "ell",
+     "ita",
+     "rus",
+     "pol",
+     "swe"
+    ],
+    "location": "Apple TV"
+   }
+  },
+  {
+   "video": {
+    "title": "Parasite (2019)",
+    "year": "2019",
+    "imdbId": "tt6751668",
+    "subtitles": [
+     "kor",
+     "eng",
+     "swe",
+     "tur",
+     "ell",
+     "jpn",
+     "spa"
+    ],
+    "location": "Prime Video"
+   }
+  },
+  {
+   "video": {
+    "title": "The Shawshank Redemption (1994)",
+    "year": "1994",
+    "imdbId": "tt0111161",
+    "subtitles": [
+     "eng",
+     "ell",
+     "swe",
+     "ita",
+     "deu",
+     "spa"
+    ],
+    "location": "Google Play"
+   }
+  },
+  {
+   "video": {
+    "title": "Inception (2010)",
+    "year": "2010",
+    "imdbId": "tt1375666",
+    "subtitles": [
+     "eng",
+     "pol",
+     "fra",
+     "spa"
+    ],
+    "location": "YouTube"
+   }
+  },
+  {
+   "video": {
+    "title": "Interstellar (2014)",
+    "year": "2014",
+    "imdbId": "tt0816692",
+    "subtitles": [
+     "eng",
+     "jpn",
+     "ita",
+     "spa",
+     "ell"
+    ],
+    "location": "Apple TV"
+   }
+  },
+  {
+   "video": {
+    "title": "Up (2009)",
+    "year": "2009",
+    "imdbId": "tt1049413",
+    "subtitles": [
+     "eng",
+     "fra",
+     "rus",
+     "spa",
+     "nld",
+     "ita",
+     "pol"
+    ],
+    "location": "Prime Video"
+   }
+  },
+  {
+   "video": {
+    "title": "Coco (2017)",
+    "year": "2017",
+    "imdbId": "tt2380307",
+    "subtitles": [
+     "eng",
+     "jpn",
+     "swe",
+     "fra"
+    ],
+    "location": "Google Play"
+   }
+  },
+  {
+   "video": {
+    "title": "Ratatouille (2007)",
+    "year": "2007",
+    "imdbId": "tt0382932",
+    "subtitles": [
+     "eng",
+     "por",
+     "nld",
+     "jpn",
+     "ell",
+     "pol",
+     "ita",
+     "swe"
+    ],
+    "location": "YouTube"
+   }
+  },
+  {
+   "video": {
+    "title": "Call Me by Your Name (2017)",
+    "year": "2017",
+    "imdbId": "tt5726616",
+    "subtitles": [
+     "eng",
+     "pol",
+     "tur",
+     "ell",
+     "por",
+     "spa"
+    ],
+    "location": "Apple TV"
+   }
+  },
+  {
+   "video": {
+    "title": "Spirited Away (2001)",
+    "year": "2001",
+    "imdbId": "tt0245429",
+    "subtitles": [
+     "jpn",
+     "eng",
+     "spa",
+     "nld"
+    ],
+    "location": "Prime Video"
+   }
+  },
+  {
+   "video": {
+    "title": "Amélie (2001)",
+    "year": "2001",
+    "imdbId": "tt0211915",
+    "subtitles": [
+     "fra",
+     "eng",
+     "nld",
+     "rus",
+     "deu",
+     "ita",
+     "spa",
+     "tur"
+    ],
+    "location": "Google Play"
+   }
+  },
+  {
+   "video": {
+    "title": "The Godfather (1972)",
+    "year": "1972",
+    "imdbId": "tt0068646",
+    "subtitles": [
+     "eng",
+     "fra",
+     "rus",
+     "ita",
+     "ell"
+    ],
+    "location": "YouTube"
+   }
+  }
+ ]
+}

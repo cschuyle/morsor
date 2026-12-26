@@ -145,4 +145,11 @@ class AppLoginTest {
     void meWithoutTokenIsUnauthorized() throws Exception {
         mvc.perform(get("/api/auth/me")).andExpect(status().isUnauthorized());
     }
+
+    /** Guest links are only for demo instances (MORSOR_DEMO). */
+    @Test
+    void noGuestLinksOutsideADemo() throws Exception {
+        mvc.perform(get("/login/guest").param("t", GuestLinks.sign("k", 4_000_000_000L, "n")))
+                .andExpect(status().isNotFound());
+    }
 }

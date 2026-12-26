@@ -1,0 +1,204 @@
+{
+ "id": "demo-goodreads",
+ "name": "Goodreads",
+ "shortName": "Goodreads",
+ "columns": [
+  "author",
+  "language",
+  "shelf"
+ ],
+ "items": [
+  {
+   "book": {
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "language": "English",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Alicia en el país de las maravillas",
+    "author": "Lewis Carroll",
+    "language": "Spanish",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Le avventure di Alice nel paese delle meraviglie",
+    "author": "Lewis Carroll",
+    "language": "Italian",
+    "shelf": "currently-reading"
+   }
+  },
+  {
+   "book": {
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "language": "English",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Lo Hobbit",
+    "author": "J.R.R. Tolkien",
+    "language": "Italian",
+    "shelf": "to-read"
+   }
+  },
+  {
+   "book": {
+    "title": "El hobbit",
+    "author": "J.R.R. Tolkien",
+    "language": "Spanish",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Le avventure di Pinocchio",
+    "author": "Carlo Collodi",
+    "language": "Italian",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "The Adventures of Pinocchio",
+    "author": "Carlo Collodi",
+    "language": "English",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Cien años de soledad",
+    "author": "Gabriel García Márquez",
+    "language": "Spanish",
+    "shelf": "to-read"
+   }
+  },
+  {
+   "book": {
+    "title": "One Hundred Years of Solitude",
+    "author": "Gabriel García Márquez",
+    "language": "English",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Il nome della rosa",
+    "author": "Umberto Eco",
+    "language": "Italian",
+    "shelf": "to-read"
+   }
+  },
+  {
+   "book": {
+    "title": "The Name of the Rose",
+    "author": "Umberto Eco",
+    "language": "English",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "L'Étranger",
+    "author": "Albert Camus",
+    "language": "French",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "The Stranger",
+    "author": "Albert Camus",
+    "language": "English",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Мастер и Маргарита",
+    "author": "Михаил Булгаков",
+    "language": "Russian",
+    "shelf": "to-read"
+   }
+  },
+  {
+   "book": {
+    "title": "The Master and Margarita",
+    "author": "Mikhail Bulgakov",
+    "language": "English",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Don Quijote de la Mancha",
+    "author": "Miguel de Cervantes",
+    "language": "Spanish",
+    "shelf": "currently-reading"
+   }
+  },
+  {
+   "book": {
+    "title": "Se una notte d'inverno un viaggiatore",
+    "author": "Italo Calvino",
+    "language": "Italian",
+    "shelf": "to-read"
+   }
+  },
+  {
+   "book": {
+    "title": "Le città invisibili",
+    "author": "Italo Calvino",
+    "language": "Italian",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Invisible Cities",
+    "author": "Italo Calvino",
+    "language": "English",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Harry Potter e la pietra filosofale",
+    "author": "J.K. Rowling",
+    "language": "Italian",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Harry Potter y la piedra filosofal",
+    "author": "J.K. Rowling",
+    "language": "Spanish",
+    "shelf": "read"
+   }
+  },
+  {
+   "book": {
+    "title": "Der Process",
+    "author": "Franz Kafka",
+    "language": "German",
+    "shelf": "to-read"
+   }
+  },
+  {
+   "book": {
+    "title": "Madame Bovary",
+    "author": "Gustave Flaubert",
+    "language": "French",
+    "shelf": "to-read"
+   }
+  }
+ ]
+}

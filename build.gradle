@@ -37,8 +37,8 @@ dependencies {
     testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
     testImplementation 'org.testcontainers:testcontainers-postgresql'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    // H2 only backs the test profile; the app itself always uses Postgres (MORSOR_DATABASE_URL).
-    testRuntimeOnly 'com.h2database:h2'
+    // H2: the in-memory database of tests and demo instances (MORSOR_DEMO); otherwise Postgres (MORSOR_DATABASE_URL).
+    runtimeOnly 'com.h2database:h2'
 }
 
 tasks.named('test') {

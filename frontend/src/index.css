@@ -105,3 +105,22 @@ button.default-filter-toggle {
 button.default-filter-toggle:hover {
   color: #535bf2;
 }
+
+/* "Not available in the demo" notice (demoNotice.ts) */
+.demo-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 10000;
+  max-width: calc(100vw - 2rem);
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: #333;
+  color: #fff;
+  font: inherit;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.demo-notice[hidden] {
+  display: none;
+}

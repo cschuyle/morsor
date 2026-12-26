@@ -1,0 +1,818 @@
+{
+ "id": "demo-little-prince",
+ "name": "The Little Prince collection",
+ "shortName": "Little Prince",
+ "columns": [
+  "language",
+  "script",
+  "year"
+ ],
+ "items": [
+  {
+   "littlePrinceItem": {
+    "title": "Le Petit Prince",
+    "language": "French",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-french.jpg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-french.jpg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Il piccolo principe - The Little Prince in Italian",
+    "language": "Italian",
+    "year": 1996,
+    "publisher": "R.C.S. Libri & Grandi Opere S.p.A.",
+    "translator": "Nini Bompiani Bregoli",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-italian-blue.jpg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-italian-blue.jpg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Маленький принц - The Little Prince in Russian",
+    "language": "Russian, Русский",
+    "script": "Cyrillic",
+    "search-words": "malenky malen'ky malenkiy malen'kiy malenkyi malen'kyi malenkii malen'kii prints princ",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-and-lewis-carroll-tales-russian.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-and-lewis-carroll-tales-russian.jpeg"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Ukrainian",
+    "language": "Ukrainian",
+    "script": "Cyrillic",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-ukrainian.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-ukrainian.jpeg"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Serbian",
+    "language": "Serbian",
+    "script": "Cyrillic",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-serbian-(cyrillic).jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-serbian-(cyrillic).jpeg"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Greek (paperback)",
+    "language": "Greek, Ελληνικά",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-greek-blue.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-greek-blue.jpeg",
+    "script": "Greek"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Ancient Greek",
+    "display-title": "The Little Prince, in Ancient Greek",
+    "language": "Ancient Greek",
+    "year": "2017",
+    "publisher": "Juan Coderch",
+    "translator": "Juan Coderch",
+    "publication-location": "St. Andrews",
+    "format": "paperback",
+    "translation-title": "Τὸ βασιλείδιον",
+    "translation-title-transliterated": "To Basileidion",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-ancient-greek.jpg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-ancient-greek.jpg",
+    "script": "Greek (polytonic)"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Փոքրիկ իշխանը [P'ok'rig ishkhanë] - The Little Prince in Armenian",
+    "language": "Armenian",
+    "format": "hardcover",
+    "translation-title": "Փոքրիկ իշխանը",
+    "translation-title-transliterated": "P'ok'rig ishkhanë",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-armenian-hardback.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-armenian-hardback.jpeg",
+    "script": "Armenian"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "პატარა უფლისწული [Patara uplistsuli] - The Little Prince in Georgian",
+    "language": "Georgian",
+    "year": "1991",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-georgian-1991-rare.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-georgian-1991-rare.jpeg",
+    "script": "Georgian"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Yiddish, Hebraic script section",
+    "language": "Yiddish",
+    "script": "Hebrew",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-yiddish-hebraic-script.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-yiddish-hebraic-script.jpeg"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Breton",
+    "language": "Breton",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-breton.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-breton.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Basque",
+    "language": "Basque",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-basque.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-basque.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Bás prinssáš - The Little Prince in North Sámi",
+    "language": "North Sámi",
+    "publisher": "Sämitigge - https://www.samediggi.fi",
+    "translator": "Kerttu Vuolab",
+    "search-words": "sami saami bas prinssas",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-north-saami.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-north-saami.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Regulus (The Little Prince, in Latin)",
+    "language": "Latin",
+    "year": "1985",
+    "publisher": "Harvest Harcourt",
+    "translator": "Augusto Haury",
+    "illustrator": "",
+    "publication-location": "",
+    "publication-country": "China",
+    "format": "paperback",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-latin.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-latin.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "La Eta Princo (The Little Prince, in Esperanto)",
+    "language": "Esperanto",
+    "year": "2018",
+    "publisher": "Kanada Esperanto-Asocio, Espéranto-France",
+    "translator": "Pierre Delaire",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - La Eta Princo - Esperanto.png",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - La Eta Princo - Esperanto.png",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "El Princip Piscinin (The Little Prince, in Milanesa)",
+    "language": "Italian Milanese",
+    "year": "2015",
+    "publisher": "Massimiliano Piretti Editore",
+    "translator": "Gianfranco Giandini",
+    "publication-location": "Bologna",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/the-little-prince---El-Princip-Piscinin---Milanesa.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/the-little-prince---El-Princip-Piscinin---Milanesa.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince, in Italian Piedmontese",
+    "language": "Italian Piedmontese",
+    "year": "2005",
+    "publisher": "Il Punto & Gioventura Piemontèisa",
+    "translator": "Adriana Chiabrando",
+    "publication-location": "Turin",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - ItalianPiedmontese PP-1158.gif",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - ItalianPiedmontese PP-1158.gif",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "O Prinçipìn - The Little Prince, in Italian Ligurian Genoese",
+    "language": "Italian Ligurian Genoese",
+    "year": "2011",
+    "publisher": "Edition Tintenfass",
+    "translator": "Alessandro Garibbo",
+    "publication-location": "Neckarsteinach",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - ItalianLigurian Genoese PP-1227.gif",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - ItalianLigurian Genoese PP-1227.gif",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Il Piçul Princip (The Little Prince, in Friulian)",
+    "language": "Friulian, Furlan",
+    "search-words": "il picul princip",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/the-little-prince---Il-Piçul-Princip---Friulian,-Furlan.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/the-little-prince---Il-Piçul-Princip---Friulian,-Furlan.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Al Pränzip Cinén (The Little Prince, in Bolognese)",
+    "language": "Bulgnaiṡ (Bolognese)",
+    "search-words": "al pranzip cinen",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---Al-Pränzip-Cinén---bulgnaiṡ-(Bolognese).jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince---Al-Pränzip-Cinén---bulgnaiṡ-(Bolognese).jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "I' Ppiccolo Prence - The Little Prince, in Italian Florentine dialect",
+    "language": "Italian Florentine dialect",
+    "year": "2023",
+    "publisher": "Piretti Editore",
+    "translator": "Angiolo Ronta",
+    "publication-location": "Florence",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - ItalianFlorentine dialect PP-7135.gif",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - ItalianFlorentine dialect PP-7135.gif",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Er Principetto (The Little Prince, in Italian Romanesco dialect (parlà de noantri))",
+    "language": "Italian Romanesco dialect (parlà de noantri)",
+    "year": "2011",
+    "publisher": "Massimiliano Piretti Editore",
+    "translator": "Maurizio Marcelli",
+    "publication-location": "Bologna",
+    "language-spoken-in": "Rome, Italy",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Er Principetto - Italian Romanesco dialect (parlà de noantri)  PP-1556.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Er Principetto - Italian Romanesco dialect (parlà de noantri)  PP-1556.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince, in Italian Neapolitan",
+    "language": "Italian Neapolitan",
+    "year": "2015",
+    "publisher": "Libereedizioni",
+    "translator": "Edo & Debora Albano",
+    "publication-location": "Brescia",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - ItalianNeapolitan PP-3590.gif",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - ItalianNeapolitan PP-3590.gif",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Il Prengepine (The Little Prince, in Barese)",
+    "language": "Italian Barese",
+    "year": "2015",
+    "publisher": "Gelsorosso",
+    "translator": "Vito Signorile",
+    "illustrator": "",
+    "publication-location": "Bari",
+    "publication-country": "Italy",
+    "format": "paperback with CD",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/the-little-prince---Il-Prengepine---Barese.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/the-little-prince---Il-Prengepine---Barese.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "'U Principicchiu (The Little Prince, in Calabrese)",
+    "language": "Calabrese",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/the-little-prince---'U-principicchiu---Calabrese.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/the-little-prince---'U-principicchiu---Calabrese.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "U Principinu - The Little Prince in Sicilian",
+    "language": "Sicilian",
+    "year": "2010",
+    "publisher": "Edition Tintenfaß",
+    "translator": "Gallo, Mario",
+    "publication-location": "Neckarsteinach",
+    "publication-country": "Germany",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-sicilian.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-sicilian.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Su Prinzipeddu (The Little Prince, in Sardinian Logudorese)",
+    "language": "Sardinian Logudorese",
+    "year": "1997",
+    "translator": "Andria Delpano",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Su Prinzipeddu - Sardinian.jpg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Su Prinzipeddu - Sardinian.jpg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "O Principùci (The Little Prince, in Grèco tis Kalavrìa, Calabrian Greek)",
+    "language": "Griko, Grèco tis Kalavrìa, Calabrian Greek",
+    "year": "2020",
+    "publisher": "Insula",
+    "translator": "Salvatore G. Dieni",
+    "publication-location": "Rome",
+    "language-spoken-in": "Calabria, Italy",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - O Principùci - Greco tis Kalavria, Calabrian Greek.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - O Principùci - Greco tis Kalavria, Calabrian Greek.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Prinxhëpi i vogël (The Little Prince, in Italo-Albanian)",
+    "language": "Arbërisht, Italo-Albanian, Albanese molisano di Portocannone",
+    "search-words": "prinxhepi i vogel arberisht",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---Prinxhëpi-i-vogël---Arbërisht,-Italo-Albanian,-Albanese-molisano-di-Portocannone.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince---Prinxhëpi-i-vogël---Arbërisht,-Italo-Albanian,-Albanese-molisano-di-Portocannone.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "छोटा राजकुमार [chhota raajakumaar] (The Little Prince, in Hindi)",
+    "language": "Hindi",
+    "script": "Devanagari",
+    "language-spoken-in": "India",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - छोटा राजकुमार chhote raajakumaar - Hindi.png",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - छोटा राजकुमार chhote raajakumaar - Hindi.png"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "નાનકડો રાજકુમાર [Nānakddo Rājkumār] (The Little Prince, in Gujarati)",
+    "language": "Gujarati",
+    "year": "1994",
+    "publisher": "Babulal Hal chand Shah, or maybe Pashv Prakashan",
+    "translator": "Prof Sulabhā Natrāj",
+    "publication-location": "Ahmadabad",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - નાનકડો રાજકુમાર (Nānakddo Rājkumār) - Gujarati.jpg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - નાનકડો રાજકુમાર (Nānakddo Rājkumār) - Gujarati.jpg",
+    "script": "Gujarati"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "شاهزاده کوچک به زبان پنجابی گورموکی - The Little Prince, in Punjabi (Gurmukhi script)",
+    "language": "Punjabi (Gurmukhi) / پنجابی گورموکی",
+    "script": "Gurmukhi",
+    "year": "2024",
+    "publisher": "Indo Aryana Book Co",
+    "translator": "Muhammad Zubair / محمد زبیر",
+    "publication-location": "New Delhi",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Punjabi (Gurmukhi script) PP-7335.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Punjabi (Gurmukhi script) PP-7335.jpeg"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "نکا شهزاد، اُردو توں پنجابی (شاہ مُکھی ترجمہ) - The Little Prince, in Punjabi (Shahmukhi script)",
+    "language": "Punjabi / پنجابی (شاہ مُکھی) (Shahmukhi script)",
+    "script": "Shahmukhi (Arabic)",
+    "year": "2024",
+    "publisher": "Indo Aryana Book Co",
+    "translator": "Muhammad Zubair / محمد زبیر",
+    "publication-location": "New Delhi",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Punjabi (shahmukhi script) PP-7334.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Punjabi (shahmukhi script) PP-7334.jpeg"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "ننھا شہزادہ [Nannha Shahzada] - The Little Prince, in Urdu",
+    "language": "Urdu",
+    "script": "Arabic (Nastaliq)",
+    "year": "2003",
+    "publisher": "al-Hamrā Pablishing, Islamabad",
+    "translator": "Shafiq Naz and Bilqis Naz",
+    "format": "large hardcover",
+    "translation-title": "Nannha Shahzada",
+    "language-spoken-in": "India, Pakistan",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Urdu large hardcover.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Urdu large hardcover.jpeg"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Farsi",
+    "language": "Farsi, Persian",
+    "script": "Persian (Arabic)",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-farsi.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-farsi.jpeg"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Bengali",
+    "language": "Bengali",
+    "language-spoken-in": "India",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/the-little-prince---Bengali.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/the-little-prince---Bengali.jpeg",
+    "script": "Bengali"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince, in Tamil",
+    "language": "Tamil",
+    "language-spoken-in": "India",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/the-little-prince---Tamil.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/the-little-prince---Tamil.jpeg",
+    "script": "Tamil"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Chinese (traditional)",
+    "language": "Chinese (traditional)",
+    "translator": "Cheng Li-chun",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Chinese (Taiwan) - new translation by Cheng Li-chun.png",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Chinese (Taiwan) - new translation by Cheng Li-chun.png",
+    "script": "Traditional Chinese"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince, in Chinese Mandarin",
+    "language": "Chinese Mandarin",
+    "year": "2016",
+    "publisher": "Shenyang Chubanshe",
+    "translator": "",
+    "publication-location": "Shenyang",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - ChineseMandarin PP-7550.gif",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - ChineseMandarin PP-7550.gif",
+    "script": "Simplified Chinese"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Japanese (vertical script)",
+    "language": "Japanese, 日本人",
+    "script": "Japanese",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-japanese-vertical-inside-dust-cover.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-japanese-vertical-inside-dust-cover.jpeg"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Korean",
+    "language": "Korean, 한국어",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-korean-inside-dust-cover.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-korean-inside-dust-cover.jpeg",
+    "script": "Hangul"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Tibetan",
+    "language": "Tibetan",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-tibetan.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-tibetan.jpeg",
+    "script": "Tibetan"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Mongolian",
+    "language": "Mongolian",
+    "script": "Mongolian",
+    "translation-title": "ᠪᠢᠴᠢᠬᠠᠨ ᠬᠣᠨᠩᠳᠠᠢᠵᠢ",
+    "translation-title-transliterated": "Byatskhan khuntaydzh",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-mongolian-traditional.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-mongolian-traditional.jpeg"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "เจ้าชายน้อย [Jâau Chaai Nóoi] - The Little Prince in Thai",
+    "language": "Thai",
+    "search-words": "Jaau Chaai Nooi",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-thai.jpg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-thai.jpg",
+    "script": "Thai"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "ព្រះអង្គម្ឆាស់តូច [Preah Angkmchah Toch] - The Little Prince in Khmer",
+    "language": "Khmer",
+    "year": "2003",
+    "publisher": "SIPAR",
+    "translator": "Christophe Macquet (and students from the Royal University of Phnom Penh",
+    "publication-location": "Phnom Penh, Cambodia",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-khmer.jpg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-khmer.jpg",
+    "script": "Khmer"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Hebrew",
+    "language": "Hebrew, עִברִית",
+    "translation-title": "הַנָסִיךְ הַקָטָן",
+    "translation-title-transliterated": "Ha'Nasich Ha'Katan",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-hebrew.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-hebrew.jpeg",
+    "script": "Hebrew"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince, in Arabic",
+    "language": "Arabic",
+    "publication-location": "Egypt",
+    "translation-title": "الأمير الصغير",
+    "translation-title-transliterated": "al-amir as-saghir",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-arabic.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-arabic.jpeg",
+    "script": "Arabic"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "ponnociwkorkur (The Little Prince, in Ainu)",
+    "language": "Ainu",
+    "year": "2022",
+    "publisher": "Edition Tintenfaß",
+    "translator": "Izutsu, Katsunobu; Yousuke, Kosaka",
+    "publication-location": "Neckarsteinach",
+    "publication-country": "Germany",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - ponnociwkorkur - Ainu.png",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - ponnociwkorkur - Ainu.png",
+    "script": "Katakana"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Syaw wangc - The Little Prince in Atayal (eBook)",
+    "language": "泰雅語, Atayal; Mandarin (traditional)",
+    "script": "Latin, Traditional Chinese",
+    "publisher": "ILRDC - Indigenous Language Research and Development Center",
+    "format": "pdf, mp3 (audio)",
+    "language-spoken-in": "Taiwan",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-cover-Syaw-wangc-泰雅語(小王子)-泰雅.png",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-cover-Syaw-wangc-泰雅語(小王子)-泰雅.png"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "ታዳጊው ልዑል [tadagīwi li‘uli] (The Little Prince, in Amharic)",
+    "language": "Amharic",
+    "search-words": "tadagiwi liuli",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - ታዳጊው ልዑል [tadagīwi li‘uli] - Amharic.png",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - ታዳጊው ልዑል [tadagīwi li‘uli] - Amharic.png",
+    "script": "Ge'ez (Ethiopic)"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince, in Tigrinya",
+    "language": "Tigrinya",
+    "year": "2025",
+    "publisher": "Fondation JMP pour le Petit Prince",
+    "translator": "Amanuel Sahle",
+    "publication-location": "Crissier",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Tigrinya PP-7691.gif",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Tigrinya PP-7691.gif",
+    "script": "Ge'ez (Ethiopic)"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince, in Berber Tamazight",
+    "language": "Berber Tamazight",
+    "year": "2007",
+    "translator": "Larbi Moumouch",
+    "translation-title-transliterated": "Amnukal Mezziyn",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Tamazight.gif",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Tamazight.gif",
+    "script": "Tifinagh"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Àrèmo Oba Kékeré (The Little Prince, in Yoruba)",
+    "language": "Yoruba",
+    "year": "2022",
+    "publisher": "Boluwatife Agbelusi",
+    "translator": "Bólúwatífẹ́ Àgbélúsì-Òbémbé [Boluwatife Agbelusi-Obembe]",
+    "publication-location": "Doha",
+    "search-words": "aremo oba kekere obembe",
+    "language-spoken-in": "Nigeria, Africa",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Àrèmo Oba Kékeré - Yoruba PP-7119.gif",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Àrèmo Oba Kékeré - Yoruba PP-7119.gif",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Mwana Md Mfalme - The Little Prince in Swahili",
+    "language": "Swahili, Kiswahili",
+    "language-spoken-in": "many regions of Africa",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-kiswahili.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-kiswahili.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Wolof",
+    "language": "Wolof",
+    "language-spoken-in": "primarily Senegal, Gambia, and southern Mauritania, Africa",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-wolof.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-wolof.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Inkosana Encane (The Little Prince, in Zulu)",
+    "language": "Zulu",
+    "year": "2017",
+    "publisher": "STE Publishers",
+    "translator": "Sibusiso Hyacinth Mado",
+    "publication-location": "Johannesburg",
+    "language-spoken-in": "South Africa",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Inkosana Encane - Zulu PP-6474-4.png",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Inkosana Encane - Zulu PP-6474-4.png",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Inkosana Encini (The Little Prince, in Xhosa)",
+    "language": "Xhosa",
+    "year": "2017",
+    "publisher": "Real African Publishers",
+    "translator": "Kholisa Podile",
+    "publication-location": "Johannesburg",
+    "language-spoken-in": "South Africa",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Inkosana Encini - Xhosa PP-7369-3.png",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Inkosana Encini - Xhosa PP-7369-3.png",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Ataqqinartuaraq (The Little Prince, in Greenlandic Inuit)",
+    "language": "Greenlandic Inuit",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/the little prince - Ataqqinartuaraq - Greenlandic inuit.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/the little prince - Ataqqinartuaraq - Greenlandic inuit.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Ogimaans (The Little Prince, in ogii-anishinaabewisidoonaawaa (Anishinaabemowin, Ojibwe))",
+    "language": "ogii-anishinaabewisidoonaawaa (Anishinaabemowin, Ojibwe)",
+    "publisher": "Edition Tintenfaß",
+    "publication-location": "Neckarsteinach",
+    "publication-country": "Germany",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Ogimaans - ogii-anishinaabewisidoonaawaa (Anishinaabemowin, Ojibwe).png",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Ogimaans - ogii-anishinaabewisidoonaawaa (Anishinaabemowin, Ojibwe).png",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Chan Ajaw (The Little Prince, in Mayan Yucatec)",
+    "language": "Mayan Yucatec",
+    "year": "2022",
+    "publisher": "Centro de Estudios Mexicanos y Centroamericanos",
+    "translator": "Amedée Colli Colli & Fidencio Briceño Chel",
+    "publication-location": "Mexico",
+    "language-spoken-in": "Mexico",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Chan Ajaw, PP-6456 - Mayan Yucatec.gif",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Chan Ajaw, PP-6456 - Mayan Yucatec.gif",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Bulu' Alà (The Little Prince, in Bribri)",
+    "language": "Bribri",
+    "search-words": "bulu' ala",
+    "language-spoken-in": "Costa Rica, Central America",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---Bulu'-alà---Bribri-(Costa-Rica).jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince---Bulu'-alà---Bribri-(Costa-Rica).jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Pürinsipechonkai - The Little Prince translated into Wayuu (eBook)",
+    "language": "Wayuu, Wayuunaiki, Guajiro",
+    "year": "2016",
+    "publisher": "Milagros Rosales",
+    "translator": "José Alvarez ",
+    "publication-location": "Maracaibo, Venezuela",
+    "format": "pdf",
+    "search-words": "purinsipechonkai",
+    "language-spoken-in": "northwestern Venezuela and northeastern Colombia on the Guajira Peninsula",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/150/little-prince-Wayuunaiki-Wayu-cover.png",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince-ebooks/little-prince-Wayuunaiki-Wayu-cover.png",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Quyllur llaqtayuq wawamanta - The Little Prince in Quechua",
+    "language": "Quechua Southern",
+    "language-spoken-in": "Latin America",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-quechua.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-quechua.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Warawar Wawa - The Little Prince, in Aymara North Bolivian (Paceño)",
+    "language": "Aymara North Bolivian (Paceño)",
+    "year": "2020",
+    "publisher": "Raya Editorial",
+    "translator": "Ruben Hilari Quispe & Martin Canaviri Mamani",
+    "publication-location": "La Paz",
+    "search-words": "paceno",
+    "language-spoken-in": "Latin America",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - AymaraNorth Bolivian (Paceño) PP-6009.gif",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - AymaraNorth Bolivian (Paceño) PP-6009.gif",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Mitãmi (The Little Prince, in Guaraní)",
+    "language": "Guaraní",
+    "year": "2005",
+    "publisher": "Espectrograf",
+    "translator": "De Las Nieves Dominguez & Enrique Chamorro",
+    "publication-location": "Asunción",
+    "search-words": "mitami guarani",
+    "language-spoken-in": "Paraguay, South America",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince---Mitãmi---Guaraní.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince---Mitãmi---Guaraní.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Chi Pichi Ülmen (The Little Prince, in Mapuche / mapudungún)",
+    "language": "Mapuche / mapudungún",
+    "year": "2018",
+    "publisher": "Ediciones Llüfkentue",
+    "translator": "Margarita Llamün Neculhual",
+    "publication-location": "Santiago de Chile",
+    "search-words": "Chi Pichi Ulmen mapadungun Llufkentue",
+    "translation-title": "Chi Pichi Ülmen",
+    "language-spoken-in": "Chile",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little prince - Chi Pichi Ülmen - Mapuche.png",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little prince - Chi Pichi Ülmen - Mapuche.png",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "The Little Prince in Hawaiian",
+    "language": "Hawaiian",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/little-prince-hawaiian.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/little-prince-hawaiian.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Te tamaiti ari'i iti (hardcover) (The Little Prince, in Tahitian)",
+    "language": "Tahitian",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/the little prince - Te tamaiti ari'i iti (hardback) - Tahitian.jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/the little prince - Te tamaiti ari'i iti (hardback) - Tahitian.jpeg",
+    "script": "Latin"
+   }
+  },
+  {
+   "littlePrinceItem": {
+    "title": "Ko E Ki'i Pilinisi' (The Little Prince, in Tongan)",
+    "language": "Lea Faka Tonga' (Tongan)",
+    "smallImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/150/the-little-prince---Ko-e-Ki'i-Pilinisi'---Lea-Faka-Tonga'-(Tongan).jpeg",
+    "largeImageUrl": "https://moocho-test.s3-us-west-2.amazonaws.com/public/little-prince/images/1500/the-little-prince---Ko-e-Ki'i-Pilinisi'---Lea-Faka-Tonga'-(Tongan).jpeg",
+    "script": "Latin"
+   }
+  }
+ ]
+}
