@@ -5,7 +5,7 @@
 # it uses its own Postgres in Docker. Percent-encode any @ / : # ? % in the password.
 export MORSOR_DATABASE_URL='postgresql://user:password@host:5432/database?sslmode=require'
 
-# Where troves come from: s3://<bucket> (see DATA.md), or the canned data file:./fixtures/data/*.json
+# Where troves come from: s3://<bucket> (see docs/DATA.md), or the canned data file:./fixtures/data/*.json
 # (run from the project root; any file: or classpath*: pattern works).
 export MORSOR_TROVE_SOURCE=s3://your-bucket
 

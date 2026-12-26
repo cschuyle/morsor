@@ -1,43 +1,37 @@
 # Morsor
 
-A list of lists navigator
+[![Live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://carlschuyler.com/go/morsor)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+![Java 21](https://img.shields.io/badge/java-21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?logo=springboot&logoColor=white)
+![React | TypeScript](https://img.shields.io/badge/React%20%7C%20TypeScript-3178C6?logo=react&logoColor=white)
+![Lucene](https://img.shields.io/badge/Lucene-6D4AFF?logo=apachelucene&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 
-## Why?
+A navigator for a list of lists. It searches a few dozen lists (films on disc and online,
+watchlists, books, records, *The Little Prince* in many languages) all at once, and compares
+them: which films on my watchlist do I already own, which favorites can I stream, which can't I.
+Each list is a "trove"; the app finds duplicates across troves and items unique to one.
 
-The REAL goal: Vibe-code the whole thing. This is an experiment doing 99.999% vibe-coding for a nontrivial app.
+The demo has made-up lists shaped like mine.
 
-But, as for what the app DOES:
+## Motivation
 
-I'm a list-maker. I have a few dozen lists which I want to be able to easily browse, search and do some analysis on. That's what Morsor's for.
+I'm a list-maker, and wanted one place to browse, search and cross-check my lists.
 
-## What's the name?
+## History
 
-This is a re-write of a previous app I built, called Moocho.me.
+A rewrite of an earlier app of mine, moocho.me, and an experiment: nearly all of it was written
+by AI coding assistants.
 
-I like Walruses.
+## Fun facts
 
-I speak Spanish.
+The name: *morsa* is Spanish for walrus, and moocho and morsa both start with M. Add Cursor,
+the editor it was first written in, and you get Morsor, one letter (and one key) away from Mordor.
 
-Morsa is Walrus in Spanish.
+## More
 
-Moocho and Morsa both start with M.
-
-I used Cursor for this.
-
-Morsa + Cursor = Morsor.
-
-I like Lord of the Rings. If you do too you know what Mordor is.
-
-There is a distance of 1 between Mordor and Morsor in two pretty basic measurements:
-- Levenshtein
-- Between keys on most keyboards
-
-# Features
-
-- Search all troves (that's what I call a list), or a subset of troves.
-- Find duplicate items (or, near-duplicates) across troves.
-    - Example: I've got a couple troves: a list of movie favorites, and a list of movies which are available on Kanopy. Find stuff I like which is available on Kanopy.
-- Conversely, find unique items within a trove, with respect to other troves.
-    - Example: Same troves as the previous example. Find movies which I like but which I can't get on Kanopy. Then I can rent or buy those movies instead of getting them for free on Kanopy.
-
-
+- [Developers](docs/DEVELOPERS.md): running it, tests, configuration, deploying, the CLI
+- [Data](docs/DATA.md): the trove format, and where troves come from
+- [Demo](docs/DEMO.md): the demo's made-up troves
+- [License](LICENSE) (MIT) and [third-party notices](THIRD-PARTY-NOTICES.md)

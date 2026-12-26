@@ -1,0 +1,6 @@
+# Public snapshot: where it goes, and the paths it leaves out
+remote git@github.com:carlschuyler/morsor.git
+exclude AGENTS.md
+exclude CLAUDE.md
+exclude ROADMAP.md
+exclude .cursor/**

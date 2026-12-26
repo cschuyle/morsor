@@ -7,11 +7,7 @@ There are 4 pieces
 - Server
 - Web app
 - CLI
-- Data
-
-  - Speaking of the last bit - _where_ and _how_ do I get me some data?
-
-    That's another story. Short answer: scripts and manual slogging. Long answer will come when people start to want it.
+- Data: the troves, JSON files in S3 or on disk (see [DATA.md](DATA.md))
 
 # Running
 
@@ -23,7 +19,7 @@ There are 4 pieces
 
 ## Web app: How to run
 
-The app always needs two things from the environment (e.g. `.envrc`, see [envrc-template](./envrc-template)):
+The app always needs two things from the environment (e.g. `.envrc`, see [envrc-template](../envrc-template)):
 
 - `MORSOR_DATABASE_URL`: the Postgres database (users, API tokens, dynamic troves, saved queries…), as a libpq URL: `postgresql://user:pass@host[:port]/db[?sslmode=require]`.
 - `MORSOR_TROVE_SOURCE`: where troves come from: `s3://<bucket>` (see Option 2) or a file pattern such as `file:./fixtures/data/*.json` (the canned data).
@@ -61,14 +57,14 @@ Watch mode (re-run on file changes): `npm run test:watch`. Run a single test fil
 
 ## Option 2. You can use AWS S3 as a data store:
 
-You'll have to put your trove data in place. See [DATA.md](./DATA.md) for some info in this. If you need help go ahead and contact me!
+You'll have to put your trove data in place. See [DATA.md](DATA.md) for the format and layout.
 
 Once this is done, set your AWS credentials (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`) and point the trove source at the bucket:
 ```
 MORSOR_TROVE_SOURCE=s3://your-bucket ./run-dev.sh
 ```
 
-See [envrc-template](./envrc-template) for a description of the configuration environment variables.
+See [envrc-template](../envrc-template) for a description of the configuration environment variables.
 
 ## Build Docker Image
 
@@ -195,13 +191,13 @@ morsor-cli --help
 vinyl                                                                                         	98   	Vinyl
 ```
 
-**Search the `vinyl` trove for anything by King Gizzard and the Lizard Mizard**
+**Search the `vinyl` trove for anything by King Gizzard and the Lizard Wizard**
 ```
 ➜ ./scripts/morsor-cli search --trove=vinyl --query='King Gizzard'
 9.14	vinyl	King Gizzard and the Lizard Wizard - Murder of the Universe
 ```
 
-**Create an ephemeral trove in preapration for findin interesting things in a directory**
+**Create an ephemeral trove in preparation for finding interesting things in a directory**
 ```
 ➜ ./scripts/morsor-cli local-trove /path/to/local/directory
 troveId	local-568fbc8c-acc1-447a-9e3e-389bbf6a338f
@@ -210,7 +206,7 @@ name	/path/to/local/directory
 
 _Notice that the output contains the ID of the new ephemeral trove created by the command_
 
-Use the ephemeral trove to find files/directories in my `/path/to/local/directory` which are in the existing troves `vinyl` or `CDs`
+Use the ephemeral trove to find files/directories in `/path/to/local/directory` which are in the existing troves `vinyl` or `CDs`
 ```
 ➜ ./scripts/morsor-cli dups -S 10000 --primaryTrove=local-e980f196-ae1c-4c82-9f9f-a3e5b8e06920 --compareTrove=vinyl --compare-trove=CDs -o json | jq -r '.rows[].primary.title'
 ```
@@ -278,9 +274,9 @@ No Spring profiles are used at runtime (the tests use a `test` profile with an i
 - `MORSOR_INCLUDE_TROVE_IDS` limits which troves are loaded. If not set, all troves are loaded except those listed in MORSOR_EXCLUDE_TROVE_IDS.
 - `MORSOR_EXCLUDE_TROVE_IDS` excludes troves from loading, even if those troves are listed in `MORSOR_INCLUDE_TROVE_IDS`.
 
-Search result cache ( See [envrc-template](./envrc-template) )
+Search result cache ( See [envrc-template](../envrc-template) )
 - `MORSOR_CACHE_TTL_MINUTES` (default 720 = 12 hours) 
 - `MORSOR_CACHE_MAX_BYTES` (default 1073741824 = 1GB); when the cache is full, results are still returned but not cached and the UI shows a warning. 
 
-Login session (See [envrc-template](./envrc-template))
+Login session (See [envrc-template](../envrc-template))
 - `MORSOR_SESSION_TIMEOUT` (default `12h`; Spring Boot duration such as `30m`, `12h`, `1d`)

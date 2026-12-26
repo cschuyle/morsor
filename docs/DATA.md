@@ -49,7 +49,7 @@ Any `items` trove may declare, at collection level, how its results are titled, 
 
 ## Canned data
 
-See [fixtures/data](./fixtures/data) for examples.
+See [fixtures/data](../fixtures/data) for examples.
 
 ## Language codes reference trove
 
@@ -78,7 +78,7 @@ Subtitle language codes on video items (e.g. `de`, `eng`) can be translated to h
 - **`title`** — English display name (required by the item mapper)
 - **`aliases`** — optional ISO 639-2/3-letter variants
 
-Source data for regeneration lives in [fixtures/data/iso639-source.tsv](./fixtures/data/iso639-source.tsv). Run:
+Source data for regeneration lives in [fixtures/data/iso639-source.tsv](../fixtures/data/iso639-source.tsv). Run:
 
 ```bash
 python3 scripts/generate-language-trove.py
@@ -118,7 +118,7 @@ Set `MORSOR_TROVE_SOURCE=s3://BUCKET` (plus `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACC
 }
 ```
 
-`BUCKET/private/$trove_id.json` and `BUCKET/private/$trove_id.json` are the same format as the examples in [fixtures/data](./fixtures/data)
+`BUCKET/private/$trove_id.json` and `BUCKET/private/$trove_id.json` are the same format as the examples in [fixtures/data](../fixtures/data)
 
 
 
