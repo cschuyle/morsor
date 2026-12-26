@@ -3,7 +3,7 @@
  * so the "troves updated" banner stays hidden until a trove not already dismissed changes too.
  */
 
-const STORAGE_KEY = 'morsor.trovesStaleDismissedIds.v1'
+const STORAGE_KEY = 'morsor.trovesStaleDismissedIds.v1' // gitleaks:allow (a storage key name, not a secret)
 
 export function parseTroveIds(idsCsv: string): string[] {
   return idsCsv
