@@ -197,5 +197,6 @@ tag="release-v${MORSOR_VERSION}"
 git tag -a "$tag" -m "Deploy morsor version ${MORSOR_VERSION} to ${MORSOR_REGISTRY}"
 git push origin "$tag"
 
-# Last, the branch: what's deployed is on origin (the check above made sure this only adds to it).
-git push
+# Last, the branch: what's deployed is on origin (the check above made sure this only adds to it),
+# with any annotated tags on it that origin lacks (e.g. RELEASE- tags from publishing).
+git push --follow-tags
