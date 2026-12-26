@@ -940,8 +940,8 @@
   box-sizing: content-box;
   border-radius: 4px;
   background-color: #5522aa;
-  -webkit-mask-image: url(/question.png);
-  mask-image: url(/question.png);
+  -webkit-mask-image: url(/icons/tabler/help-circle-filled.svg);
+  mask-image: url(/icons/tabler/help-circle-filled.svg);
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;

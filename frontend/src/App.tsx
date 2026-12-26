@@ -1767,7 +1767,7 @@ function App() {
               aria-label={`Search only ${t.name}`}
               title="Only this trove"
             >
-              <img src="/target.png" alt="" className="trove-only-icon" />
+              <img src="/icons/tabler/target.svg" alt="" className="trove-only-icon" />
             </button>
             {searchMode === 'search' && (
               <button
@@ -2524,7 +2524,7 @@ function App() {
                             onClick={() => setDuplicatesTroveTab('primary')}
                           >
                             <span>Primary</span>
-                            {primaryTabInvalid && <img src="/exclamation.png" alt="" className="trove-picker-tab-invalid-icon" aria-hidden="true" />}
+                            {primaryTabInvalid && <img src="/icons/tabler/exclamation-circle-filled.svg" alt="" className="trove-picker-tab-invalid-icon" aria-hidden="true" />}
                           </button>
                           {primaryTroveId && selectedTroveIds.size === 1 && (
                             <button
@@ -2550,7 +2550,7 @@ function App() {
                             onClick={() => setDuplicatesTroveTab('compare')}
                           >
                             <span>Compare</span>
-                            {compareTabInvalid && <img src="/exclamation.png" alt="" className="trove-picker-tab-invalid-icon" aria-hidden="true" />}
+                            {compareTabInvalid && <img src="/icons/tabler/exclamation-circle-filled.svg" alt="" className="trove-picker-tab-invalid-icon" aria-hidden="true" />}
                           </button>
                         </>
                       )
@@ -2753,7 +2753,7 @@ function App() {
                                   aria-label={`Compare only ${t.name}`}
                                   title="Only this trove"
                                 >
-                                  <img src="/target.png" alt="" className="trove-only-icon" />
+                                  <img src="/icons/tabler/target.svg" alt="" className="trove-only-icon" />
                                 </button>
                               </span>
                             )}
@@ -2793,7 +2793,7 @@ function App() {
                                   aria-label={`Compare only ${t.name}`}
                                   title="Only this trove"
                                 >
-                                  <img src="/target.png" alt="" className="trove-only-icon" />
+                                  <img src="/icons/tabler/target.svg" alt="" className="trove-only-icon" />
                                 </button>
                               </span>
                             )}
@@ -2864,7 +2864,7 @@ function App() {
                 aria-label="Trove load errors"
                 onClick={() => setLoadErrorsPopupOpen(true)}
               >
-                <img src="/alert-icon-1575.png" alt="" />
+                <img src="/icons/tabler/alert-triangle-filled-d32f2f.svg" alt="" />
               </button>
             )}
             <input
@@ -3254,21 +3254,21 @@ function App() {
                       >
                         {hasThumbFilter
                           ? (anyQuickSelected || allSelected
-                              ? <>Any media + {' '}<img src="/thumb-thumbnail.png" alt="" className="search-filetype-trigger-inline-icon" aria-hidden="true" /></>
+                              ? <>Any media + {' '}<img src="/icons/tabler/hand-finger.svg" alt="" className="search-filetype-trigger-inline-icon" aria-hidden="true" /></>
                               : mehQuickSelected || fileTypesForLabel.size === 0
-                                ? <>Must have {' '}<img src="/thumb-thumbnail.png" alt="" className="search-filetype-trigger-inline-icon" aria-hidden="true" /></>
+                                ? <>Must have {' '}<img src="/icons/tabler/hand-finger.svg" alt="" className="search-filetype-trigger-inline-icon" aria-hidden="true" /></>
                                 : (() => {
                                     const groupNames = getFullySelectedGroupNames(fileTypesForLabel, displayFileTypes)
                                     const label = (groupNames != null && groupNames.length > 0) ? groupNames.join(', ') : (getGroupNameIfFullySelected(fileTypesForLabel, displayFileTypes) ?? [...fileTypesForLabel].sort().join(', '))
-                                    return <>Only {label} + {' '}<img src="/thumb-thumbnail.png" alt="" className="search-filetype-trigger-inline-icon" aria-hidden="true" /></>
+                                    return <>Only {label} + {' '}<img src="/icons/tabler/hand-finger.svg" alt="" className="search-filetype-trigger-inline-icon" aria-hidden="true" /></>
                                   })())
                           : (fileTypesForLabel.size === 0
                               ? (
                                   <>
                                     <span className="search-filetype-trigger-icons" aria-hidden="true">
-                                      <img src="/pdf.svg" alt="" />
-                                      <img src="/video.svg" alt="" />
-                                      <img src="/audio.png" alt="" />
+                                      <img src="/icons/tabler/file-type-pdf.svg" alt="" />
+                                      <img src="/icons/tabler/circle-play-filled.svg" alt="" />
+                                      <img src="/icons/tabler/volume.svg" alt="" />
                                     </span>
                                     <span className="search-filetype-trigger-media-label">Media</span>
                                   </>
@@ -3322,7 +3322,7 @@ function App() {
                             title="Must have a thumbnail image"
                             aria-label="Must have a thumbnail image"
                           >
-                            <img src="/thumb-thumbnail.png" alt="" className="search-filetype-quick-icon" />
+                            <img src="/icons/tabler/hand-finger.svg" alt="" className="search-filetype-quick-icon" />
                           </button>
                           <button
                             type="button"
@@ -3421,7 +3421,7 @@ function App() {
                                     fetchSearch(0, null, null, null, null, next, nextReq)
                                   }}
                                 >
-                                  <img src="/complement.png" alt="" aria-hidden="true" />
+                                  <img src="/icons/tabler/arrows-exchange.svg" alt="" aria-hidden="true" />
                                 </button>
                               </div>
                             )}
@@ -3450,14 +3450,14 @@ function App() {
                                   {searchResult?.fileTypeCounts != null && typeof searchResult.fileTypeCounts[ft] === 'number' && (
                                     <span className="search-filetype-option-count" aria-hidden="true"> ({formatCount(searchResult.fileTypeCounts[ft])})</span>
                                   )}
-                                  {ft === 'Link' && <img src="/link.png" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
-                                  {ft === 'PDF' && <img src="/pdf.png" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
-                                  {['JPG', 'JPEG', 'GIF', 'WEBP', 'TIFF', 'PNG'].includes(ft) && <img src="/image.png" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
-                                  {['RDF', 'TXT', 'DOC', 'DOCX'].includes(ft) && <img src="/document.png" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
-                                  {['MP4', 'M4V', 'AVI', 'MOV', 'MKV'].includes(ft) && <img src="/video.svg" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
-                                  {ft === 'MP3' && <img src="/audio.png" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
-                                  {['EPUB', 'MOBI'].includes(ft) && <img src="/book.svg" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
-                                  {ft === 'ZIP' && <img src="/zip.png" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
+                                  {ft === 'Link' && <img src="/icons/tabler/link.svg" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
+                                  {ft === 'PDF' && <img src="/icons/tabler/file-type-pdf.svg" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
+                                  {['JPG', 'JPEG', 'GIF', 'WEBP', 'TIFF', 'PNG'].includes(ft) && <img src="/icons/tabler/photo.svg" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
+                                  {['RDF', 'TXT', 'DOC', 'DOCX'].includes(ft) && <img src="/icons/tabler/file-text.svg" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
+                                  {['MP4', 'M4V', 'AVI', 'MOV', 'MKV'].includes(ft) && <img src="/icons/tabler/circle-play-filled.svg" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
+                                  {ft === 'MP3' && <img src="/icons/tabler/volume.svg" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
+                                  {['EPUB', 'MOBI'].includes(ft) && <img src="/icons/tabler/book.svg" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
+                                  {ft === 'ZIP' && <img src="/icons/tabler/file-zip.svg" alt="" className="search-filetype-option-icon" aria-hidden="true" />}
                                 </label>
                                 <button
                                   type="button"
@@ -3536,7 +3536,7 @@ function App() {
                           aria-label="Choose extra fields to show in the list"
                         >
                           <img
-                            src="/add-column.png"
+                            src="/icons/tabler/column-insert-right.svg"
                             alt=""
                             className="search-extra-fields-trigger-icon"
                             aria-hidden="true"
@@ -4056,7 +4056,7 @@ function App() {
                           }}
                           aria-pressed={searchResultsViewMode === 'list'}
                         >
-                          <img src="/list.png" alt="" aria-hidden="true" className="view-mode-btn-icon" />
+                          <img src="/icons/tabler/list-details.svg" alt="" aria-hidden="true" className="view-mode-btn-icon" />
                           <span className="view-mode-btn-label">List</span>
                         </button>
                         <button
@@ -4074,14 +4074,14 @@ function App() {
                           }}
                           aria-pressed={searchResultsViewMode === 'gallery'}
                         >
-                          <img src="/gallery.png" alt="" aria-hidden="true" className="view-mode-btn-icon" />
+                          <img src="/icons/tabler/layout-grid.svg" alt="" aria-hidden="true" className="view-mode-btn-icon" />
                           <span className="view-mode-btn-label">Gallery</span>
                         </button>
                       </span>
                       <span className={`gallery-decorate-wrap ${searchResultsViewMode !== 'gallery' ? 'gallery-decorate-wrap--hidden' : ''}`}>
                         <span className="gallery-decorate-label">Show Media Types</span>
                         <img
-                          src={galleryDecorate ? '/decorated-picture.png' : '/undecorated-picture.png'}
+                          src={galleryDecorate ? '/icons/tabler/photo-star.svg' : '/icons/tabler/photo.svg'}
                           alt=""
                           className="gallery-decorate-icon"
                           aria-hidden="true"

@@ -845,8 +845,8 @@ function ThumbColumnHeader({ column }: { column: SortableColumn }) {
   const sorted = column.getIsSorted()
   return (
     <span className="grid-thumb-header-icons">
-      <img src="/thumb-thumbnail.png" alt="" aria-hidden="true" className="grid-thumb-header-thumbs" />
-      <img src={sorted === 'asc' ? '/to-top.png' : '/to-bottom.png'} alt="" aria-hidden="true" className="grid-thumb-header-direction" />
+      <img src="/icons/tabler/hand-finger.svg" alt="" aria-hidden="true" className="grid-thumb-header-thumbs" />
+      <img src={sorted === 'asc' ? '/icons/tabler/arrow-bar-to-up.svg' : '/icons/tabler/arrow-bar-to-down.svg'} alt="" aria-hidden="true" className="grid-thumb-header-direction" />
     </span>
   )
 }
@@ -1222,7 +1222,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
               onDeleteItem(info.row.original)
             }}
           >
-            <img src="/trashcan.png" alt="" className="search-results-delete-item-icon" />
+            <img src="/icons/tabler/trash.svg" alt="" className="search-results-delete-item-icon" />
           </button>
           {onEditItem && (
             <button
@@ -1939,7 +1939,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
                         onDeleteItem(row)
                       }}
                     >
-                      <img src="/trashcan.png" alt="" className="search-results-delete-item-icon" />
+                      <img src="/icons/tabler/trash.svg" alt="" className="search-results-delete-item-icon" />
                     </button>
                   )}
                   {rowHasItemActions(row) && onEditItem && (
@@ -2019,7 +2019,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
                         onClick={(e) => openSashFile(e, pdfs[0])}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSashFile(e, pdfs[0]) } }}
                       >
-                        <img src="/pdf.svg" alt="" />
+                        <img src="/icons/tabler/file-type-pdf.svg" alt="" />
                       </span>
                     )}
                     {showGalleryDecorations && showPdfSashInGallery && hasTextNotPdf && !hasPdf && (
@@ -2031,7 +2031,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
                         onClick={(e) => openSashFile(e, textFiles[0])}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSashFile(e, textFiles[0]) } }}
                       >
-                        <img src="/book.svg" alt="" />
+                        <img src="/icons/tabler/book.svg" alt="" />
                       </span>
                     )}
                     {showGalleryDecorations && showPdfSashInGallery && hasAudio && (
@@ -2043,7 +2043,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
                         onClick={(e) => openSashFile(e, audios[0])}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSashFile(e, audios[0]) } }}
                       >
-                        <img src="/audio.png" alt="" />
+                        <img src="/icons/tabler/volume.svg" alt="" />
                       </span>
                     )}
                     {showGalleryDecorations && showPdfSashInGallery && hasVideo && (
@@ -2055,7 +2055,7 @@ export function SearchResultsGrid({ data, sortBy = null, sortDir = 'asc', onSort
                         onClick={(e) => openSashFile(e, videos[0])}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSashFile(e, videos[0]) } }}
                       >
-                        <img src="/video.svg" alt="" />
+                        <img src="/icons/tabler/circle-play-filled.svg" alt="" />
                       </span>
                     )}
                   </span>

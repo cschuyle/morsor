@@ -2390,7 +2390,7 @@ function MobileApp() {
               aria-label="Copy URL to clipboard"
               title="Copy URL"
             >
-              <img src="/share-ios.svg" alt="" aria-hidden="true" className="mobile-share-icon" />
+              <img src="/icons/tabler/share-2-6a1b9a.svg" alt="" aria-hidden="true" className="mobile-share-icon" />
             </button>
           )}
           <Link to="/mobile/about" className="mobile-nav-link">About</Link>
@@ -2718,9 +2718,9 @@ onClick={() => {
                   {fileTypesForLabel.size === 0
                     ? (
                         <span className="mobile-filetype-trigger-icons" aria-hidden="true">
-                          <img src="/pdf.svg" alt="" />
-                          <img src="/video.svg" alt="" />
-                          <img src="/audio.png" alt="" />
+                          <img src="/icons/tabler/file-type-pdf.svg" alt="" />
+                          <img src="/icons/tabler/circle-play-filled.svg" alt="" />
+                          <img src="/icons/tabler/volume.svg" alt="" />
                         </span>
                       )
                     : allSelected
@@ -2752,7 +2752,7 @@ onClick={() => {
                       title="Only items with thumbnails"
                       aria-label="Only items with thumbnails"
                     >
-                      <img src="/thumb-thumbnail.png" alt="" className="mobile-filetype-quick-icon" />
+                      <img src="/icons/tabler/hand-finger.svg" alt="" className="mobile-filetype-quick-icon" />
                     </button>
                     <button
                       type="button"
@@ -2849,7 +2849,7 @@ onClick={() => {
                                 fetchSearch(0, null, null, next, null, nextReq)
                               }}
                             >
-                              <img src="/complement.png" alt="" aria-hidden="true" />
+                              <img src="/icons/tabler/arrows-exchange.svg" alt="" aria-hidden="true" />
                             </button>
                           </div>
                         )}
@@ -2878,14 +2878,14 @@ onClick={() => {
                               {searchResult?.fileTypeCounts != null && typeof searchResult.fileTypeCounts[ft] === 'number' && (
                                 <span className="mobile-filetype-option-count" aria-hidden="true"> ({formatCount(searchResult.fileTypeCounts[ft])})</span>
                               )}
-                              {ft === 'Link' && <img src="/link.png" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
-                              {ft === 'PDF' && <img src="/pdf.png" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
-                              {['JPG', 'JPEG', 'GIF', 'WEBP', 'TIFF', 'PNG'].includes(ft) && <img src="/image.png" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
-                              {['RDF', 'TXT', 'DOC', 'DOCX'].includes(ft) && <img src="/document.png" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
-                              {['MP4', 'M4V', 'AVI', 'MOV', 'MKV'].includes(ft) && <img src="/video.svg" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
-                              {ft === 'MP3' && <img src="/audio.png" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
-                              {['EPUB', 'MOBI'].includes(ft) && <img src="/book.svg" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
-                              {ft === 'ZIP' && <img src="/zip.png" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
+                              {ft === 'Link' && <img src="/icons/tabler/link.svg" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
+                              {ft === 'PDF' && <img src="/icons/tabler/file-type-pdf.svg" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
+                              {['JPG', 'JPEG', 'GIF', 'WEBP', 'TIFF', 'PNG'].includes(ft) && <img src="/icons/tabler/photo.svg" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
+                              {['RDF', 'TXT', 'DOC', 'DOCX'].includes(ft) && <img src="/icons/tabler/file-text.svg" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
+                              {['MP4', 'M4V', 'AVI', 'MOV', 'MKV'].includes(ft) && <img src="/icons/tabler/circle-play-filled.svg" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
+                              {ft === 'MP3' && <img src="/icons/tabler/volume.svg" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
+                              {['EPUB', 'MOBI'].includes(ft) && <img src="/icons/tabler/book.svg" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
+                              {ft === 'ZIP' && <img src="/icons/tabler/file-zip.svg" alt="" className="mobile-filetype-option-icon" aria-hidden="true" />}
                             </label>
                             <button
                               type="button"
@@ -3042,7 +3042,7 @@ onClick={() => {
                   aria-pressed={effectiveSearchResultsViewMode === 'list'}
                   aria-label="List view"
                 >
-                  <img src="/list.png" alt="" aria-hidden="true" className="mobile-view-mode-btn-icon" />
+                  <img src="/icons/tabler/list-details.svg" alt="" aria-hidden="true" className="mobile-view-mode-btn-icon" />
                 </button>
                 <button
                   type="button"
@@ -3057,7 +3057,7 @@ onClick={() => {
                   aria-pressed={effectiveSearchResultsViewMode === 'gallery'}
                   aria-label="Gallery view"
                 >
-                  <img src="/gallery.png" alt="" aria-hidden="true" className="mobile-view-mode-btn-icon" />
+                  <img src="/icons/tabler/layout-grid.svg" alt="" aria-hidden="true" className="mobile-view-mode-btn-icon" />
                 </button>
               </span>
               )}
@@ -3111,7 +3111,7 @@ onClick={() => {
                         }
                       >
                         <img
-                          src="/add-column.png"
+                          src="/icons/tabler/column-insert-right.svg"
                           alt=""
                           className="mobile-extra-fields-trigger-icon"
                           aria-hidden="true"
@@ -3189,7 +3189,7 @@ onClick={() => {
                     onClick={handleGalleryDecorateToggle}
                   >
                     <img
-                      src={galleryDecorate ? '/decorated-picture.png' : '/undecorated-picture.png'}
+                      src={galleryDecorate ? '/icons/tabler/photo-star.svg' : '/icons/tabler/photo.svg'}
                       alt=""
                       aria-hidden="true"
                       className="mobile-gallery-decorate-toggle-icon"
@@ -3336,7 +3336,7 @@ onClick={() => {
                     onClick={() => setTrovePickerSubTab('primary')}
                   >
                     <span>Primary</span>
-                    {primaryTabInvalid && <img src="/exclamation.png" alt="" className="mobile-primary-compare-tab-invalid-icon" aria-hidden="true" />}
+                    {primaryTabInvalid && <img src="/icons/tabler/exclamation-circle-filled.svg" alt="" className="mobile-primary-compare-tab-invalid-icon" aria-hidden="true" />}
                   </button>
                   {primaryTroveId && compareTroveIds.size === 1 && (
                     <button
@@ -3362,7 +3362,7 @@ onClick={() => {
                     onClick={() => setTrovePickerSubTab('compare')}
                   >
                     <span>Compare</span>
-                    {compareTabInvalid && <img src="/exclamation.png" alt="" className="mobile-primary-compare-tab-invalid-icon" aria-hidden="true" />}
+                    {compareTabInvalid && <img src="/icons/tabler/exclamation-circle-filled.svg" alt="" className="mobile-primary-compare-tab-invalid-icon" aria-hidden="true" />}
                   </button>
                 </div>
               )
@@ -3494,7 +3494,7 @@ onClick={() => {
                           />
                           <span className={t.id.startsWith('sister-1-of-') ? 'mobile-trove-name--sister' : undefined}>{t.name}</span>
                         </label>
-                        <button type="button" className="mobile-trove-only-link" onClick={(e) => { e.preventDefault(); setPrimary(t.id); setShowTrovePicker(false) }} aria-label={`Set primary: ${t.name}`} title="Only this trove"><img src="/target.png" alt="" className="mobile-trove-only-icon" /><span className="trove-booster" aria-hidden="true">↑</span></button>
+                        <button type="button" className="mobile-trove-only-link" onClick={(e) => { e.preventDefault(); setPrimary(t.id); setShowTrovePicker(false) }} aria-label={`Set primary: ${t.name}`} title="Only this trove"><img src="/icons/tabler/target.svg" alt="" className="mobile-trove-only-icon" /><span className="trove-booster" aria-hidden="true">↑</span></button>
                       </li>
                     )
                     return (
@@ -3531,7 +3531,7 @@ onClick={() => {
                             </label>
                             {(compareTroveIds.size !== 1 || !compareTroveIds.has(t.id) || t.id === primaryTroveId) && (
                               <span className="mobile-trove-only-actions">
-                                <button type="button" className="mobile-trove-only-link mobile-trove-only-link--target" onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleCompareTargetClick(t.id) }} aria-label={`Compare only ${t.name}`} title="Only this trove"><img src="/target.png" alt="" className="mobile-trove-only-icon" /></button>
+                                <button type="button" className="mobile-trove-only-link mobile-trove-only-link--target" onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleCompareTargetClick(t.id) }} aria-label={`Compare only ${t.name}`} title="Only this trove"><img src="/icons/tabler/target.svg" alt="" className="mobile-trove-only-icon" /></button>
                               </span>
                             )}
                           </li>
@@ -3588,7 +3588,7 @@ onClick={() => {
                             </label>
                             {(selectedTroveIds.size !== 1 || !selectedTroveIds.has(t.id)) && (
                               <span className="mobile-trove-only-actions">
-                                <button type="button" className="mobile-trove-only-link mobile-trove-only-link--target" disabled={selectedTroveIds.size === 1 && !selectedTroveIds.has(t.id)} onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleTargetClick(t.id) }} aria-label={`Search only ${t.name}`} title="Only this trove"><img src="/target.png" alt="" className="mobile-trove-only-icon" /></button>
+                                <button type="button" className="mobile-trove-only-link mobile-trove-only-link--target" disabled={selectedTroveIds.size === 1 && !selectedTroveIds.has(t.id)} onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleTargetClick(t.id) }} aria-label={`Search only ${t.name}`} title="Only this trove"><img src="/icons/tabler/target.svg" alt="" className="mobile-trove-only-icon" /></button>
                                 <button type="button" className={`mobile-trove-only-link mobile-trove-only-link--boost${boostTroveId === t.id ? ' mobile-trove-only-link--boost-active' : ''}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleBoostClick(t.id) }} aria-label={boostTroveId === t.id ? `Boost on for ${t.name}` : `Boost ${t.name} in search results`} title={boostTroveId === t.id ? 'Boost on — results from this trove rank higher' : 'Boost this trove in search results'}><span className="trove-booster" aria-hidden="true">↑</span></button>
                               </span>
                             )}
@@ -3819,7 +3819,7 @@ onClick={() => {
                     aria-label={`Status: ${statusTooltip || statusMessage}`}
                   >
                     <img
-                      src={statusMessage === 'Server OK' ? '/data_ok.png' : '/data_error.png'}
+                      src={statusMessage === 'Server OK' ? '/icons/tabler/database-check-2e7d32.svg' : '/icons/tabler/database-x-c62828.svg'}
                       alt={statusMessage === 'Server OK' ? 'Server OK' : 'Server not OK'}
                       className="mobile-status-icon"
                     />
